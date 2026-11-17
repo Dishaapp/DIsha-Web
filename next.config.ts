@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
   // Cross-Origin-Request, wodurch die Seite zwar lädt, aber nie hydriert —
   // Reveal-Texte bleiben unsichtbar und das Burger-Menü reagiert nicht. Gilt
   // nur im Dev-Modus, keine Auswirkung auf den Produktionsbuild.
-  allowedDevOrigins: ["192.168.2.43"],
+  allowedDevOrigins: ["192.168.2.43", "192.168.2.40"],
+
+  // Kein „N“-Badge unten links: Der /randomizer wird auch direkt vom
+  // Dev-Server abgefilmt, und das Badge wäre dann im TikTok-Video zu sehen.
+  devIndicators: false,
 
   images: {
     // Nur lokale Assets aus /public — keine remotePatterns nötig.

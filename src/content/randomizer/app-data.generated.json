@@ -1,0 +1,4950 @@
+{
+ "$comment": "GENERIERT von scripts/sync-randomizer-data.mjs aus dem App-Repo – nicht von Hand bearbeiten.",
+ "householdSizeRange": {
+  "min": 1,
+  "max": 8,
+  "step": 1
+ },
+ "classicsByRegion": {
+  "DE": "german-classics",
+  "US": "american-classics",
+  "ES": "spanish-classics",
+  "IT": "italian-classics",
+  "PT": "portuguese-classics",
+  "FR": "french-classics",
+  "NL": "dutch-classics",
+  "DK": "danish-classics",
+  "NO": "norwegian-classics",
+  "FI": "finnish-classics",
+  "SE": "swedish-classics",
+  "CA": "canadian-classics",
+  "JP": "japanese-classics",
+  "BR": "brazilian-classics"
+ },
+ "regions": {
+  "DE": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 60
+   },
+   "supermarkets": [
+    "aldi-sued-nord",
+    "lidl",
+    "penny",
+    "netto",
+    "rewe",
+    "edeka",
+    "kaufland",
+    "globus",
+    "tegut",
+    "norma"
+   ]
+  },
+  "AT": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 65
+   },
+   "supermarkets": [
+    "billa",
+    "spar",
+    "hofer",
+    "lidl",
+    "penny",
+    "mpreis",
+    "merkur"
+   ]
+  },
+  "CH": {
+   "currency": "CHF",
+   "budget": {
+    "min": 30,
+    "max": 250,
+    "step": 5,
+    "default": 90
+   },
+   "supermarkets": [
+    "migros",
+    "coop",
+    "denner",
+    "aldi-suisse",
+    "lidl-ch",
+    "volg",
+    "spar-ch"
+   ]
+  },
+  "GB": {
+   "currency": "GBP",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 55
+   },
+   "supermarkets": [
+    "tesco",
+    "sainsburys",
+    "asda",
+    "morrisons",
+    "aldi-uk",
+    "lidl-uk",
+    "iceland",
+    "waitrose",
+    "coop-uk"
+   ]
+  },
+  "US": {
+   "currency": "USD",
+   "budget": {
+    "min": 30,
+    "max": 300,
+    "step": 5,
+    "default": 100
+   },
+   "supermarkets": [
+    "walmart",
+    "kroger",
+    "aldi",
+    "target",
+    "costco",
+    "trader-joes",
+    "safeway",
+    "whole-foods",
+    "publix"
+   ]
+  },
+  "ES": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 55
+   },
+   "supermarkets": [
+    "mercadona",
+    "carrefour",
+    "lidl",
+    "dia",
+    "aldi",
+    "eroski",
+    "alcampo",
+    "consum",
+    "family-cash",
+    "gadis",
+    "supercor",
+    "cash-fresh"
+   ]
+  },
+  "IT": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 60
+   },
+   "supermarkets": [
+    "esselunga",
+    "conad",
+    "coop-it",
+    "carrefour",
+    "lidl",
+    "eurospin",
+    "aldi",
+    "eurospar",
+    "despar",
+    "rossetto",
+    "migross",
+    "italmark",
+    "poli",
+    "il-gigante",
+    "pam"
+   ]
+  },
+  "PT": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 180,
+    "step": 5,
+    "default": 50
+   },
+   "supermarkets": [
+    "continente",
+    "pingo-doce",
+    "lidl",
+    "auchan",
+    "intermarche",
+    "dia",
+    "aldi",
+    "mercadona",
+    "minipreco"
+   ]
+  },
+  "FR": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 65
+   },
+   "supermarkets": [
+    "leclerc",
+    "carrefour",
+    "intermarche",
+    "auchan",
+    "lidl",
+    "super-u",
+    "aldi",
+    "monoprix",
+    "casino"
+   ]
+  },
+  "NL": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 65
+   },
+   "supermarkets": [
+    "albert-heijn",
+    "jumbo",
+    "lidl",
+    "aldi",
+    "plus",
+    "dirk",
+    "hoogvliet",
+    "vomar",
+    "spar-nl"
+   ]
+  },
+  "BE": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 200,
+    "step": 5,
+    "default": 65
+   },
+   "supermarkets": [
+    "colruyt",
+    "delhaize",
+    "carrefour",
+    "aldi",
+    "lidl",
+    "okay",
+    "intermarche",
+    "albert-heijn"
+   ]
+  },
+  "LU": {
+   "currency": "EUR",
+   "budget": {
+    "min": 25,
+    "max": 220,
+    "step": 5,
+    "default": 80
+   },
+   "supermarkets": [
+    "cactus",
+    "auchan",
+    "delhaize",
+    "match",
+    "aldi",
+    "lidl"
+   ]
+  },
+  "DK": {
+   "currency": "DKK",
+   "budget": {
+    "min": 150,
+    "max": 1500,
+    "step": 25,
+    "default": 600
+   },
+   "supermarkets": [
+    "rema1000",
+    "netto-dk",
+    "lidl-dk",
+    "foetex",
+    "bilka",
+    "fakta",
+    "superbrugsen",
+    "spar-dk",
+    "irma"
+   ]
+  },
+  "NO": {
+   "currency": "NOK",
+   "budget": {
+    "min": 200,
+    "max": 2200,
+    "step": 50,
+    "default": 900
+   },
+   "supermarkets": [
+    "kiwi",
+    "rema1000-no",
+    "bunnpris",
+    "coop-extra",
+    "coop-mega",
+    "meny",
+    "joker",
+    "spar-no"
+   ]
+  },
+  "FI": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 220,
+    "step": 5,
+    "default": 70
+   },
+   "supermarkets": [
+    "s-market",
+    "k-market",
+    "prisma",
+    "k-supermarket",
+    "lidl",
+    "k-citymarket",
+    "sale",
+    "alepa"
+   ]
+  },
+  "SE": {
+   "currency": "SEK",
+   "budget": {
+    "min": 200,
+    "max": 2000,
+    "step": 50,
+    "default": 750
+   },
+   "supermarkets": [
+    "ica",
+    "coop-se",
+    "willys",
+    "hemkop",
+    "lidl-se",
+    "citygross",
+    "tempo",
+    "matoppet"
+   ]
+  },
+  "CA": {
+   "currency": "CAD",
+   "budget": {
+    "min": 30,
+    "max": 300,
+    "step": 10,
+    "default": 110
+   },
+   "supermarkets": [
+    "no-frills",
+    "food-basics",
+    "freshco",
+    "real-canadian-superstore",
+    "loblaws",
+    "metro-ca",
+    "sobeys",
+    "save-on-foods",
+    "walmart-ca"
+   ]
+  },
+  "AU": {
+   "currency": "AUD",
+   "budget": {
+    "min": 40,
+    "max": 350,
+    "step": 10,
+    "default": 130
+   },
+   "supermarkets": [
+    "woolworths-au",
+    "coles",
+    "aldi-au",
+    "iga",
+    "costco-au",
+    "foodworks",
+    "drakes",
+    "harris-farm"
+   ]
+  },
+  "NZ": {
+   "currency": "NZD",
+   "budget": {
+    "min": 45,
+    "max": 400,
+    "step": 10,
+    "default": 150
+   },
+   "supermarkets": [
+    "paknsave",
+    "new-world",
+    "woolworths-nz",
+    "four-square",
+    "fresh-choice",
+    "supervalue",
+    "raeward-fresh",
+    "farro-fresh"
+   ]
+  },
+  "IS": {
+   "currency": "ISK",
+   "budget": {
+    "min": 3000,
+    "max": 30000,
+    "step": 500,
+    "default": 12000
+   },
+   "supermarkets": [
+    "bonus",
+    "netto-is",
+    "kronan",
+    "hagkaup",
+    "fjardarkaup"
+   ]
+  },
+  "AE": {
+   "currency": "AED",
+   "budget": {
+    "min": 80,
+    "max": 700,
+    "step": 20,
+    "default": 250
+   },
+   "supermarkets": [
+    "union-coop",
+    "lulu",
+    "carrefour-ae",
+    "choithrams",
+    "zoom",
+    "spinneys"
+   ]
+  },
+  "PL": {
+   "currency": "PLN",
+   "budget": {
+    "min": 70,
+    "max": 700,
+    "step": 10,
+    "default": 200
+   },
+   "supermarkets": [
+    "biedronka",
+    "lidl-pl",
+    "dino",
+    "kaufland-pl",
+    "aldi-pl",
+    "netto-pl",
+    "auchan-pl",
+    "carrefour-pl",
+    "stokrotka"
+   ]
+  },
+  "JP": {
+   "currency": "JPY",
+   "budget": {
+    "min": 3000,
+    "max": 35000,
+    "step": 500,
+    "default": 10000
+   },
+   "supermarkets": [
+    "gyomu-super",
+    "ok-store",
+    "lopia",
+    "seiyu",
+    "aeon",
+    "ito-yokado",
+    "summit",
+    "life-jp",
+    "maibasuketto"
+   ]
+  },
+  "CZ": {
+   "currency": "CZK",
+   "budget": {
+    "min": 400,
+    "max": 4000,
+    "step": 50,
+    "default": 1200
+   },
+   "supermarkets": [
+    "lidl-cz",
+    "kaufland-cz",
+    "albert",
+    "billa-cz",
+    "penny-cz",
+    "tesco-cz",
+    "globus-cz",
+    "coop-cz",
+    "zabka"
+   ]
+  },
+  "HU": {
+   "currency": "HUF",
+   "budget": {
+    "min": 7000,
+    "max": 70000,
+    "step": 1000,
+    "default": 21000
+   },
+   "supermarkets": [
+    "lidl-hu",
+    "aldi-hu",
+    "penny-hu",
+    "tesco-hu",
+    "auchan-hu",
+    "spar-hu",
+    "kaufland-hu",
+    "cba",
+    "coop-hu"
+   ]
+  },
+  "GR": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 180,
+    "step": 5,
+    "default": 55
+   },
+   "supermarkets": [
+    "sklavenitis",
+    "ab-vasilopoulos",
+    "lidl",
+    "masoutis",
+    "my-market",
+    "galaxias",
+    "bazaar",
+    "kritikos",
+    "thanopoulos"
+   ]
+  },
+  "HR": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 190,
+    "step": 5,
+    "default": 55
+   },
+   "supermarkets": [
+    "konzum",
+    "lidl",
+    "plodine",
+    "studenac",
+    "kaufland",
+    "spar",
+    "tommy",
+    "eurospin",
+    "ktc"
+   ]
+  },
+  "TR": {
+   "currency": "TRY",
+   "budget": {
+    "min": 800,
+    "max": 8000,
+    "step": 100,
+    "default": 2400
+   },
+   "supermarkets": [
+    "bim",
+    "a101",
+    "sok",
+    "tarim-kredi",
+    "hakmar",
+    "file-market",
+    "carrefoursa",
+    "migros-tr",
+    "macrocenter"
+   ]
+  },
+  "SK": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 180,
+    "step": 5,
+    "default": 55
+   },
+   "supermarkets": [
+    "kaufland",
+    "lidl",
+    "tesco-sk",
+    "billa",
+    "coop-jednota",
+    "terno",
+    "kraj",
+    "fresh-sk"
+   ]
+  },
+  "SI": {
+   "currency": "EUR",
+   "budget": {
+    "min": 20,
+    "max": 190,
+    "step": 5,
+    "default": 60
+   },
+   "supermarkets": [
+    "mercator",
+    "spar",
+    "hofer",
+    "lidl",
+    "tus",
+    "eurospin",
+    "jager"
+   ]
+  },
+  "BR": {
+   "currency": "BRL",
+   "budget": {
+    "min": 80,
+    "max": 800,
+    "step": 20,
+    "default": 160
+   },
+   "supermarkets": [
+    "assai",
+    "atacadao",
+    "carrefour-br",
+    "pao-de-acucar",
+    "extra-mercado",
+    "mateus",
+    "supermercados-bh",
+    "super-muffato",
+    "comper",
+    "koch",
+    "gbarbosa",
+    "prezunic",
+    "guanabara",
+    "zaffari",
+    "sonda",
+    "savegnago",
+    "tenda-atacado",
+    "mart-minas",
+    "novo-atacarejo",
+    "condor",
+    "mercado-bairro"
+   ]
+  }
+ },
+ "supermarkets": {
+  "a101": {
+   "logo": "/randomizer/logos/a101.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A1"
+  },
+  "ab-vasilopoulos": {
+   "logo": "/randomizer/logos/ab-vasilopoulos.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#149BDB",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "ΑΒ"
+  },
+  "aeon": {
+   "logo": "/randomizer/logos/aeon.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E5006E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "AE"
+  },
+  "albert": {
+   "logo": "/randomizer/logos/albert.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#003DA5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "AL"
+  },
+  "albert-heijn": {
+   "logo": "/randomizer/logos/albert-heijn.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00ADE6",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "AH"
+  },
+  "alcampo": {
+   "logo": "/randomizer/logos/alcampo.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi": {
+   "logo": "/randomizer/logos/aldi.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-au": {
+   "logo": "/randomizer/logos/aldi-au.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-hu": {
+   "logo": "/randomizer/logos/aldi-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-pl": {
+   "logo": "/randomizer/logos/aldi-pl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-sued-nord": {
+   "logo": "/randomizer/logos/aldi-sued-nord.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-suisse": {
+   "logo": "/randomizer/logos/aldi-suisse.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "aldi-uk": {
+   "logo": "/randomizer/logos/aldi-uk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "alepa": {
+   "logo": null,
+   "tile": "#FF6600",
+   "brand": {
+    "background": "#FF6600",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "asda": {
+   "logo": "/randomizer/logos/asda.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#68A51C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "assai": {
+   "logo": "/randomizer/logos/assai.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F26522",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "atacadao": {
+   "logo": "/randomizer/logos/atacadao.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "auchan": {
+   "logo": "/randomizer/logos/auchan.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "A"
+  },
+  "auchan-hu": {
+   "logo": "/randomizer/logos/auchan-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "AU"
+  },
+  "auchan-pl": {
+   "logo": "/randomizer/logos/auchan-pl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "AU"
+  },
+  "bazaar": {
+   "logo": "/randomizer/logos/bazaar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#1E8449",
+    "foreground": "#FFC800"
+   },
+   "monogram": "B"
+  },
+  "biedronka": {
+   "logo": "/randomizer/logos/biedronka.jpg",
+   "tile": "#E6DBA8",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFE500"
+   },
+   "monogram": "B"
+  },
+  "bilka": {
+   "logo": "/randomizer/logos/bilka.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0066B3",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "B"
+  },
+  "billa": {
+   "logo": "/randomizer/logos/billa.png",
+   "tile": "#1C1C1E",
+   "brand": {
+    "background": "#FFE500",
+    "foreground": "#D40F14"
+   },
+   "monogram": "B"
+  },
+  "billa-cz": {
+   "logo": "/randomizer/logos/billa-cz.png",
+   "tile": "#1C1C1E",
+   "brand": {
+    "background": "#FFE500",
+    "foreground": "#D40F14"
+   },
+   "monogram": "B"
+  },
+  "bim": {
+   "logo": "/randomizer/logos/bim.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "BİM"
+  },
+  "bonus": {
+   "logo": null,
+   "tile": "#E6007E",
+   "brand": {
+    "background": "#E6007E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "B"
+  },
+  "bunnpris": {
+   "logo": "/randomizer/logos/bunnpris.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#004B87",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "B"
+  },
+  "cactus": {
+   "logo": "/randomizer/logos/cactus.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#007A3D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "carrefour": {
+   "logo": null,
+   "tile": "#004E9E",
+   "brand": {
+    "background": "#004E9E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "carrefour-ae": {
+   "logo": null,
+   "tile": "#004E9E",
+   "brand": {
+    "background": "#004E9E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "carrefour-br": {
+   "logo": null,
+   "tile": "#004E9F",
+   "brand": {
+    "background": "#004E9F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "carrefour-pl": {
+   "logo": null,
+   "tile": "#004E9F",
+   "brand": {
+    "background": "#004E9F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "carrefoursa": {
+   "logo": null,
+   "tile": "#0056A4",
+   "brand": {
+    "background": "#0056A4",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CSA"
+  },
+  "cash-fresh": {
+   "logo": null,
+   "tile": "#D2232A",
+   "brand": {
+    "background": "#D2232A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CF"
+  },
+  "casino": {
+   "logo": "/randomizer/logos/casino.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CS"
+  },
+  "cba": {
+   "logo": "/randomizer/logos/cba.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D6001C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CB"
+  },
+  "choithrams": {
+   "logo": null,
+   "tile": "#F7941D",
+   "brand": {
+    "background": "#F7941D",
+    "foreground": "#000000"
+   },
+   "monogram": "CH"
+  },
+  "citygross": {
+   "logo": "/randomizer/logos/citygross.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#EE7203",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CG"
+  },
+  "coles": {
+   "logo": "/randomizer/logos/coles.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E01A2B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CO"
+  },
+  "colruyt": {
+   "logo": "/randomizer/logos/colruyt.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#EE7203",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "comper": {
+   "logo": "/randomizer/logos/comper.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E3000F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "conad": {
+   "logo": "/randomizer/logos/conad.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F39200",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "condor": {
+   "logo": "/randomizer/logos/condor.png",
+   "tile": "#0B5FA5",
+   "brand": {
+    "background": "#0B5FA5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "consum": {
+   "logo": "/randomizer/logos/consum.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#78B833",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "continente": {
+   "logo": "/randomizer/logos/continente.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "coop": {
+   "logo": "/randomizer/logos/coop.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E8540C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "coop-cz": {
+   "logo": "/randomizer/logos/coop-cz.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E63312",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CO"
+  },
+  "coop-extra": {
+   "logo": "/randomizer/logos/coop-extra.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CE"
+  },
+  "coop-hu": {
+   "logo": "/randomizer/logos/coop-hu.png",
+   "tile": "#E00008",
+   "brand": {
+    "background": "#008D36",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CO"
+  },
+  "coop-it": {
+   "logo": "/randomizer/logos/coop-it.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "coop-jednota": {
+   "logo": "/randomizer/logos/coop-jednota.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CJ"
+  },
+  "coop-mega": {
+   "logo": "/randomizer/logos/coop-mega.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0066B3",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "CM"
+  },
+  "coop-se": {
+   "logo": "/randomizer/logos/coop-se.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E20613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "coop-uk": {
+   "logo": "/randomizer/logos/coop-uk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00B1E1",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "costco": {
+   "logo": "/randomizer/logos/costco.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#005DAA",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "costco-au": {
+   "logo": "/randomizer/logos/costco-au.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#005DAA",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "C"
+  },
+  "delhaize": {
+   "logo": "/randomizer/logos/delhaize.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "denner": {
+   "logo": "/randomizer/logos/denner.png",
+   "tile": "#E83028",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "despar": {
+   "logo": "/randomizer/logos/despar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "DS"
+  },
+  "dia": {
+   "logo": "/randomizer/logos/dia.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "dino": {
+   "logo": "/randomizer/logos/dino.webp",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "dirk": {
+   "logo": "/randomizer/logos/dirk.png",
+   "tile": "#E00000",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "drakes": {
+   "logo": null,
+   "tile": "#00843D",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "D"
+  },
+  "edeka": {
+   "logo": "/randomizer/logos/edeka.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFD400",
+    "foreground": "#1B66B3"
+   },
+   "monogram": "E"
+  },
+  "eroski": {
+   "logo": "/randomizer/logos/eroski.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#ED1C24",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "E"
+  },
+  "esselunga": {
+   "logo": "/randomizer/logos/esselunga.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D2232A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "E"
+  },
+  "eurospar": {
+   "logo": "/randomizer/logos/eurospar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#008C45",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "ES"
+  },
+  "eurospin": {
+   "logo": "/randomizer/logos/eurospin.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0B4DA2",
+    "foreground": "#FFD200"
+   },
+   "monogram": "E"
+  },
+  "extra-mercado": {
+   "logo": "/randomizer/logos/extra-mercado.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D71920",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "E"
+  },
+  "fakta": {
+   "logo": "/randomizer/logos/fakta.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FK"
+  },
+  "family-cash": {
+   "logo": null,
+   "tile": "#004A93",
+   "brand": {
+    "background": "#004A93",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FC"
+  },
+  "farro-fresh": {
+   "logo": null,
+   "tile": "#2E5339",
+   "brand": {
+    "background": "#2E5339",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FF"
+  },
+  "file-market": {
+   "logo": "/randomizer/logos/file-market.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F07F00",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FİL"
+  },
+  "fjardarkaup": {
+   "logo": null,
+   "tile": "#00707A",
+   "brand": {
+    "background": "#00707A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "F"
+  },
+  "foetex": {
+   "logo": "/randomizer/logos/foetex.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00854A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "F"
+  },
+  "food-basics": {
+   "logo": null,
+   "tile": "#EE2E24",
+   "brand": {
+    "background": "#EE2E24",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FB"
+  },
+  "foodworks": {
+   "logo": "/randomizer/logos/foodworks.jpg",
+   "tile": "#F8931F",
+   "brand": {
+    "background": "#0033A0",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FW"
+  },
+  "four-square": {
+   "logo": "/randomizer/logos/four-square.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FS"
+  },
+  "fresh-choice": {
+   "logo": null,
+   "tile": "#00A651",
+   "brand": {
+    "background": "#00A651",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "FC"
+  },
+  "fresh-sk": {
+   "logo": "/randomizer/logos/fresh-sk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#8CC63F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "F"
+  },
+  "freshco": {
+   "logo": "/randomizer/logos/freshco.png",
+   "tile": "#C0D830",
+   "brand": {
+    "background": "#00A651",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "F"
+  },
+  "gadis": {
+   "logo": "/randomizer/logos/gadis.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F39200",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "G"
+  },
+  "galaxias": {
+   "logo": null,
+   "tile": "#0057A8",
+   "brand": {
+    "background": "#0057A8",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Γ"
+  },
+  "gbarbosa": {
+   "logo": "/randomizer/logos/gbarbosa.png",
+   "tile": "#00843D",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "GB"
+  },
+  "globus": {
+   "logo": "/randomizer/logos/globus.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#008C3C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "G"
+  },
+  "globus-cz": {
+   "logo": "/randomizer/logos/globus-cz.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#008C3C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "G"
+  },
+  "guanabara": {
+   "logo": null,
+   "tile": "#0054A6",
+   "brand": {
+    "background": "#0054A6",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "G"
+  },
+  "gyomu-super": {
+   "logo": "/randomizer/logos/gyomu-super.png",
+   "tile": "#009858",
+   "brand": {
+    "background": "#00953A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "GS"
+  },
+  "hagkaup": {
+   "logo": "/randomizer/logos/hagkaup.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "H"
+  },
+  "hakmar": {
+   "logo": null,
+   "tile": "#0A4E9B",
+   "brand": {
+    "background": "#0A4E9B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "HM"
+  },
+  "harris-farm": {
+   "logo": null,
+   "tile": "#3C8500",
+   "brand": {
+    "background": "#3C8500",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "HF"
+  },
+  "hemkop": {
+   "logo": "/randomizer/logos/hemkop.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0D5D3B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "H"
+  },
+  "hofer": {
+   "logo": "/randomizer/logos/hofer.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00457C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "H"
+  },
+  "hoogvliet": {
+   "logo": "/randomizer/logos/hoogvliet.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#005CA9",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "H"
+  },
+  "ica": {
+   "logo": "/randomizer/logos/ica.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E3000F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "I"
+  },
+  "iceland": {
+   "logo": "/randomizer/logos/iceland.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#EE2E24",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "I"
+  },
+  "iga": {
+   "logo": "/randomizer/logos/iga.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E4002B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "IG"
+  },
+  "il-gigante": {
+   "logo": null,
+   "tile": "#F7A600",
+   "brand": {
+    "background": "#F7A600",
+    "foreground": "#000000"
+   },
+   "monogram": "IG"
+  },
+  "intermarche": {
+   "logo": "/randomizer/logos/intermarche.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "I"
+  },
+  "irma": {
+   "logo": null,
+   "tile": "#003DA5",
+   "brand": {
+    "background": "#003DA5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "I"
+  },
+  "italmark": {
+   "logo": null,
+   "tile": "#C8102E",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "IM"
+  },
+  "ito-yokado": {
+   "logo": "/randomizer/logos/ito-yokado.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D6006E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "IY"
+  },
+  "jager": {
+   "logo": null,
+   "tile": "#1D7A3C",
+   "brand": {
+    "background": "#1D7A3C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "J"
+  },
+  "joker": {
+   "logo": "/randomizer/logos/joker.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFD400"
+   },
+   "monogram": "J"
+  },
+  "jumbo": {
+   "logo": "/randomizer/logos/jumbo.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#EEB111",
+    "foreground": "#000000"
+   },
+   "monogram": "J"
+  },
+  "k-citymarket": {
+   "logo": "/randomizer/logos/k-citymarket.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#007A3D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "KC"
+  },
+  "k-market": {
+   "logo": "/randomizer/logos/k-market.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0051A5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "k-supermarket": {
+   "logo": "/randomizer/logos/k-supermarket.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#004B93",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "KS"
+  },
+  "kaufland": {
+   "logo": "/randomizer/logos/kaufland.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E10915",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kaufland-cz": {
+   "logo": "/randomizer/logos/kaufland-cz.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E10915",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kaufland-hu": {
+   "logo": "/randomizer/logos/kaufland-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E10915",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kaufland-pl": {
+   "logo": "/randomizer/logos/kaufland-pl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E10915",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kiwi": {
+   "logo": "/randomizer/logos/kiwi.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#8DC63F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "koch": {
+   "logo": null,
+   "tile": "#00529B",
+   "brand": {
+    "background": "#00529B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "konzum": {
+   "logo": "/randomizer/logos/konzum.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kraj": {
+   "logo": "/randomizer/logos/kraj.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F39200",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "KR"
+  },
+  "kritikos": {
+   "logo": null,
+   "tile": "#00843D",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Κ"
+  },
+  "kroger": {
+   "logo": "/randomizer/logos/kroger.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0046AD",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "kronan": {
+   "logo": null,
+   "tile": "#008542",
+   "brand": {
+    "background": "#008542",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "K"
+  },
+  "ktc": {
+   "logo": null,
+   "tile": "#008D36",
+   "brand": {
+    "background": "#008D36",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "KTC"
+  },
+  "leclerc": {
+   "logo": "/randomizer/logos/leclerc.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0066B3",
+    "foreground": "#F39200"
+   },
+   "monogram": "L"
+  },
+  "lidl": {
+   "logo": "/randomizer/logos/lidl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-ch": {
+   "logo": "/randomizer/logos/lidl-ch.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-cz": {
+   "logo": "/randomizer/logos/lidl-cz.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-dk": {
+   "logo": "/randomizer/logos/lidl-dk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-hu": {
+   "logo": "/randomizer/logos/lidl-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-pl": {
+   "logo": "/randomizer/logos/lidl-pl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-se": {
+   "logo": "/randomizer/logos/lidl-se.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "lidl-uk": {
+   "logo": "/randomizer/logos/lidl-uk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0050AA",
+    "foreground": "#FFE500"
+   },
+   "monogram": "L"
+  },
+  "life-jp": {
+   "logo": "/randomizer/logos/life-jp.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E60012",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "LF"
+  },
+  "loblaws": {
+   "logo": "/randomizer/logos/loblaws.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E01A2B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "L"
+  },
+  "lopia": {
+   "logo": "/randomizer/logos/lopia.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E5006E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "LP"
+  },
+  "lulu": {
+   "logo": "/randomizer/logos/lulu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#ED1C24",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "L"
+  },
+  "macrocenter": {
+   "logo": null,
+   "tile": "#1A1A1A",
+   "brand": {
+    "background": "#1A1A1A",
+    "foreground": "#C9A227"
+   },
+   "monogram": "MC"
+  },
+  "maibasuketto": {
+   "logo": "/randomizer/logos/maibasuketto.webp",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#8DC21F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MB"
+  },
+  "mart-minas": {
+   "logo": null,
+   "tile": "#003DA5",
+   "brand": {
+    "background": "#003DA5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MM"
+  },
+  "masoutis": {
+   "logo": "/randomizer/logos/masoutis.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D0021B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Μ"
+  },
+  "match": {
+   "logo": "/randomizer/logos/match.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#004B87",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "mateus": {
+   "logo": "/randomizer/logos/mateus.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D2232A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "matoppet": {
+   "logo": "/randomizer/logos/matoppet.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#004B87",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MO"
+  },
+  "meny": {
+   "logo": "/randomizer/logos/meny.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "mercado-bairro": {
+   "logo": null,
+   "tile": "#1A3A2A",
+   "brand": {
+    "background": "#1A3A2A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "mercadona": {
+   "logo": "/randomizer/logos/mercadona.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00853F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "mercator": {
+   "logo": null,
+   "tile": "#D9232E",
+   "brand": {
+    "background": "#D9232E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "merkur": {
+   "logo": "/randomizer/logos/merkur.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F39200",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MK"
+  },
+  "metro-ca": {
+   "logo": "/randomizer/logos/metro-ca.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0033A0",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "migros": {
+   "logo": "/randomizer/logos/migros.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FF6600",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "migros-tr": {
+   "logo": "/randomizer/logos/migros-tr.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F58220",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "migross": {
+   "logo": "/randomizer/logos/migross.jpg",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "minipreco": {
+   "logo": "/randomizer/logos/minipreco.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MP"
+  },
+  "monoprix": {
+   "logo": "/randomizer/logos/monoprix.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D5006D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "morrisons": {
+   "logo": "/randomizer/logos/morrisons.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#007229",
+    "foreground": "#FFD400"
+   },
+   "monogram": "M"
+  },
+  "mpreis": {
+   "logo": "/randomizer/logos/mpreis.png",
+   "tile": "#E80820",
+   "brand": {
+    "background": "#71BF44",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "M"
+  },
+  "my-market": {
+   "logo": null,
+   "tile": "#009640",
+   "brand": {
+    "background": "#009640",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "MY"
+  },
+  "netto": {
+   "logo": "/randomizer/logos/netto.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFE500",
+    "foreground": "#E30613"
+   },
+   "monogram": "N"
+  },
+  "netto-dk": {
+   "logo": "/randomizer/logos/netto-dk.png",
+   "tile": "#000000",
+   "brand": {
+    "background": "#000000",
+    "foreground": "#FFD400"
+   },
+   "monogram": "N"
+  },
+  "netto-is": {
+   "logo": "/randomizer/logos/netto-is.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#000000",
+    "foreground": "#FFD400"
+   },
+   "monogram": "N"
+  },
+  "netto-pl": {
+   "logo": "/randomizer/logos/netto-pl.png",
+   "tile": "#1C1C1E",
+   "brand": {
+    "background": "#FFE500",
+    "foreground": "#E30613"
+   },
+   "monogram": "N"
+  },
+  "new-world": {
+   "logo": null,
+   "tile": "#E4002B",
+   "brand": {
+    "background": "#E4002B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "NW"
+  },
+  "no-frills": {
+   "logo": "/randomizer/logos/no-frills.jpg",
+   "tile": "#FEE407",
+   "brand": {
+    "background": "#FFD200",
+    "foreground": "#000000"
+   },
+   "monogram": "NF"
+  },
+  "norma": {
+   "logo": "/randomizer/logos/norma.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#003DA5",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "NO"
+  },
+  "novo-atacarejo": {
+   "logo": null,
+   "tile": "#F58220",
+   "brand": {
+    "background": "#F58220",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "N"
+  },
+  "ok-store": {
+   "logo": "/randomizer/logos/ok-store.png",
+   "tile": "#F07800",
+   "brand": {
+    "background": "#E60012",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "OK"
+  },
+  "okay": {
+   "logo": null,
+   "tile": "#00A651",
+   "brand": {
+    "background": "#00A651",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "O"
+  },
+  "paknsave": {
+   "logo": "/randomizer/logos/paknsave.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFD100",
+    "foreground": "#000000"
+   },
+   "monogram": "PS"
+  },
+  "pam": {
+   "logo": "/randomizer/logos/pam.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0057A8",
+    "foreground": "#FFD200"
+   },
+   "monogram": "PM"
+  },
+  "pao-de-acucar": {
+   "logo": "/randomizer/logos/pao-de-acucar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "PA"
+  },
+  "penny": {
+   "logo": "/randomizer/logos/penny.png",
+   "tile": "#D01818",
+   "brand": {
+    "background": "#CD1414",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "penny-cz": {
+   "logo": "/randomizer/logos/penny-cz.png",
+   "tile": "#D01818",
+   "brand": {
+    "background": "#CD1414",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "penny-hu": {
+   "logo": "/randomizer/logos/penny-hu.png",
+   "tile": "#D01818",
+   "brand": {
+    "background": "#CD1414",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "pingo-doce": {
+   "logo": "/randomizer/logos/pingo-doce.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#008542",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "PD"
+  },
+  "plodine": {
+   "logo": "/randomizer/logos/plodine.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#005CA9",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "plus": {
+   "logo": "/randomizer/logos/plus.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00A03C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "poli": {
+   "logo": "/randomizer/logos/poli.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#004B93",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "prezunic": {
+   "logo": "/randomizer/logos/prezunic.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFD200"
+   },
+   "monogram": "P"
+  },
+  "prisma": {
+   "logo": "/randomizer/logos/prisma.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FF6600",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "publix": {
+   "logo": "/randomizer/logos/publix.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#007A33",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "P"
+  },
+  "raeward-fresh": {
+   "logo": null,
+   "tile": "#4C9A2A",
+   "brand": {
+    "background": "#4C9A2A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "RF"
+  },
+  "real-canadian-superstore": {
+   "logo": "/randomizer/logos/real-canadian-superstore.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#046A38",
+    "foreground": "#FFD100"
+   },
+   "monogram": "RC"
+  },
+  "rema1000": {
+   "logo": "/randomizer/logos/rema1000.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFD500",
+    "foreground": "#E30613"
+   },
+   "monogram": "R1"
+  },
+  "rema1000-no": {
+   "logo": "/randomizer/logos/rema1000-no.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFD500",
+    "foreground": "#E30613"
+   },
+   "monogram": "R1"
+  },
+  "rewe": {
+   "logo": "/randomizer/logos/rewe.png",
+   "tile": "#D00820",
+   "brand": {
+    "background": "#CC071E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "R"
+  },
+  "rossetto": {
+   "logo": null,
+   "tile": "#004F9F",
+   "brand": {
+    "background": "#004F9F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "R"
+  },
+  "s-market": {
+   "logo": "/randomizer/logos/s-market.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "safeway": {
+   "logo": "/randomizer/logos/safeway.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D52B1E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "sainsburys": {
+   "logo": "/randomizer/logos/sainsburys.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#F06C00",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "sale": {
+   "logo": "/randomizer/logos/sale.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SA"
+  },
+  "save-on-foods": {
+   "logo": "/randomizer/logos/save-on-foods.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#DA291C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SO"
+  },
+  "savegnago": {
+   "logo": null,
+   "tile": "#E87722",
+   "brand": {
+    "background": "#E87722",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "seiyu": {
+   "logo": "/randomizer/logos/seiyu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#005BAC",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SY"
+  },
+  "sklavenitis": {
+   "logo": "/randomizer/logos/sklavenitis.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#8E1B2E",
+    "foreground": "#F07C00"
+   },
+   "monogram": "Σ"
+  },
+  "sobeys": {
+   "logo": "/randomizer/logos/sobeys.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "sok": {
+   "logo": "/randomizer/logos/sok.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#FFD400",
+    "foreground": "#D3232A"
+   },
+   "monogram": "ŞOK"
+  },
+  "sonda": {
+   "logo": null,
+   "tile": "#E30613",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar": {
+   "logo": "/randomizer/logos/spar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar-ch": {
+   "logo": "/randomizer/logos/spar-ch.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar-dk": {
+   "logo": "/randomizer/logos/spar-dk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar-hu": {
+   "logo": "/randomizer/logos/spar-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar-nl": {
+   "logo": "/randomizer/logos/spar-nl.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spar-no": {
+   "logo": "/randomizer/logos/spar-no.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00713D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "spinneys": {
+   "logo": "/randomizer/logos/spinneys.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00693E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "stokrotka": {
+   "logo": "/randomizer/logos/stokrotka.png",
+   "tile": "#68A848",
+   "brand": {
+    "background": "#E4032E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "studenac": {
+   "logo": "/randomizer/logos/studenac.png",
+   "tile": "#FF7000",
+   "brand": {
+    "background": "#8DC63F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "summit": {
+   "logo": "/randomizer/logos/summit.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SM"
+  },
+  "super-muffato": {
+   "logo": "/randomizer/logos/super-muffato.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SM"
+  },
+  "super-u": {
+   "logo": null,
+   "tile": "#E30613",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "U"
+  },
+  "superbrugsen": {
+   "logo": "/randomizer/logos/superbrugsen.jpg",
+   "tile": "#930A12",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SB"
+  },
+  "supercor": {
+   "logo": "/randomizer/logos/supercor.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00A94F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "S"
+  },
+  "supermercados-bh": {
+   "logo": "/randomizer/logos/supermercados-bh.webp",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2231A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "BH"
+  },
+  "supervalue": {
+   "logo": null,
+   "tile": "#0066B3",
+   "brand": {
+    "background": "#0066B3",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "SV"
+  },
+  "target": {
+   "logo": "/randomizer/logos/target.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#CC0000",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "T"
+  },
+  "tarim-kredi": {
+   "logo": "/randomizer/logos/tarim-kredi.png",
+   "tile": "#007A3D",
+   "brand": {
+    "background": "#007A3D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "TK"
+  },
+  "tegut": {
+   "logo": "/randomizer/logos/tegut.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#EA5B0C",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "T"
+  },
+  "tempo": {
+   "logo": null,
+   "tile": "#C8102E",
+   "brand": {
+    "background": "#C8102E",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "T"
+  },
+  "tenda-atacado": {
+   "logo": null,
+   "tile": "#F7941D",
+   "brand": {
+    "background": "#F7941D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "T"
+  },
+  "terno": {
+   "logo": "/randomizer/logos/terno.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#009640",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "TE"
+  },
+  "tesco": {
+   "logo": "/randomizer/logos/tesco.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00539F",
+    "foreground": "#EE1C2E"
+   },
+   "monogram": "T"
+  },
+  "tesco-cz": {
+   "logo": "/randomizer/logos/tesco-cz.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00539F",
+    "foreground": "#EE1C2E"
+   },
+   "monogram": "T"
+  },
+  "tesco-hu": {
+   "logo": "/randomizer/logos/tesco-hu.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00539F",
+    "foreground": "#EE1C2E"
+   },
+   "monogram": "T"
+  },
+  "tesco-sk": {
+   "logo": "/randomizer/logos/tesco-sk.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00539F",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "T"
+  },
+  "thanopoulos": {
+   "logo": null,
+   "tile": "#1A1A1A",
+   "brand": {
+    "background": "#1A1A1A",
+    "foreground": "#C9A227"
+   },
+   "monogram": "Θ"
+  },
+  "tommy": {
+   "logo": null,
+   "tile": "#E30613",
+   "brand": {
+    "background": "#E30613",
+    "foreground": "#FFE500"
+   },
+   "monogram": "T"
+  },
+  "trader-joes": {
+   "logo": "/randomizer/logos/trader-joes.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#D81F26",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "TJ"
+  },
+  "tus": {
+   "logo": null,
+   "tile": "#005CA9",
+   "brand": {
+    "background": "#005CA9",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "TŠ"
+  },
+  "union-coop": {
+   "logo": null,
+   "tile": "#00843D",
+   "brand": {
+    "background": "#00843D",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "UC"
+  },
+  "volg": {
+   "logo": "/randomizer/logos/volg.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "V"
+  },
+  "vomar": {
+   "logo": "/randomizer/logos/vomar.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "V"
+  },
+  "waitrose": {
+   "logo": "/randomizer/logos/waitrose.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#5E8262",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "W"
+  },
+  "walmart": {
+   "logo": "/randomizer/logos/walmart.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0071CE",
+    "foreground": "#FFC220"
+   },
+   "monogram": "W"
+  },
+  "walmart-ca": {
+   "logo": "/randomizer/logos/walmart-ca.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#0071CE",
+    "foreground": "#FFC220"
+   },
+   "monogram": "W"
+  },
+  "whole-foods": {
+   "logo": "/randomizer/logos/whole-foods.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#00674B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "WF"
+  },
+  "willys": {
+   "logo": "/randomizer/logos/willys.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#E2001A",
+    "foreground": "#FFD400"
+   },
+   "monogram": "W"
+  },
+  "woolworths-au": {
+   "logo": "/randomizer/logos/woolworths-au.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#1E7B34",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "W"
+  },
+  "woolworths-nz": {
+   "logo": "/randomizer/logos/woolworths-nz.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#1E7B34",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "W"
+  },
+  "zabka": {
+   "logo": "/randomizer/logos/zabka.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#009B3A",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Ž"
+  },
+  "zaffari": {
+   "logo": "/randomizer/logos/zaffari.png",
+   "tile": "#FFFFFF",
+   "brand": {
+    "background": "#B5121B",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Z"
+  },
+  "zoom": {
+   "logo": null,
+   "tile": "#0072BC",
+   "brand": {
+    "background": "#0072BC",
+    "foreground": "#FFFFFF"
+   },
+   "monogram": "Z"
+  }
+ },
+ "languages": [
+  "de",
+  "en",
+  "cs",
+  "da",
+  "el",
+  "es",
+  "fi",
+  "fr",
+  "hr",
+  "hu",
+  "it",
+  "ja",
+  "nl",
+  "no",
+  "pl",
+  "pt",
+  "pt-BR",
+  "sk",
+  "sl",
+  "sv",
+  "tr"
+ ],
+ "texts": {
+  "de": {
+   "languageName": "Deutsch",
+   "regionNames": {
+    "DE": "Deutschland",
+    "AT": "Österreich",
+    "CH": "Schweiz",
+    "GB": "Großbritannien",
+    "US": "USA",
+    "ES": "Spanien",
+    "IT": "Italien",
+    "PT": "Portugal",
+    "FR": "Frankreich",
+    "NL": "Niederlande",
+    "BE": "Belgien",
+    "LU": "Luxemburg",
+    "DK": "Dänemark",
+    "NO": "Norwegen",
+    "FI": "Finnland",
+    "SE": "Schweden",
+    "CA": "Kanada",
+    "AU": "Australien",
+    "NZ": "Neuseeland",
+    "IS": "Island",
+    "AE": "Vereinigte Arabische Emirate",
+    "PL": "Polen",
+    "JP": "Japan",
+    "CZ": "Tschechien",
+    "HU": "Ungarn",
+    "GR": "Griechenland",
+    "HR": "Kroatien",
+    "TR": "Türkei",
+    "SK": "Slowakei",
+    "SI": "Slowenien",
+    "BR": "Brasilien"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Laden um die Ecke"
+   },
+   "mealTypes": {
+    "breakfast": "Frühstück",
+    "lunch": "Mittagessen",
+    "dinner": "Abendessen"
+   },
+   "persons": {
+    "one": "1 Person",
+    "other": "{{count}} Personen"
+   },
+   "diets": {
+    "omnivore": "Allesesser",
+    "vegetarian": "Vegetarisch",
+    "vegan": "Vegan",
+    "pescetarian": "Pescetarisch",
+    "halal": "Halal",
+    "low-carb": "Low Carb",
+    "gluten-free": "Glutenfrei",
+    "lactose-free": "Laktosefrei"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Küchenmaschine",
+    "rice-cooker": "Reiskocher",
+    "multicooker": "Multicooker",
+    "microwave": "Mikrowelle",
+    "toaster": "Toaster",
+    "oven": "Backofen",
+    "stove": "Herd",
+    "blender": "Mixer"
+   },
+   "preferences": {
+    "high-protein": "High Protein",
+    "quick-meals": "Schnell & einfach",
+    "meal-prep": "Meal Prep",
+    "comfort-food": "Comfort Food",
+    "exotic-dishes": "Ausgefallen & exotisch",
+    "german-classics": "Deutsche Klassiker",
+    "american-classics": "American Classics",
+    "spanish-classics": "Spanische Klassiker",
+    "italian-classics": "Italienische Klassiker",
+    "portuguese-classics": "Portugiesische Klassiker",
+    "french-classics": "Französische Klassiker",
+    "dutch-classics": "Niederländische Klassiker",
+    "danish-classics": "Dänische Klassiker",
+    "norwegian-classics": "Norwegische Klassiker",
+    "finnish-classics": "Finnische Klassiker",
+    "swedish-classics": "Schwedische Klassiker",
+    "canadian-classics": "Kanadische Klassiker",
+    "japanese-classics": "Japanische Klassiker",
+    "brazilian-classics": "Brasilianische Klassiker"
+   }
+  },
+  "en": {
+   "languageName": "English",
+   "regionNames": {
+    "DE": "Germany",
+    "AT": "Austria",
+    "CH": "Switzerland",
+    "GB": "United Kingdom",
+    "US": "United States",
+    "ES": "Spain",
+    "IT": "Italy",
+    "PT": "Portugal",
+    "FR": "France",
+    "NL": "Netherlands",
+    "BE": "Belgium",
+    "LU": "Luxembourg",
+    "DK": "Denmark",
+    "NO": "Norway",
+    "FI": "Finland",
+    "SE": "Sweden",
+    "CA": "Canada",
+    "AU": "Australia",
+    "NZ": "New Zealand",
+    "IS": "Iceland",
+    "AE": "United Arab Emirates",
+    "PL": "Poland",
+    "JP": "Japan",
+    "CZ": "Czechia",
+    "HU": "Hungary",
+    "GR": "Greece",
+    "HR": "Croatia",
+    "TR": "Türkiye",
+    "SK": "Slovakia",
+    "SI": "Slovenia",
+    "BR": "Brazil"
+   },
+   "supermarkets": {
+    "aldi-sued-nord": "Aldi Süd/Nord",
+    "lidl": "LIDL",
+    "penny": "Penny",
+    "netto": "Netto",
+    "rewe": "REWE",
+    "edeka": "EDEKA",
+    "kaufland": "Kaufland",
+    "globus": "Globus",
+    "tegut": "tegut",
+    "norma": "Norma",
+    "billa": "BILLA",
+    "spar": "SPAR",
+    "hofer": "HOFER",
+    "mpreis": "MPREIS",
+    "merkur": "Merkur",
+    "migros": "Migros",
+    "coop": "Coop",
+    "denner": "Denner",
+    "aldi-suisse": "Aldi Suisse",
+    "lidl-ch": "LIDL",
+    "volg": "Volg",
+    "spar-ch": "SPAR",
+    "tesco": "Tesco",
+    "sainsburys": "Sainsbury's",
+    "asda": "ASDA",
+    "morrisons": "Morrisons",
+    "aldi-uk": "ALDI",
+    "lidl-uk": "LIDL",
+    "iceland": "Iceland",
+    "waitrose": "Waitrose",
+    "coop-uk": "Co-op",
+    "walmart": "Walmart",
+    "kroger": "Kroger",
+    "aldi": "ALDI",
+    "target": "Target",
+    "costco": "Costco",
+    "trader-joes": "Trader Joe's",
+    "safeway": "Safeway",
+    "whole-foods": "Whole Foods",
+    "publix": "Publix",
+    "mercadona": "Mercadona",
+    "carrefour": "Carrefour",
+    "dia": "Dia",
+    "eroski": "Eroski",
+    "alcampo": "Alcampo",
+    "consum": "Consum",
+    "family-cash": "Family Cash",
+    "gadis": "Gadis",
+    "supercor": "Supercor",
+    "cash-fresh": "Cash Fresh",
+    "esselunga": "Esselunga",
+    "conad": "Conad",
+    "coop-it": "Coop",
+    "eurospin": "Eurospin",
+    "eurospar": "Eurospar",
+    "despar": "Despar",
+    "rossetto": "Rossetto",
+    "migross": "Migross",
+    "italmark": "Italmark",
+    "poli": "Poli",
+    "il-gigante": "Il Gigante",
+    "pam": "PAM Panorama",
+    "continente": "Continente",
+    "pingo-doce": "Pingo Doce",
+    "auchan": "Auchan",
+    "intermarche": "Intermarché",
+    "minipreco": "Minipreço",
+    "leclerc": "E.Leclerc",
+    "super-u": "Super U",
+    "monoprix": "Monoprix",
+    "casino": "Casino",
+    "albert-heijn": "Albert Heijn",
+    "jumbo": "Jumbo",
+    "plus": "PLUS",
+    "dirk": "Dirk",
+    "hoogvliet": "Hoogvliet",
+    "vomar": "Vomar",
+    "spar-nl": "SPAR",
+    "colruyt": "Colruyt",
+    "delhaize": "Delhaize",
+    "okay": "OKay",
+    "cactus": "Cactus",
+    "match": "Match",
+    "rema1000": "Rema 1000",
+    "netto-dk": "Netto",
+    "lidl-dk": "LIDL",
+    "foetex": "føtex",
+    "bilka": "Bilka",
+    "fakta": "Fakta",
+    "superbrugsen": "SuperBrugsen",
+    "spar-dk": "SPAR",
+    "irma": "Irma",
+    "kiwi": "KIWI",
+    "rema1000-no": "Rema 1000",
+    "bunnpris": "Bunnpris",
+    "coop-extra": "Coop Extra",
+    "coop-mega": "Coop Mega",
+    "meny": "Meny",
+    "joker": "Joker",
+    "spar-no": "SPAR",
+    "s-market": "S-market",
+    "k-market": "K-Market",
+    "prisma": "Prisma",
+    "k-supermarket": "K-Supermarket",
+    "k-citymarket": "K-Citymarket",
+    "sale": "Sale",
+    "alepa": "Alepa",
+    "ica": "ICA",
+    "coop-se": "Coop",
+    "willys": "Willys",
+    "hemkop": "Hemköp",
+    "lidl-se": "LIDL",
+    "citygross": "City Gross",
+    "tempo": "Tempo",
+    "matoppet": "MatÖppet",
+    "no-frills": "No Frills",
+    "food-basics": "Food Basics",
+    "freshco": "FreshCo",
+    "real-canadian-superstore": "Real Canadian Superstore",
+    "loblaws": "Loblaws",
+    "metro-ca": "Metro",
+    "sobeys": "Sobeys",
+    "save-on-foods": "Save-On-Foods",
+    "walmart-ca": "Walmart",
+    "woolworths-au": "Woolworths",
+    "coles": "Coles",
+    "aldi-au": "ALDI",
+    "iga": "IGA",
+    "costco-au": "Costco",
+    "foodworks": "FoodWorks",
+    "drakes": "Drakes",
+    "harris-farm": "Harris Farm Markets",
+    "paknsave": "PAK'nSAVE",
+    "new-world": "New World",
+    "woolworths-nz": "Woolworths",
+    "four-square": "Four Square",
+    "fresh-choice": "Fresh Choice",
+    "supervalue": "SuperValue",
+    "raeward-fresh": "Raeward Fresh",
+    "farro-fresh": "Farro Fresh",
+    "bonus": "Bónus",
+    "netto-is": "Nettó",
+    "kronan": "Krónan",
+    "hagkaup": "Hagkaup",
+    "fjardarkaup": "Fjarðarkaup",
+    "union-coop": "Union Coop",
+    "lulu": "Lulu Hypermarket",
+    "carrefour-ae": "Carrefour",
+    "choithrams": "Choithrams",
+    "zoom": "Zoom",
+    "spinneys": "Spinneys",
+    "biedronka": "Biedronka",
+    "lidl-pl": "Lidl",
+    "dino": "Dino",
+    "kaufland-pl": "Kaufland",
+    "aldi-pl": "ALDI",
+    "netto-pl": "Netto",
+    "auchan-pl": "Auchan",
+    "carrefour-pl": "Carrefour",
+    "stokrotka": "Stokrotka",
+    "gyomu-super": "業務スーパー",
+    "ok-store": "オーケー",
+    "lopia": "ロピア",
+    "seiyu": "西友",
+    "aeon": "イオン",
+    "ito-yokado": "イトーヨーカドー",
+    "summit": "サミット",
+    "life-jp": "ライフ",
+    "maibasuketto": "まいばすけっと",
+    "lidl-cz": "Lidl",
+    "kaufland-cz": "Kaufland",
+    "albert": "Albert",
+    "billa-cz": "Billa",
+    "penny-cz": "Penny Market",
+    "tesco-cz": "Tesco",
+    "globus-cz": "Globus",
+    "coop-cz": "COOP",
+    "zabka": "Žabka",
+    "lidl-hu": "Lidl",
+    "aldi-hu": "ALDI",
+    "penny-hu": "PENNY",
+    "tesco-hu": "Tesco",
+    "auchan-hu": "Auchan",
+    "spar-hu": "SPAR",
+    "kaufland-hu": "Kaufland",
+    "cba": "CBA",
+    "coop-hu": "COOP",
+    "sklavenitis": "Σκλαβενίτης",
+    "ab-vasilopoulos": "ΑΒ Βασιλόπουλος",
+    "masoutis": "Μασούτης",
+    "my-market": "My market",
+    "galaxias": "Γαλαξίας",
+    "bazaar": "Bazaar",
+    "kritikos": "Κρητικός",
+    "thanopoulos": "Θανόπουλος",
+    "konzum": "Konzum",
+    "plodine": "Plodine",
+    "studenac": "Studenac",
+    "tommy": "Tommy",
+    "ktc": "KTC",
+    "bim": "BİM",
+    "a101": "A101",
+    "sok": "ŞOK",
+    "tarim-kredi": "Tarım Kredi",
+    "hakmar": "Hakmar",
+    "file-market": "File",
+    "carrefoursa": "CarrefourSA",
+    "migros-tr": "Migros",
+    "macrocenter": "Macrocenter",
+    "tesco-sk": "Tesco",
+    "coop-jednota": "COOP Jednota",
+    "terno": "Terno",
+    "kraj": "Kraj",
+    "fresh-sk": "Fresh",
+    "mercator": "Mercator",
+    "tus": "Tuš",
+    "jager": "Jager",
+    "assai": "Assaí Atacadista",
+    "atacadao": "Atacadão",
+    "carrefour-br": "Carrefour",
+    "pao-de-acucar": "Pão de Açúcar",
+    "extra-mercado": "Extra Mercado",
+    "mateus": "Mateus Supermercados",
+    "supermercados-bh": "Supermercados BH",
+    "super-muffato": "Super Muffato",
+    "comper": "Comper",
+    "koch": "Koch",
+    "gbarbosa": "GBarbosa",
+    "prezunic": "Prezunic",
+    "guanabara": "Guanabara",
+    "zaffari": "Zaffari",
+    "sonda": "Sonda",
+    "savegnago": "Savegnago",
+    "tenda-atacado": "Tenda Atacado",
+    "mart-minas": "Mart Minas",
+    "novo-atacarejo": "Novo Atacarejo",
+    "condor": "Condor",
+    "mercado-bairro": "Neighborhood store"
+   },
+   "mealTypes": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner"
+   },
+   "persons": {
+    "one": "1 person",
+    "other": "{{count}} people"
+   },
+   "diets": {
+    "omnivore": "Omnivore",
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "pescetarian": "Pescetarian",
+    "halal": "Halal",
+    "low-carb": "Low Carb",
+    "gluten-free": "Gluten-Free",
+    "lactose-free": "Lactose-Free"
+   },
+   "equipment": {
+    "air-fryer": "Air Fryer",
+    "food-processor": "Food Processor",
+    "rice-cooker": "Rice Cooker",
+    "multicooker": "Multicooker",
+    "microwave": "Microwave",
+    "toaster": "Toaster",
+    "oven": "Oven",
+    "stove": "Stove",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "High Protein",
+    "quick-meals": "Quick & Easy",
+    "meal-prep": "Meal Prep",
+    "comfort-food": "Comfort Food",
+    "exotic-dishes": "Adventurous & exotic",
+    "german-classics": "German Classics",
+    "american-classics": "American Classics",
+    "spanish-classics": "Spanish Classics",
+    "italian-classics": "Italian Classics",
+    "portuguese-classics": "Portuguese Classics",
+    "french-classics": "French Classics",
+    "dutch-classics": "Dutch Classics",
+    "danish-classics": "Danish Classics",
+    "norwegian-classics": "Norwegian Classics",
+    "finnish-classics": "Finnish Classics",
+    "swedish-classics": "Swedish Classics",
+    "canadian-classics": "Canadian Classics",
+    "japanese-classics": "Japanese Classics",
+    "brazilian-classics": "Brazilian Classics"
+   }
+  },
+  "cs": {
+   "languageName": "Čeština",
+   "regionNames": {
+    "DE": "Německo",
+    "AT": "Rakousko",
+    "CH": "Švýcarsko",
+    "GB": "Spojené království",
+    "US": "Spojené státy",
+    "ES": "Španělsko",
+    "IT": "Itálie",
+    "PT": "Portugalsko",
+    "FR": "Francie",
+    "NL": "Nizozemsko",
+    "BE": "Belgie",
+    "LU": "Lucembursko",
+    "DK": "Dánsko",
+    "NO": "Norsko",
+    "FI": "Finsko",
+    "SE": "Švédsko",
+    "CA": "Kanada",
+    "AU": "Austrálie",
+    "NZ": "Nový Zéland",
+    "IS": "Island",
+    "AE": "Spojené arabské emiráty",
+    "PL": "Polsko",
+    "JP": "Japonsko",
+    "CZ": "Česko",
+    "HU": "Maďarsko",
+    "GR": "Řecko",
+    "HR": "Chorvatsko",
+    "TR": "Turecko",
+    "SK": "Slovensko",
+    "SI": "Slovinsko",
+    "BR": "Brazílie"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Obchod za rohem"
+   },
+   "mealTypes": {
+    "breakfast": "Snídaně",
+    "lunch": "Oběd",
+    "dinner": "Večeře"
+   },
+   "persons": {
+    "other": "{{count}} osob",
+    "one": "1 osoba",
+    "many": "{{count}} osoby",
+    "few": "{{count}} osoby"
+   },
+   "diets": {
+    "omnivore": "Všežravec",
+    "vegetarian": "Vegetariánská",
+    "vegan": "Veganská",
+    "pescetarian": "Pescetariánská",
+    "halal": "Halal",
+    "low-carb": "Nízkosacharidová",
+    "gluten-free": "Bez lepku",
+    "lactose-free": "Bez laktózy"
+   },
+   "equipment": {
+    "air-fryer": "Horkovzdušná fritéza",
+    "food-processor": "Kuchyňský robot",
+    "rice-cooker": "Rýžovar",
+    "multicooker": "Multifunkční hrnec",
+    "microwave": "Mikrovlnná trouba",
+    "toaster": "Toustovač",
+    "oven": "Trouba",
+    "stove": "Sporák",
+    "blender": "Mixér"
+   },
+   "preferences": {
+    "high-protein": "Hodně bílkovin",
+    "quick-meals": "Rychlé a jednoduché",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Nevšední a exotické",
+    "german-classics": "Německá klasika",
+    "american-classics": "Americká klasika",
+    "spanish-classics": "Španělská klasika",
+    "italian-classics": "Italská klasika",
+    "portuguese-classics": "Portugalská klasika",
+    "french-classics": "Francouzská klasika",
+    "dutch-classics": "Nizozemská klasika",
+    "danish-classics": "Dánská klasika",
+    "norwegian-classics": "Norská klasika",
+    "finnish-classics": "Finská klasika",
+    "swedish-classics": "Švédská klasika",
+    "canadian-classics": "Kanadská klasika",
+    "japanese-classics": "Japonská klasika",
+    "brazilian-classics": "Brazilská klasika"
+   }
+  },
+  "da": {
+   "languageName": "Dansk",
+   "regionNames": {
+    "DE": "Tyskland",
+    "AT": "Østrig",
+    "CH": "Schweiz",
+    "GB": "Storbritannien",
+    "US": "USA",
+    "ES": "Spanien",
+    "IT": "Italien",
+    "PT": "Portugal",
+    "FR": "Frankrig",
+    "NL": "Holland",
+    "BE": "Belgien",
+    "LU": "Luxembourg",
+    "DK": "Danmark",
+    "NO": "Norge",
+    "FI": "Finland",
+    "SE": "Sverige",
+    "CA": "Canada",
+    "AU": "Australien",
+    "NZ": "New Zealand",
+    "IS": "Island",
+    "AE": "Forenede Arabiske Emirater",
+    "PL": "Polen",
+    "JP": "Japan",
+    "CZ": "Tjekkiet",
+    "HU": "Ungarn",
+    "GR": "Grækenland",
+    "HR": "Kroatien",
+    "TR": "Tyrkiet",
+    "SK": "Slovakiet",
+    "SI": "Slovenien",
+    "BR": "Brasilien"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Nærbutik"
+   },
+   "mealTypes": {
+    "breakfast": "Morgenmad",
+    "lunch": "Frokost",
+    "dinner": "Aftensmad"
+   },
+   "persons": {
+    "one": "1 person",
+    "other": "{{count}} personer"
+   },
+   "diets": {
+    "omnivore": "Alt-æder",
+    "vegetarian": "Vegetar",
+    "vegan": "Vegansk",
+    "pescetarian": "Pescetar",
+    "halal": "Halal",
+    "low-carb": "Lavt kulhydrat",
+    "gluten-free": "Glutenfri",
+    "lactose-free": "Laktosefri"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Foodprocessor",
+    "rice-cooker": "Riskoger",
+    "multicooker": "Multikoger",
+    "microwave": "Mikroovn",
+    "toaster": "Brødrister",
+    "oven": "Ovn",
+    "stove": "Komfur",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Proteinrigt",
+    "quick-meals": "Hurtigt og nemt",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Vovet & eksotisk",
+    "german-classics": "Tyske klassikere",
+    "american-classics": "Amerikanske klassikere",
+    "spanish-classics": "Spanske klassikere",
+    "italian-classics": "Italienske klassikere",
+    "portuguese-classics": "Portugisiske klassikere",
+    "french-classics": "Franske klassikere",
+    "dutch-classics": "Hollandske klassikere",
+    "danish-classics": "Danske klassikere",
+    "norwegian-classics": "Norske klassikere",
+    "finnish-classics": "Finske klassikere",
+    "swedish-classics": "Svenske klassikere",
+    "canadian-classics": "Canadiske klassikere",
+    "japanese-classics": "Japanske klassikere",
+    "brazilian-classics": "Brasilianske klassikere"
+   }
+  },
+  "el": {
+   "languageName": "Ελληνικά",
+   "regionNames": {
+    "DE": "Γερμανία",
+    "AT": "Αυστρία",
+    "CH": "Ελβετία",
+    "GB": "Ηνωμένο Βασίλειο",
+    "US": "Ηνωμένες Πολιτείες",
+    "ES": "Ισπανία",
+    "IT": "Ιταλία",
+    "PT": "Πορτογαλία",
+    "FR": "Γαλλία",
+    "NL": "Ολλανδία",
+    "BE": "Βέλγιο",
+    "LU": "Λουξεμβούργο",
+    "DK": "Δανία",
+    "NO": "Νορβηγία",
+    "FI": "Φινλανδία",
+    "SE": "Σουηδία",
+    "CA": "Καναδάς",
+    "AU": "Αυστραλία",
+    "NZ": "Νέα Ζηλανδία",
+    "IS": "Ισλανδία",
+    "AE": "Ηνωμένα Αραβικά Εμιράτα",
+    "PL": "Πολωνία",
+    "JP": "Ιαπωνία",
+    "CZ": "Τσεχία",
+    "HU": "Ουγγαρία",
+    "GR": "Ελλάδα",
+    "HR": "Κροατία",
+    "TR": "Τουρκία",
+    "SK": "Σλοβακία",
+    "SI": "Σλοβενία",
+    "BR": "Βραζιλία"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Μπακάλικο γειτονιάς"
+   },
+   "mealTypes": {
+    "breakfast": "Πρωινό",
+    "lunch": "Μεσημεριανό",
+    "dinner": "Βραδινό"
+   },
+   "persons": {
+    "one": "1 άτομο",
+    "other": "{{count}} άτομα"
+   },
+   "diets": {
+    "omnivore": "Παμφάγος",
+    "vegetarian": "Χορτοφαγική",
+    "vegan": "Vegan",
+    "pescetarian": "Ψαροφαγική",
+    "halal": "Halal",
+    "low-carb": "Low carb",
+    "gluten-free": "Χωρίς γλουτένη",
+    "lactose-free": "Χωρίς λακτόζη"
+   },
+   "equipment": {
+    "air-fryer": "Air fryer",
+    "food-processor": "Πολυμηχάνημα κουζίνας",
+    "rice-cooker": "Ρυζομάγειρας",
+    "multicooker": "Χύτρα πολλαπλών χρήσεων",
+    "microwave": "Φούρνος μικροκυμάτων",
+    "toaster": "Τοστιέρα",
+    "oven": "Φούρνος",
+    "stove": "Μάτια κουζίνας",
+    "blender": "Μπλέντερ"
+   },
+   "preferences": {
+    "high-protein": "Πλούσια σε πρωτεΐνη",
+    "quick-meals": "Γρήγορα & εύκολα",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Τολμηρά & εξωτικά",
+    "german-classics": "Γερμανικά κλασικά",
+    "american-classics": "Αμερικανικά κλασικά",
+    "spanish-classics": "Ισπανικά κλασικά",
+    "italian-classics": "Ιταλικά κλασικά",
+    "portuguese-classics": "Πορτογαλικά κλασικά",
+    "french-classics": "Γαλλικά κλασικά",
+    "dutch-classics": "Ολλανδικά κλασικά",
+    "danish-classics": "Δανέζικα κλασικά",
+    "norwegian-classics": "Νορβηγικά κλασικά",
+    "finnish-classics": "Φινλανδικά κλασικά",
+    "swedish-classics": "Σουηδικά κλασικά",
+    "canadian-classics": "Καναδικά κλασικά",
+    "japanese-classics": "Ιαπωνικά κλασικά",
+    "brazilian-classics": "Βραζιλιάνικα κλασικά"
+   }
+  },
+  "es": {
+   "languageName": "Español",
+   "regionNames": {
+    "DE": "Alemania",
+    "AT": "Austria",
+    "CH": "Suiza",
+    "GB": "Reino Unido",
+    "US": "Estados Unidos",
+    "ES": "España",
+    "IT": "Italia",
+    "PT": "Portugal",
+    "FR": "Francia",
+    "NL": "Países Bajos",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "DK": "Dinamarca",
+    "NO": "Noruega",
+    "FI": "Finlandia",
+    "SE": "Suecia",
+    "CA": "Canadá",
+    "AU": "Australia",
+    "NZ": "Nueva Zelanda",
+    "IS": "Islandia",
+    "AE": "Emiratos Árabes Unidos",
+    "PL": "Polonia",
+    "JP": "Japón",
+    "CZ": "Chequia",
+    "HU": "Hungría",
+    "GR": "Grecia",
+    "HR": "Croacia",
+    "TR": "Turquía",
+    "SK": "Eslovaquia",
+    "SI": "Eslovenia",
+    "BR": "Brasil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Tienda de barrio"
+   },
+   "mealTypes": {
+    "breakfast": "Desayuno",
+    "lunch": "Almuerzo",
+    "dinner": "Cena"
+   },
+   "persons": {
+    "one": "1 persona",
+    "other": "{{count}} personas"
+   },
+   "diets": {
+    "omnivore": "De todo",
+    "vegetarian": "Vegetariana",
+    "vegan": "Vegana",
+    "pescetarian": "Pescetariana",
+    "halal": "Halal",
+    "low-carb": "Baja en carbohidratos",
+    "gluten-free": "Sin gluten",
+    "lactose-free": "Sin lactosa"
+   },
+   "equipment": {
+    "air-fryer": "Freidora de aire",
+    "food-processor": "Robot de cocina",
+    "rice-cooker": "Arrocera",
+    "multicooker": "Olla multifunción",
+    "microwave": "Microondas",
+    "toaster": "Tostadora",
+    "oven": "Horno",
+    "stove": "Fogón",
+    "blender": "Batidora"
+   },
+   "preferences": {
+    "high-protein": "Alto en proteína",
+    "quick-meals": "Rápido y fácil",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Atrevido y exótico",
+    "german-classics": "Clásicos alemanes",
+    "american-classics": "Clásicos americanos",
+    "spanish-classics": "Clásicos españoles",
+    "italian-classics": "Clásicos italianos",
+    "portuguese-classics": "Clásicos portugueses",
+    "french-classics": "Clásicos franceses",
+    "dutch-classics": "Clásicos neerlandeses",
+    "danish-classics": "Clásicos daneses",
+    "norwegian-classics": "Clásicos noruegos",
+    "finnish-classics": "Clásicos finlandeses",
+    "swedish-classics": "Clásicos suecos",
+    "canadian-classics": "Clásicos canadienses",
+    "japanese-classics": "Clásicos japoneses",
+    "brazilian-classics": "Clásicos brasileños"
+   }
+  },
+  "fi": {
+   "languageName": "Suomi",
+   "regionNames": {
+    "DE": "Saksa",
+    "AT": "Itävalta",
+    "CH": "Sveitsi",
+    "GB": "Yhdistynyt kuningaskunta",
+    "US": "Yhdysvallat",
+    "ES": "Espanja",
+    "IT": "Italia",
+    "PT": "Portugali",
+    "FR": "Ranska",
+    "NL": "Alankomaat",
+    "BE": "Belgia",
+    "LU": "Luxemburg",
+    "DK": "Tanska",
+    "NO": "Norja",
+    "FI": "Suomi",
+    "SE": "Ruotsi",
+    "CA": "Kanada",
+    "AU": "Australia",
+    "NZ": "Uusi-Seelanti",
+    "IS": "Islanti",
+    "AE": "Arabiemiirikunnat",
+    "PL": "Puola",
+    "JP": "Japani",
+    "CZ": "Tšekki",
+    "HU": "Unkari",
+    "GR": "Kreikka",
+    "HR": "Kroatia",
+    "TR": "Turkki",
+    "SK": "Slovakia",
+    "SI": "Slovenia",
+    "BR": "Brasilia"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Lähikauppa"
+   },
+   "mealTypes": {
+    "breakfast": "Aamiainen",
+    "lunch": "Lounas",
+    "dinner": "Päivällinen"
+   },
+   "persons": {
+    "one": "1 henkilö",
+    "other": "{{count}} henkilöä"
+   },
+   "diets": {
+    "omnivore": "Sekaruokavalio",
+    "vegetarian": "Kasvisruoka",
+    "vegan": "Vegaani",
+    "pescetarian": "Peskitaarinen",
+    "halal": "Halal",
+    "low-carb": "Vähähiilihydraattinen",
+    "gluten-free": "Gluteeniton",
+    "lactose-free": "Laktoositon"
+   },
+   "equipment": {
+    "air-fryer": "Ilmakeitin",
+    "food-processor": "Yleiskone",
+    "rice-cooker": "Riisikeitin",
+    "multicooker": "Monitoimikeitin",
+    "microwave": "Mikroaaltouuni",
+    "toaster": "Leivänpaahdin",
+    "oven": "Uuni",
+    "stove": "Liesi",
+    "blender": "Tehosekoitin"
+   },
+   "preferences": {
+    "high-protein": "Proteiinipitoinen",
+    "quick-meals": "Nopeaa ja helppoa",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Rohkea & eksoottinen",
+    "german-classics": "Saksalaiset klassikot",
+    "american-classics": "Amerikkalaiset klassikot",
+    "spanish-classics": "Espanjalaiset klassikot",
+    "italian-classics": "Italialaiset klassikot",
+    "portuguese-classics": "Portugalilaiset klassikot",
+    "french-classics": "Ranskalaiset klassikot",
+    "dutch-classics": "Hollantilaiset klassikot",
+    "danish-classics": "Tanskalaiset klassikot",
+    "norwegian-classics": "Norjalaiset klassikot",
+    "finnish-classics": "Suomalaiset klassikot",
+    "swedish-classics": "Ruotsalaiset klassikot",
+    "canadian-classics": "Kanadalaiset klassikot",
+    "japanese-classics": "Japanilaiset klassikot",
+    "brazilian-classics": "Brasilialaiset klassikot"
+   }
+  },
+  "fr": {
+   "languageName": "Français",
+   "regionNames": {
+    "DE": "Allemagne",
+    "AT": "Autriche",
+    "CH": "Suisse",
+    "GB": "Royaume-Uni",
+    "US": "États-Unis",
+    "ES": "Espagne",
+    "IT": "Italie",
+    "PT": "Portugal",
+    "FR": "France",
+    "NL": "Pays-Bas",
+    "BE": "Belgique",
+    "LU": "Luxembourg",
+    "DK": "Danemark",
+    "NO": "Norvège",
+    "FI": "Finlande",
+    "SE": "Suède",
+    "CA": "Canada",
+    "AU": "Australie",
+    "NZ": "Nouvelle-Zélande",
+    "IS": "Islande",
+    "AE": "Émirats arabes unis",
+    "PL": "Pologne",
+    "JP": "Japon",
+    "CZ": "Tchéquie",
+    "HU": "Hongrie",
+    "GR": "Grèce",
+    "HR": "Croatie",
+    "TR": "Turquie",
+    "SK": "Slovaquie",
+    "SI": "Slovénie",
+    "BR": "Brésil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Épicerie de quartier"
+   },
+   "mealTypes": {
+    "breakfast": "Petit-déjeuner",
+    "lunch": "Déjeuner",
+    "dinner": "Dîner"
+   },
+   "persons": {
+    "one": "1 personne",
+    "other": "{{count}} personnes"
+   },
+   "diets": {
+    "omnivore": "Omnivore",
+    "vegetarian": "Végétarien",
+    "vegan": "Végétalien",
+    "pescetarian": "Pescétarien",
+    "halal": "Halal",
+    "low-carb": "Low carb",
+    "gluten-free": "Sans gluten",
+    "lactose-free": "Sans lactose"
+   },
+   "equipment": {
+    "air-fryer": "Friteuse à air",
+    "food-processor": "Robot de cuisine",
+    "rice-cooker": "Cuiseur à riz",
+    "multicooker": "Multicuiseur",
+    "microwave": "Micro-ondes",
+    "toaster": "Grille-pain",
+    "oven": "Four",
+    "stove": "Plaques de cuisson",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Riche en protéines",
+    "quick-meals": "Rapide & facile",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Audacieux & exotique",
+    "german-classics": "Classiques allemands",
+    "american-classics": "Classiques américains",
+    "spanish-classics": "Classiques espagnols",
+    "italian-classics": "Classiques italiens",
+    "portuguese-classics": "Classiques portugais",
+    "french-classics": "Classiques français",
+    "dutch-classics": "Classiques néerlandais",
+    "danish-classics": "Classiques danois",
+    "norwegian-classics": "Classiques norvégiens",
+    "finnish-classics": "Classiques finlandais",
+    "swedish-classics": "Classiques suédois",
+    "canadian-classics": "Classiques canadiens",
+    "japanese-classics": "Classiques japonais",
+    "brazilian-classics": "Classiques brésiliens"
+   }
+  },
+  "hr": {
+   "languageName": "Hrvatski",
+   "regionNames": {
+    "DE": "Njemačka",
+    "AT": "Austrija",
+    "CH": "Švicarska",
+    "GB": "Ujedinjeno Kraljevstvo",
+    "US": "Sjedinjene Američke Države",
+    "ES": "Španjolska",
+    "IT": "Italija",
+    "PT": "Portugal",
+    "FR": "Francuska",
+    "NL": "Nizozemska",
+    "BE": "Belgija",
+    "LU": "Luksemburg",
+    "DK": "Danska",
+    "NO": "Norveška",
+    "FI": "Finska",
+    "SE": "Švedska",
+    "CA": "Kanada",
+    "AU": "Australija",
+    "NZ": "Novi Zeland",
+    "IS": "Island",
+    "AE": "Ujedinjeni Arapski Emirati",
+    "PL": "Poljska",
+    "JP": "Japan",
+    "CZ": "Češka",
+    "HU": "Mađarska",
+    "GR": "Grčka",
+    "HR": "Hrvatska",
+    "TR": "Turska",
+    "SK": "Slovačka",
+    "SI": "Slovenija",
+    "BR": "Brazil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Kvartovski dućan"
+   },
+   "mealTypes": {
+    "breakfast": "Doručak",
+    "lunch": "Ručak",
+    "dinner": "Večera"
+   },
+   "persons": {
+    "one": "1 osoba",
+    "few": "{{count}} osobe",
+    "other": "{{count}} osoba"
+   },
+   "diets": {
+    "omnivore": "Sve jedem",
+    "vegetarian": "Vegetarijanska",
+    "vegan": "Veganska",
+    "pescetarian": "Pescetarijanska",
+    "halal": "Halal",
+    "low-carb": "Niskougljikohidratna",
+    "gluten-free": "Bez glutena",
+    "lactose-free": "Bez laktoze"
+   },
+   "equipment": {
+    "air-fryer": "Friteza na vrući zrak",
+    "food-processor": "Multipraktik",
+    "rice-cooker": "Kuhalo za rižu",
+    "multicooker": "Multikuhalo",
+    "microwave": "Mikrovalna",
+    "toaster": "Toster",
+    "oven": "Pećnica",
+    "stove": "Štednjak",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Puno proteina",
+    "quick-meals": "Brzo i jednostavno",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Pustolovno i egzotično",
+    "german-classics": "Njemački klasici",
+    "american-classics": "Američki klasici",
+    "spanish-classics": "Španjolski klasici",
+    "italian-classics": "Talijanski klasici",
+    "portuguese-classics": "Portugalski klasici",
+    "french-classics": "Francuski klasici",
+    "dutch-classics": "Nizozemski klasici",
+    "danish-classics": "Danski klasici",
+    "norwegian-classics": "Norveški klasici",
+    "finnish-classics": "Finski klasici",
+    "swedish-classics": "Švedski klasici",
+    "canadian-classics": "Kanadski klasici",
+    "japanese-classics": "Japanski klasici",
+    "brazilian-classics": "Brazilski klasici"
+   }
+  },
+  "hu": {
+   "languageName": "Magyar",
+   "regionNames": {
+    "DE": "Németország",
+    "AT": "Ausztria",
+    "CH": "Svájc",
+    "GB": "Egyesült Királyság",
+    "US": "Egyesült Államok",
+    "ES": "Spanyolország",
+    "IT": "Olaszország",
+    "PT": "Portugália",
+    "FR": "Franciaország",
+    "NL": "Hollandia",
+    "BE": "Belgium",
+    "LU": "Luxemburg",
+    "DK": "Dánia",
+    "NO": "Norvégia",
+    "FI": "Finnország",
+    "SE": "Svédország",
+    "CA": "Kanada",
+    "AU": "Ausztrália",
+    "NZ": "Új-Zéland",
+    "IS": "Izland",
+    "AE": "Egyesült Arab Emírségek",
+    "PL": "Lengyelország",
+    "JP": "Japán",
+    "CZ": "Csehország",
+    "HU": "Magyarország",
+    "GR": "Görögország",
+    "HR": "Horvátország",
+    "TR": "Törökország",
+    "SK": "Szlovákia",
+    "SI": "Szlovénia",
+    "BR": "Brazília"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Sarki bolt"
+   },
+   "mealTypes": {
+    "breakfast": "Reggeli",
+    "lunch": "Ebéd",
+    "dinner": "Vacsora"
+   },
+   "persons": {
+    "other": "{{count}} fő",
+    "one": "1 fő"
+   },
+   "diets": {
+    "omnivore": "Mindenevő",
+    "vegetarian": "Vegetáriánus",
+    "vegan": "Vegán",
+    "pescetarian": "Peszketáriánus",
+    "halal": "Halal",
+    "low-carb": "Alacsony szénhidrát",
+    "gluten-free": "Gluténmentes",
+    "lactose-free": "Laktózmentes"
+   },
+   "equipment": {
+    "air-fryer": "Forrólevegős sütő",
+    "food-processor": "Konyhai robotgép",
+    "rice-cooker": "Rizsfőző",
+    "multicooker": "Multifunkciós főzőedény",
+    "microwave": "Mikrohullámú sütő",
+    "toaster": "Kenyérpirító",
+    "oven": "Sütő",
+    "stove": "Tűzhely",
+    "blender": "Turmixgép"
+   },
+   "preferences": {
+    "high-protein": "Fehérjedús",
+    "quick-meals": "Gyors és egyszerű",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Különleges és egzotikus",
+    "german-classics": "Német klasszikusok",
+    "american-classics": "Amerikai klasszikusok",
+    "spanish-classics": "Spanyol klasszikusok",
+    "italian-classics": "Olasz klasszikusok",
+    "portuguese-classics": "Portugál klasszikusok",
+    "french-classics": "Francia klasszikusok",
+    "dutch-classics": "Holland klasszikusok",
+    "danish-classics": "Dán klasszikusok",
+    "norwegian-classics": "Norvég klasszikusok",
+    "finnish-classics": "Finn klasszikusok",
+    "swedish-classics": "Svéd klasszikusok",
+    "canadian-classics": "Kanadai klasszikusok",
+    "japanese-classics": "Japán klasszikusok",
+    "brazilian-classics": "Brazil klasszikusok"
+   }
+  },
+  "it": {
+   "languageName": "Italiano",
+   "regionNames": {
+    "DE": "Germania",
+    "AT": "Austria",
+    "CH": "Svizzera",
+    "GB": "Regno Unito",
+    "US": "Stati Uniti",
+    "ES": "Spagna",
+    "IT": "Italia",
+    "PT": "Portogallo",
+    "FR": "Francia",
+    "NL": "Paesi Bassi",
+    "BE": "Belgio",
+    "LU": "Lussemburgo",
+    "DK": "Danimarca",
+    "NO": "Norvegia",
+    "FI": "Finlandia",
+    "SE": "Svezia",
+    "CA": "Canada",
+    "AU": "Australia",
+    "NZ": "Nuova Zelanda",
+    "IS": "Islanda",
+    "AE": "Emirati Arabi Uniti",
+    "PL": "Polonia",
+    "JP": "Giappone",
+    "CZ": "Cechia",
+    "HU": "Ungheria",
+    "GR": "Grecia",
+    "HR": "Croazia",
+    "TR": "Turchia",
+    "SK": "Slovacchia",
+    "SI": "Slovenia",
+    "BR": "Brasile"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Negozio di quartiere"
+   },
+   "mealTypes": {
+    "breakfast": "Colazione",
+    "lunch": "Pranzo",
+    "dinner": "Cena"
+   },
+   "persons": {
+    "one": "1 persona",
+    "other": "{{count}} persone"
+   },
+   "diets": {
+    "omnivore": "Di tutto",
+    "vegetarian": "Vegetariana",
+    "vegan": "Vegana",
+    "pescetarian": "Pescetariana",
+    "halal": "Halal",
+    "low-carb": "Pochi carboidrati",
+    "gluten-free": "Senza glutine",
+    "lactose-free": "Senza lattosio"
+   },
+   "equipment": {
+    "air-fryer": "Friggitrice ad aria",
+    "food-processor": "Robot da cucina",
+    "rice-cooker": "Cuociriso",
+    "multicooker": "Pentola multifunzione",
+    "microwave": "Microonde",
+    "toaster": "Tostapane",
+    "oven": "Forno",
+    "stove": "Fornelli",
+    "blender": "Frullatore"
+   },
+   "preferences": {
+    "high-protein": "Iperproteico",
+    "quick-meals": "Veloce e semplice",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Audace ed esotico",
+    "german-classics": "Classici tedeschi",
+    "american-classics": "Classici americani",
+    "spanish-classics": "Classici spagnoli",
+    "italian-classics": "Classici italiani",
+    "portuguese-classics": "Classici portoghesi",
+    "french-classics": "Classici francesi",
+    "dutch-classics": "Classici olandesi",
+    "danish-classics": "Classici danesi",
+    "norwegian-classics": "Classici norvegesi",
+    "finnish-classics": "Classici finlandesi",
+    "swedish-classics": "Classici svedesi",
+    "canadian-classics": "Classici canadesi",
+    "japanese-classics": "Classici giapponesi",
+    "brazilian-classics": "Classici brasiliani"
+   }
+  },
+  "ja": {
+   "languageName": "日本語",
+   "regionNames": {
+    "DE": "ドイツ",
+    "AT": "オーストリア",
+    "CH": "スイス",
+    "GB": "イギリス",
+    "US": "アメリカ合衆国",
+    "ES": "スペイン",
+    "IT": "イタリア",
+    "PT": "ポルトガル",
+    "FR": "フランス",
+    "NL": "オランダ",
+    "BE": "ベルギー",
+    "LU": "ルクセンブルク",
+    "DK": "デンマーク",
+    "NO": "ノルウェー",
+    "FI": "フィンランド",
+    "SE": "スウェーデン",
+    "CA": "カナダ",
+    "AU": "オーストラリア",
+    "NZ": "ニュージーランド",
+    "IS": "アイスランド",
+    "AE": "アラブ首長国連邦",
+    "PL": "ポーランド",
+    "JP": "日本",
+    "CZ": "チェコ",
+    "HU": "ハンガリー",
+    "GR": "ギリシャ",
+    "HR": "クロアチア",
+    "TR": "トルコ",
+    "SK": "スロバキア",
+    "SI": "スロベニア",
+    "BR": "ブラジル"
+   },
+   "supermarkets": {
+    "mercado-bairro": "近所のお店"
+   },
+   "mealTypes": {
+    "breakfast": "朝食",
+    "lunch": "昼食",
+    "dinner": "夕食"
+   },
+   "persons": {
+    "one": "{{count}} 人分",
+    "other": "{{count}} 人分"
+   },
+   "diets": {
+    "omnivore": "なんでも食べる",
+    "vegetarian": "ベジタリアン",
+    "vegan": "ヴィーガン",
+    "pescetarian": "ペスカタリアン",
+    "halal": "ハラール",
+    "low-carb": "低糖質",
+    "gluten-free": "グルテンフリー",
+    "lactose-free": "乳糖不使用"
+   },
+   "equipment": {
+    "air-fryer": "エアフライヤー",
+    "food-processor": "フードプロセッサー",
+    "rice-cooker": "炊飯器",
+    "multicooker": "電気圧力鍋",
+    "microwave": "電子レンジ",
+    "toaster": "トースター",
+    "oven": "オーブン",
+    "stove": "コンロ",
+    "blender": "ミキサー"
+   },
+   "preferences": {
+    "high-protein": "高たんぱく",
+    "quick-meals": "時短・かんたん",
+    "meal-prep": "作り置き",
+    "comfort-food": "ほっとする味",
+    "exotic-dishes": "エスニック・冒険的",
+    "german-classics": "ドイツの定番",
+    "american-classics": "アメリカの定番",
+    "spanish-classics": "スペインの定番",
+    "italian-classics": "イタリアの定番",
+    "portuguese-classics": "ポルトガルの定番",
+    "french-classics": "フランスの定番",
+    "dutch-classics": "オランダの定番",
+    "danish-classics": "デンマークの定番",
+    "norwegian-classics": "ノルウェーの定番",
+    "finnish-classics": "フィンランドの定番",
+    "swedish-classics": "スウェーデンの定番",
+    "canadian-classics": "カナダの定番",
+    "japanese-classics": "和食の定番",
+    "brazilian-classics": "ブラジルの定番"
+   }
+  },
+  "nl": {
+   "languageName": "Nederlands",
+   "regionNames": {
+    "DE": "Duitsland",
+    "AT": "Oostenrijk",
+    "CH": "Zwitserland",
+    "GB": "Verenigd Koninkrijk",
+    "US": "Verenigde Staten",
+    "ES": "Spanje",
+    "IT": "Italië",
+    "PT": "Portugal",
+    "FR": "Frankrijk",
+    "NL": "Nederland",
+    "BE": "België",
+    "LU": "Luxemburg",
+    "DK": "Denemarken",
+    "NO": "Noorwegen",
+    "FI": "Finland",
+    "SE": "Zweden",
+    "CA": "Canada",
+    "AU": "Australië",
+    "NZ": "Nieuw-Zeeland",
+    "IS": "IJsland",
+    "AE": "Verenigde Arabische Emiraten",
+    "PL": "Polen",
+    "JP": "Japan",
+    "CZ": "Tsjechië",
+    "HU": "Hongarije",
+    "GR": "Griekenland",
+    "HR": "Kroatië",
+    "TR": "Turkije",
+    "SK": "Slowakije",
+    "SI": "Slovenië",
+    "BR": "Brazilië"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Buurtwinkel"
+   },
+   "mealTypes": {
+    "breakfast": "Ontbijt",
+    "lunch": "Lunch",
+    "dinner": "Avondeten"
+   },
+   "persons": {
+    "one": "1 persoon",
+    "other": "{{count}} personen"
+   },
+   "diets": {
+    "omnivore": "Alleseter",
+    "vegetarian": "Vegetarisch",
+    "vegan": "Veganistisch",
+    "pescetarian": "Pescotarisch",
+    "halal": "Halal",
+    "low-carb": "Koolhydraatarm",
+    "gluten-free": "Glutenvrij",
+    "lactose-free": "Lactosevrij"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Keukenmachine",
+    "rice-cooker": "Rijstkoker",
+    "multicooker": "Multicooker",
+    "microwave": "Magnetron",
+    "toaster": "Broodrooster",
+    "oven": "Oven",
+    "stove": "Kookplaat",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Eiwitrijk",
+    "quick-meals": "Snel & makkelijk",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfortfood",
+    "exotic-dishes": "Gedurfd & exotisch",
+    "german-classics": "Duitse klassiekers",
+    "american-classics": "Amerikaanse klassiekers",
+    "spanish-classics": "Spaanse klassiekers",
+    "italian-classics": "Italiaanse klassiekers",
+    "portuguese-classics": "Portugese klassiekers",
+    "french-classics": "Franse klassiekers",
+    "dutch-classics": "Hollandse klassiekers",
+    "danish-classics": "Deense klassiekers",
+    "norwegian-classics": "Noorse klassiekers",
+    "finnish-classics": "Finse klassiekers",
+    "swedish-classics": "Zweedse klassiekers",
+    "canadian-classics": "Canadese klassiekers",
+    "japanese-classics": "Japanse klassiekers",
+    "brazilian-classics": "Braziliaanse klassiekers"
+   }
+  },
+  "no": {
+   "languageName": "Norsk",
+   "regionNames": {
+    "DE": "Tyskland",
+    "AT": "Østerrike",
+    "CH": "Sveits",
+    "GB": "Storbritannia",
+    "US": "USA",
+    "ES": "Spania",
+    "IT": "Italia",
+    "PT": "Portugal",
+    "FR": "Frankrike",
+    "NL": "Nederland",
+    "BE": "Belgia",
+    "LU": "Luxembourg",
+    "DK": "Danmark",
+    "NO": "Norge",
+    "FI": "Finland",
+    "SE": "Sverige",
+    "CA": "Canada",
+    "AU": "Australia",
+    "NZ": "New Zealand",
+    "IS": "Island",
+    "AE": "Forente arabiske emirater",
+    "PL": "Polen",
+    "JP": "Japan",
+    "CZ": "Tsjekkia",
+    "HU": "Ungarn",
+    "GR": "Hellas",
+    "HR": "Kroatia",
+    "TR": "Tyrkia",
+    "SK": "Slovakia",
+    "SI": "Slovenia",
+    "BR": "Brasil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Nærbutikk"
+   },
+   "mealTypes": {
+    "breakfast": "Frokost",
+    "lunch": "Lunsj",
+    "dinner": "Middag"
+   },
+   "persons": {
+    "one": "1 person",
+    "other": "{{count}} personer"
+   },
+   "diets": {
+    "omnivore": "Altetende",
+    "vegetarian": "Vegetar",
+    "vegan": "Vegansk",
+    "pescetarian": "Pescetar",
+    "halal": "Halal",
+    "low-carb": "Lavkarbo",
+    "gluten-free": "Glutenfri",
+    "lactose-free": "Laktosefri"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Foodprosessor",
+    "rice-cooker": "Riskoker",
+    "multicooker": "Multikoker",
+    "microwave": "Mikrobølgeovn",
+    "toaster": "Brødrister",
+    "oven": "Stekeovn",
+    "stove": "Komfyr",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Proteinrikt",
+    "quick-meals": "Raskt og enkelt",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Vågalt & eksotisk",
+    "german-classics": "Tyske klassikere",
+    "american-classics": "Amerikanske klassikere",
+    "spanish-classics": "Spanske klassikere",
+    "italian-classics": "Italienske klassikere",
+    "portuguese-classics": "Portugisiske klassikere",
+    "french-classics": "Franske klassikere",
+    "dutch-classics": "Nederlandske klassikere",
+    "danish-classics": "Danske klassikere",
+    "norwegian-classics": "Norske klassikere",
+    "finnish-classics": "Finske klassikere",
+    "swedish-classics": "Svenske klassikere",
+    "canadian-classics": "Kanadiske klassikere",
+    "japanese-classics": "Japanske klassikere",
+    "brazilian-classics": "Brasilianske klassikere"
+   }
+  },
+  "pl": {
+   "languageName": "Polski",
+   "regionNames": {
+    "DE": "Niemcy",
+    "AT": "Austria",
+    "CH": "Szwajcaria",
+    "GB": "Wielka Brytania",
+    "US": "Stany Zjednoczone",
+    "ES": "Hiszpania",
+    "IT": "Włochy",
+    "PT": "Portugalia",
+    "FR": "Francja",
+    "NL": "Holandia",
+    "BE": "Belgia",
+    "LU": "Luksemburg",
+    "DK": "Dania",
+    "NO": "Norwegia",
+    "FI": "Finlandia",
+    "SE": "Szwecja",
+    "CA": "Kanada",
+    "AU": "Australia",
+    "NZ": "Nowa Zelandia",
+    "IS": "Islandia",
+    "AE": "Zjednoczone Emiraty Arabskie",
+    "PL": "Polska",
+    "JP": "Japonia",
+    "CZ": "Czechy",
+    "HU": "Węgry",
+    "GR": "Grecja",
+    "HR": "Chorwacja",
+    "TR": "Turcja",
+    "SK": "Słowacja",
+    "SI": "Słowenia",
+    "BR": "Brazylia"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Sklep osiedlowy"
+   },
+   "mealTypes": {
+    "breakfast": "Śniadanie",
+    "lunch": "Obiad",
+    "dinner": "Kolacja"
+   },
+   "persons": {
+    "one": "1 osoba",
+    "few": "{{count}} osoby",
+    "many": "{{count}} osób",
+    "other": "{{count}} osób"
+   },
+   "diets": {
+    "omnivore": "Wszystkożerna",
+    "vegetarian": "Wegetariańska",
+    "vegan": "Wegańska",
+    "pescetarian": "Pescetariańska",
+    "halal": "Halal",
+    "low-carb": "Niskowęglowodanowa",
+    "gluten-free": "Bezglutenowa",
+    "lactose-free": "Bez laktozy"
+   },
+   "equipment": {
+    "air-fryer": "Frytkownica beztłuszczowa",
+    "food-processor": "Robot kuchenny",
+    "rice-cooker": "Garnek do ryżu",
+    "multicooker": "Multicooker",
+    "microwave": "Mikrofalówka",
+    "toaster": "Toster",
+    "oven": "Piekarnik",
+    "stove": "Kuchenka",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Wysokobiałkowe",
+    "quick-meals": "Szybkie i łatwe",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Odważnie i egzotycznie",
+    "german-classics": "Klasyka niemiecka",
+    "american-classics": "Klasyka amerykańska",
+    "spanish-classics": "Klasyka hiszpańska",
+    "italian-classics": "Klasyka włoska",
+    "portuguese-classics": "Klasyka portugalska",
+    "french-classics": "Klasyka francuska",
+    "dutch-classics": "Klasyka holenderska",
+    "danish-classics": "Klasyka duńska",
+    "norwegian-classics": "Klasyka norweska",
+    "finnish-classics": "Klasyka fińska",
+    "swedish-classics": "Klasyka szwedzka",
+    "canadian-classics": "Klasyka kanadyjska",
+    "japanese-classics": "Japońska klasyka",
+    "brazilian-classics": "Brazylijska klasyka"
+   }
+  },
+  "pt": {
+   "languageName": "Português (Portugal)",
+   "regionNames": {
+    "DE": "Alemanha",
+    "AT": "Áustria",
+    "CH": "Suíça",
+    "GB": "Reino Unido",
+    "US": "Estados Unidos",
+    "ES": "Espanha",
+    "IT": "Itália",
+    "PT": "Portugal",
+    "FR": "França",
+    "NL": "Países Baixos",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "DK": "Dinamarca",
+    "NO": "Noruega",
+    "FI": "Finlândia",
+    "SE": "Suécia",
+    "CA": "Canadá",
+    "AU": "Austrália",
+    "NZ": "Nova Zelândia",
+    "IS": "Islândia",
+    "AE": "Emirados Árabes Unidos",
+    "PL": "Polónia",
+    "JP": "Japão",
+    "CZ": "Chéquia",
+    "HU": "Hungria",
+    "GR": "Grécia",
+    "HR": "Croácia",
+    "TR": "Turquia",
+    "SK": "Eslováquia",
+    "SI": "Eslovénia",
+    "BR": "Brasil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Mercearia do bairro"
+   },
+   "mealTypes": {
+    "breakfast": "Pequeno-almoço",
+    "lunch": "Almoço",
+    "dinner": "Jantar"
+   },
+   "persons": {
+    "one": "1 pessoa",
+    "other": "{{count}} pessoas"
+   },
+   "diets": {
+    "omnivore": "De tudo",
+    "vegetarian": "Vegetariana",
+    "vegan": "Vegana",
+    "pescetarian": "Pescetariana",
+    "halal": "Halal",
+    "low-carb": "Baixo em hidratos",
+    "gluten-free": "Sem glúten",
+    "lactose-free": "Sem lactose"
+   },
+   "equipment": {
+    "air-fryer": "Air fryer",
+    "food-processor": "Robô de cozinha",
+    "rice-cooker": "Panela de arroz",
+    "multicooker": "Panela multifunções",
+    "microwave": "Micro-ondas",
+    "toaster": "Torradeira",
+    "oven": "Forno",
+    "stove": "Fogão",
+    "blender": "Liquidificador"
+   },
+   "preferences": {
+    "high-protein": "Rico em proteína",
+    "quick-meals": "Rápido e fácil",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Ousado e exótico",
+    "german-classics": "Clássicos alemães",
+    "american-classics": "Clássicos americanos",
+    "spanish-classics": "Clássicos espanhóis",
+    "italian-classics": "Clássicos italianos",
+    "portuguese-classics": "Clássicos portugueses",
+    "french-classics": "Clássicos franceses",
+    "dutch-classics": "Clássicos neerlandeses",
+    "danish-classics": "Clássicos dinamarqueses",
+    "norwegian-classics": "Clássicos noruegueses",
+    "finnish-classics": "Clássicos finlandeses",
+    "swedish-classics": "Clássicos suecos",
+    "canadian-classics": "Clássicos canadianos",
+    "japanese-classics": "Clássicos japoneses",
+    "brazilian-classics": "Clássicos brasileiros"
+   }
+  },
+  "pt-BR": {
+   "languageName": "Português (Brasil)",
+   "regionNames": {
+    "DE": "Alemanha",
+    "AT": "Áustria",
+    "CH": "Suíça",
+    "GB": "Reino Unido",
+    "US": "Estados Unidos",
+    "ES": "Espanha",
+    "IT": "Itália",
+    "PT": "Portugal",
+    "FR": "França",
+    "NL": "Países Baixos",
+    "BE": "Bélgica",
+    "LU": "Luxemburgo",
+    "DK": "Dinamarca",
+    "NO": "Noruega",
+    "FI": "Finlândia",
+    "SE": "Suécia",
+    "CA": "Canadá",
+    "AU": "Austrália",
+    "NZ": "Nova Zelândia",
+    "IS": "Islândia",
+    "AE": "Emirados Árabes Unidos",
+    "PL": "Polônia",
+    "JP": "Japão",
+    "CZ": "Tchéquia",
+    "HU": "Hungria",
+    "GR": "Grécia",
+    "HR": "Croácia",
+    "TR": "Turquia",
+    "SK": "Eslováquia",
+    "SI": "Eslovênia",
+    "BR": "Brasil"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Mercado de bairro"
+   },
+   "mealTypes": {
+    "breakfast": "Café da manhã",
+    "lunch": "Almoço",
+    "dinner": "Jantar"
+   },
+   "persons": {
+    "one": "1 pessoa",
+    "other": "{{count}} pessoas"
+   },
+   "diets": {
+    "omnivore": "Como de tudo",
+    "vegetarian": "Vegetariana",
+    "vegan": "Vegana",
+    "pescetarian": "Pescetariana",
+    "halal": "Halal",
+    "low-carb": "Low carb",
+    "gluten-free": "Sem glúten",
+    "lactose-free": "Sem lactose"
+   },
+   "equipment": {
+    "air-fryer": "Air fryer",
+    "food-processor": "Processador de alimentos",
+    "rice-cooker": "Panela de arroz",
+    "multicooker": "Panela multifuncional",
+    "microwave": "Micro-ondas",
+    "toaster": "Torradeira",
+    "oven": "Forno",
+    "stove": "Fogão",
+    "blender": "Liquidificador"
+   },
+   "preferences": {
+    "high-protein": "Rico em proteína",
+    "quick-meals": "Rápido e fácil",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comida afetiva",
+    "exotic-dishes": "Ousado e exótico",
+    "german-classics": "Clássicos alemães",
+    "american-classics": "Clássicos americanos",
+    "spanish-classics": "Clássicos espanhóis",
+    "italian-classics": "Clássicos italianos",
+    "portuguese-classics": "Clássicos portugueses",
+    "french-classics": "Clássicos franceses",
+    "dutch-classics": "Clássicos holandeses",
+    "danish-classics": "Clássicos dinamarqueses",
+    "norwegian-classics": "Clássicos noruegueses",
+    "finnish-classics": "Clássicos finlandeses",
+    "swedish-classics": "Clássicos suecos",
+    "canadian-classics": "Clássicos canadenses",
+    "japanese-classics": "Clássicos japoneses",
+    "brazilian-classics": "Clássicos brasileiros"
+   }
+  },
+  "sk": {
+   "languageName": "Slovenčina",
+   "regionNames": {
+    "DE": "Nemecko",
+    "AT": "Rakúsko",
+    "CH": "Švajčiarsko",
+    "GB": "Spojené kráľovstvo",
+    "US": "Spojené štáty",
+    "ES": "Španielsko",
+    "IT": "Taliansko",
+    "PT": "Portugalsko",
+    "FR": "Francúzsko",
+    "NL": "Holandsko",
+    "BE": "Belgicko",
+    "LU": "Luxembursko",
+    "DK": "Dánsko",
+    "NO": "Nórsko",
+    "FI": "Finsko",
+    "SE": "Švédsko",
+    "CA": "Kanada",
+    "AU": "Austrália",
+    "NZ": "Nový Zéland",
+    "IS": "Island",
+    "AE": "Spojené arabské emiráty",
+    "PL": "Poľsko",
+    "JP": "Japonsko",
+    "CZ": "Česko",
+    "HU": "Maďarsko",
+    "GR": "Grécko",
+    "HR": "Chorvátsko",
+    "TR": "Turecko",
+    "SK": "Slovensko",
+    "SI": "Slovinsko",
+    "BR": "Brazília"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Obchod za rohom"
+   },
+   "mealTypes": {
+    "breakfast": "Raňajky",
+    "lunch": "Obed",
+    "dinner": "Večera"
+   },
+   "persons": {
+    "other": "{{count}} osôb",
+    "one": "1 osoba",
+    "many": "{{count}} osoby",
+    "few": "{{count}} osoby"
+   },
+   "diets": {
+    "omnivore": "Všežravec",
+    "vegetarian": "Vegetariánska",
+    "vegan": "Vegánska",
+    "pescetarian": "Pescetariánska",
+    "halal": "Halal",
+    "low-carb": "Nízkosacharidová",
+    "gluten-free": "Bez lepku",
+    "lactose-free": "Bez laktózy"
+   },
+   "equipment": {
+    "air-fryer": "Teplovzdušná fritéza",
+    "food-processor": "Kuchynský robot",
+    "rice-cooker": "Varič na ryžu",
+    "multicooker": "Multifunkčný hrniec",
+    "microwave": "Mikrovlnná rúra",
+    "toaster": "Toastovač",
+    "oven": "Rúra",
+    "stove": "Sporák",
+    "blender": "Mixér"
+   },
+   "preferences": {
+    "high-protein": "Veľa bielkovín",
+    "quick-meals": "Rýchle a jednoduché",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Nezvyčajné a exotické",
+    "german-classics": "Nemecká klasika",
+    "american-classics": "Americká klasika",
+    "spanish-classics": "Španielska klasika",
+    "italian-classics": "Talianska klasika",
+    "portuguese-classics": "Portugalská klasika",
+    "french-classics": "Francúzska klasika",
+    "dutch-classics": "Holandská klasika",
+    "danish-classics": "Dánska klasika",
+    "norwegian-classics": "Nórska klasika",
+    "finnish-classics": "Fínska klasika",
+    "swedish-classics": "Švédska klasika",
+    "canadian-classics": "Kanadská klasika",
+    "japanese-classics": "Japonská klasika",
+    "brazilian-classics": "Brazílska klasika"
+   }
+  },
+  "sl": {
+   "languageName": "Slovenščina",
+   "regionNames": {
+    "DE": "Nemčija",
+    "AT": "Avstrija",
+    "CH": "Švica",
+    "GB": "Združeno kraljestvo",
+    "US": "Združene države Amerike",
+    "ES": "Španija",
+    "IT": "Italija",
+    "PT": "Portugalska",
+    "FR": "Francija",
+    "NL": "Nizozemska",
+    "BE": "Belgija",
+    "LU": "Luksemburg",
+    "DK": "Danska",
+    "NO": "Norveška",
+    "FI": "Finska",
+    "SE": "Švedska",
+    "CA": "Kanada",
+    "AU": "Avstralija",
+    "NZ": "Nova Zelandija",
+    "IS": "Islandija",
+    "AE": "Združeni arabski emirati",
+    "PL": "Poljska",
+    "JP": "Japonska",
+    "CZ": "Češka",
+    "HU": "Madžarska",
+    "GR": "Grčija",
+    "HR": "Hrvaška",
+    "TR": "Turčija",
+    "SK": "Slovaška",
+    "SI": "Slovenija",
+    "BR": "Brazilija"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Trgovina v soseski"
+   },
+   "mealTypes": {
+    "breakfast": "Zajtrk",
+    "lunch": "Kosilo",
+    "dinner": "Večerja"
+   },
+   "persons": {
+    "other": "{{count}} oseb",
+    "one": "1 oseba",
+    "few": "{{count}} osebe",
+    "two": "{{count}} osebi"
+   },
+   "diets": {
+    "omnivore": "Vsejed",
+    "vegetarian": "Vegetarijanska",
+    "vegan": "Veganska",
+    "pescetarian": "Pescetarijanska",
+    "halal": "Halal",
+    "low-carb": "Nizkoogljikohidratna",
+    "gluten-free": "Brez glutena",
+    "lactose-free": "Brez laktoze"
+   },
+   "equipment": {
+    "air-fryer": "Cvrtnik na vroč zrak",
+    "food-processor": "Kuhinjski robot",
+    "rice-cooker": "Kuhalnik za riž",
+    "multicooker": "Večnamenski kuhalnik",
+    "microwave": "Mikrovalovna pečica",
+    "toaster": "Opekač",
+    "oven": "Pečica",
+    "stove": "Štedilnik",
+    "blender": "Mešalnik"
+   },
+   "preferences": {
+    "high-protein": "Veliko beljakovin",
+    "quick-meals": "Hitro in preprosto",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Nenavadno in eksotično",
+    "german-classics": "Nemška klasika",
+    "american-classics": "Ameriška klasika",
+    "spanish-classics": "Španska klasika",
+    "italian-classics": "Italijanska klasika",
+    "portuguese-classics": "Portugalska klasika",
+    "french-classics": "Francoska klasika",
+    "dutch-classics": "Nizozemska klasika",
+    "danish-classics": "Danska klasika",
+    "norwegian-classics": "Norveška klasika",
+    "finnish-classics": "Finska klasika",
+    "swedish-classics": "Švedska klasika",
+    "canadian-classics": "Kanadska klasika",
+    "japanese-classics": "Japonska klasika",
+    "brazilian-classics": "Brazilska klasika"
+   }
+  },
+  "sv": {
+   "languageName": "Svenska",
+   "regionNames": {
+    "DE": "Tyskland",
+    "AT": "Österrike",
+    "CH": "Schweiz",
+    "GB": "Storbritannien",
+    "US": "USA",
+    "ES": "Spanien",
+    "IT": "Italien",
+    "PT": "Portugal",
+    "FR": "Frankrike",
+    "NL": "Nederländerna",
+    "BE": "Belgien",
+    "LU": "Luxemburg",
+    "DK": "Danmark",
+    "NO": "Norge",
+    "FI": "Finland",
+    "SE": "Sverige",
+    "CA": "Kanada",
+    "AU": "Australien",
+    "NZ": "Nya Zeeland",
+    "IS": "Island",
+    "AE": "Förenade Arabemiraten",
+    "PL": "Polen",
+    "JP": "Japan",
+    "CZ": "Tjeckien",
+    "HU": "Ungern",
+    "GR": "Grekland",
+    "HR": "Kroatien",
+    "TR": "Turkiet",
+    "SK": "Slovakien",
+    "SI": "Slovenien",
+    "BR": "Brasilien"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Närbutik"
+   },
+   "mealTypes": {
+    "breakfast": "Frukost",
+    "lunch": "Lunch",
+    "dinner": "Middag"
+   },
+   "persons": {
+    "one": "1 person",
+    "other": "{{count}} personer"
+   },
+   "diets": {
+    "omnivore": "Allätare",
+    "vegetarian": "Vegetarisk",
+    "vegan": "Vegansk",
+    "pescetarian": "Pescetarian",
+    "halal": "Halal",
+    "low-carb": "Lågkolhydrat",
+    "gluten-free": "Glutenfritt",
+    "lactose-free": "Laktosfritt"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Matberedare",
+    "rice-cooker": "Riskokare",
+    "multicooker": "Multikokare",
+    "microwave": "Mikrovågsugn",
+    "toaster": "Brödrost",
+    "oven": "Ugn",
+    "stove": "Spis",
+    "blender": "Mixer"
+   },
+   "preferences": {
+    "high-protein": "Proteinrikt",
+    "quick-meals": "Snabbt och enkelt",
+    "meal-prep": "Meal prep",
+    "comfort-food": "Comfort food",
+    "exotic-dishes": "Djärvt & exotiskt",
+    "german-classics": "Tyska klassiker",
+    "american-classics": "Amerikanska klassiker",
+    "spanish-classics": "Spanska klassiker",
+    "italian-classics": "Italienska klassiker",
+    "portuguese-classics": "Portugisiska klassiker",
+    "french-classics": "Franska klassiker",
+    "dutch-classics": "Nederländska klassiker",
+    "danish-classics": "Danska klassiker",
+    "norwegian-classics": "Norska klassiker",
+    "finnish-classics": "Finska klassiker",
+    "swedish-classics": "Svenska klassiker",
+    "canadian-classics": "Kanadensiska klassiker",
+    "japanese-classics": "Japanska klassiker",
+    "brazilian-classics": "Brasilianska klassiker"
+   }
+  },
+  "tr": {
+   "languageName": "Türkçe",
+   "regionNames": {
+    "DE": "Almanya",
+    "AT": "Avusturya",
+    "CH": "İsviçre",
+    "GB": "Birleşik Krallık",
+    "US": "Amerika Birleşik Devletleri",
+    "ES": "İspanya",
+    "IT": "İtalya",
+    "PT": "Portekiz",
+    "FR": "Fransa",
+    "NL": "Hollanda",
+    "BE": "Belçika",
+    "LU": "Lüksemburg",
+    "DK": "Danimarka",
+    "NO": "Norveç",
+    "FI": "Finlandiya",
+    "SE": "İsveç",
+    "CA": "Kanada",
+    "AU": "Avustralya",
+    "NZ": "Yeni Zelanda",
+    "IS": "İzlanda",
+    "AE": "Birleşik Arap Emirlikleri",
+    "PL": "Polonya",
+    "JP": "Japonya",
+    "CZ": "Çekya",
+    "HU": "Macaristan",
+    "GR": "Yunanistan",
+    "HR": "Hırvatistan",
+    "TR": "Türkiye",
+    "SK": "Slovakya",
+    "SI": "Slovenya",
+    "BR": "Brezilya"
+   },
+   "supermarkets": {
+    "mercado-bairro": "Mahalle bakkalı"
+   },
+   "mealTypes": {
+    "breakfast": "Kahvaltı",
+    "lunch": "Öğle yemeği",
+    "dinner": "Akşam yemeği"
+   },
+   "persons": {
+    "one": "1 kişi",
+    "other": "{{count}} kişi"
+   },
+   "diets": {
+    "omnivore": "Her şeyi yerim",
+    "vegetarian": "Vejetaryen",
+    "vegan": "Vegan",
+    "pescetarian": "Pesketaryen",
+    "halal": "Helal",
+    "low-carb": "Düşük karbonhidrat",
+    "gluten-free": "Glutensiz",
+    "lactose-free": "Laktozsuz"
+   },
+   "equipment": {
+    "air-fryer": "Airfryer",
+    "food-processor": "Mutfak robotu",
+    "rice-cooker": "Pilav pişirici",
+    "multicooker": "Çok amaçlı pişirici",
+    "microwave": "Mikrodalga",
+    "toaster": "Ekmek kızartma makinesi",
+    "oven": "Fırın",
+    "stove": "Ocak",
+    "blender": "Blender"
+   },
+   "preferences": {
+    "high-protein": "Bol protein",
+    "quick-meals": "Hızlı ve kolay",
+    "meal-prep": "Önceden hazırlık",
+    "comfort-food": "İçini ısıtan yemekler",
+    "exotic-dishes": "Maceralı ve egzotik",
+    "german-classics": "Alman klasikleri",
+    "american-classics": "Amerikan klasikleri",
+    "spanish-classics": "İspanyol klasikleri",
+    "italian-classics": "İtalyan klasikleri",
+    "portuguese-classics": "Portekiz klasikleri",
+    "french-classics": "Fransız klasikleri",
+    "dutch-classics": "Hollanda klasikleri",
+    "danish-classics": "Danimarka klasikleri",
+    "norwegian-classics": "Norveç klasikleri",
+    "finnish-classics": "Fin klasikleri",
+    "swedish-classics": "İsveç klasikleri",
+    "canadian-classics": "Kanada klasikleri",
+    "japanese-classics": "Japon klasikleri",
+    "brazilian-classics": "Brezilya klasikleri"
+   }
+  }
+ }
+}

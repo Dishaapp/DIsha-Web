@@ -36,6 +36,7 @@ npx eslint .    # muss ohne Befund durchlaufen
 | `/Kalia` | Startseite der App Kalia (EN), Platzhalter „im Aufbau“ mit animierter Wortmarke |
 | `/Kalia/privacy` | Datenschutzerklärung der App Kalia (EN), aus `legal/privacy-policy.en.md` |
 | `/Kalia/terms` | Nutzungsbedingungen der App Kalia (EN), aus `legal/terms-of-use.en.md` |
+| `/randomizer` | TikTok-Randomizer (intern, `noindex`) — siehe unten |
 
 Die Kalia-Seiten haben ein eigenes Root-Layout (`src/app/Kalia/`) ohne
 Disha-Header und -Footer; die Rechtstexte teilen sich zusätzlich
@@ -46,6 +47,37 @@ CSS (`src/components/kalia/kalia.css`), ohne JavaScript.
 
 Zusätzlich leiten `/disha/datenschutz`, `/datenschutz` und `/privacy` auf
 `/de/datenschutz` weiter — siehe Punkt 3 in `OFFENE-PUNKTE.md`.
+
+## TikTok-Randomizer (`/randomizer`)
+
+Schlichter Randomizer für das Videoformat „Wochenplan-Challenge“: einfarbige
+Fläche, fünf zentrierte Zeilen (Supermarkt, Mahlzeiten, Personen,
+Einschränkung, Budget), kleiner Start-Button unten rechts. Jede Zeile mischt
+kurz durch und rastet dann ein; danach wird die Lösung in der echten App
+gezeigt. Eigenes Root-Layout, nicht indexiert.
+
+- **Land/Sprache:** im Panel (⚙) oder per Link `/randomizer?land=FR&sprache=fr`.
+- **Creator-Modus:** Vollbild ohne Adresszeile und Bedienelemente, Bildschirm
+  bleibt an. Beenden mit Esc oder Doppeltipp oben links. Am iPhone gibt es
+  kein Seiten-Vollbild — dort „Teilen → Zum Home-Bildschirm“ und von dort
+  starten.
+- **Sound:** komplett per Web Audio erzeugt (keine Audiodateien).
+- **Tastatur:** Leertaste/Enter/→ drehen (auch Bluetooth-Presenter), F Creator,
+  M Ton, R Reset, S Einstellungen.
+
+Länder, Währungen, Budget-Rahmen, Supermärkte, Logos und alle App-Texte kommen
+aus dem App-Repo. Nach Änderungen dort (neues Land, neue Kette, neues Logo):
+
+```bash
+node scripts/sync-randomizer-data.mjs            # Standard: ../dishaapp/dishaapp
+node scripts/sync-randomizer-data.mjs <pfad>     # anderer Ort des App-Repos
+```
+
+Das schreibt `src/content/randomizer/app-data.generated.json` und
+`public/randomizer/logos/`. Die wenigen Randomizer-eigenen Texte (Start-Button,
+Vorlage „Nur …“ für Geräte, „Kein Backofen“, „Kein Herd“) und der Katalog der
+Einschränkungen (Ernährung, Küche, Stil) stehen in
+`src/content/randomizer/index.ts`.
 
 ## Aufbau
 

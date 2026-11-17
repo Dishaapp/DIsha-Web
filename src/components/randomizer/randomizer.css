@@ -1,0 +1,749 @@
+/* ==========================================================================
+   Disha Challenge Randomizer — /randomizer
+   Bewusst schlicht: einfarbige Fläche, fünf zentrierte Zeilen, ein kleiner
+   Start-Button unten rechts. Farben aus der App (Cream + Deep-Green).
+   Die Schriftgröße hängt an der kürzeren Bildschirmkante, damit Handy, iPad
+   und Laptop im Video gleich gut lesbar sind.
+   ========================================================================== */
+
+.rz-root {
+  --rz-bg: #f5f0e6;
+  --rz-green: #1a3a2a;
+  --rz-ink: #1a3a2a;
+  --rz-ink-soft: rgb(26 58 42 / 0.55);
+  --rz-on-ink: #f7f4ed;
+  --rz-fs: clamp(18px, min(5.6vw, 3.3vh), 64px);
+  --rz-font-display:
+    ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --rz-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--rz-bg);
+  color: var(--rz-ink);
+  font-family: var(--rz-font-display);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.rz-root[data-cursor="off"],
+.rz-root[data-cursor="off"] * {
+  cursor: none !important;
+}
+
+/* ---------- Ziehung ------------------------------------------------------- */
+
+/* Erster Bildschirm: alles, was im Video zu sehen sein soll. Die übrigen
+   Knöpfe folgen darunter und kommen erst beim Runterscrollen ins Bild.
+   Die Höhe richtet sich nach der GRÖSSTEN möglichen Bildschirmhöhe (lvh, bei
+   eingeklappten oder durchsichtigen Browserleisten) plus Puffer — mit der
+   kleinsten (svh) ragten die Knöpfe am Handy unten ins Bild. */
+.rz-stage {
+  --rz-start-h: 44px;
+  --rz-start-gap: max(20px, env(safe-area-inset-bottom));
+
+  position: relative;
+  height: calc(100vh + 48px);
+  height: calc(100lvh + 48px);
+  overflow: hidden;
+}
+
+.rz-root[data-creator] .rz-stage {
+  height: 100vh;
+  height: 100lvh;
+}
+
+/* Kein Scrollbalken am Laptop-Bildschirmrand, der im Video auftauchen würde. */
+.rz-html {
+  scrollbar-width: none;
+}
+
+.rz-html::-webkit-scrollbar {
+  display: none;
+}
+
+.rz-title {
+  position: absolute;
+  top: 22vh;
+  top: 22svh;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 6vw;
+  color: var(--rz-ink-soft);
+  font-size: calc(var(--rz-fs) * 0.62);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Oben verankert statt zentriert: Kommt eine Zeile dazu oder bricht ein langer
+   Wert um, verrutschen die schon stehenden Zeilen nicht. */
+.rz-lines {
+  position: absolute;
+  top: 33vh;
+  top: 33svh;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22em;
+  padding: 0 5vw;
+  font-size: var(--rz-fs);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.rz-line {
+  display: flex;
+  max-width: 100%;
+  min-height: 1.3em;
+  align-items: center;
+  justify-content: center;
+  text-wrap: balance;
+}
+
+.rz-lines[data-chain="logo"] .rz-line[data-index="0"] {
+  min-height: 2.1em;
+  margin-bottom: 0.15em;
+}
+
+.rz-line[data-state="settled"] > * {
+  animation: rz-settle 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.rz-line[data-index="4"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Logo-Kachel --------------------------------------------------- */
+
+.rz-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rz-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.rz-line .rz-tile {
+  width: 4.6em;
+  height: 1.9em;
+  padding: 0.2em 0.4em;
+  border-radius: 0.32em;
+}
+
+.rz-line .rz-tile[data-light] {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 0.06em 0.25em rgb(0 0 0 / 0.08);
+}
+
+.rz-line .rz-tile--name > span {
+  font-size: 0.5em;
+  font-weight: 800;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* ---------- Start-Button -------------------------------------------------- */
+
+/* Unten rechts im KLEINSTEN Sichtbereich (svh) — so bleibt der Button auch
+   bei ausgefahrenen Browserleisten sichtbar, obwohl die Bühne höher ist. */
+.rz-start {
+  position: absolute;
+  top: calc(100vh - var(--rz-start-h) - var(--rz-start-gap));
+  top: calc(100svh - var(--rz-start-h) - var(--rz-start-gap));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 10;
+  height: var(--rz-start-h);
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--rz-ink);
+  color: var(--rz-on-ink);
+  font-family: var(--rz-font-sans);
+  font-size: clamp(14px, 1.7vh, 19px);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+.rz-start:active {
+  transform: scale(0.96);
+}
+
+.rz-start[data-busy] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rz-start:focus-visible {
+  outline: 2px solid var(--rz-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Knöpfe unterhalb des ersten Bildschirms ---------------------- */
+
+.rz-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px max(16px, env(safe-area-inset-left)) max(36px, calc(env(safe-area-inset-bottom) + 24px));
+  border-top: 1px solid rgb(26 58 42 / 0.08);
+  font-family: var(--rz-font-sans);
+}
+
+.rz-tool {
+  display: inline-flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid rgb(26 58 42 / 0.14);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.7);
+  color: var(--rz-ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rz-tool svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.rz-tool--primary {
+  border-color: transparent;
+  background: var(--rz-ink);
+  color: var(--rz-on-ink);
+}
+
+.rz-tool:hover {
+  background: #fff;
+}
+
+.rz-tool--primary:hover {
+  background: #24503a;
+}
+
+.rz-exit-hotspot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+.rz-toast {
+  position: fixed;
+  left: 50%;
+  top: max(56px, calc(env(safe-area-inset-top) + 12px));
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  translate: -50% 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.78);
+  color: #fff;
+  font-family: var(--rz-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  animation: rz-toast 3.4s ease forwards;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Einstellungs-Panel (normales UI, kein Teil des Videos)
+   ========================================================================== */
+
+.rzp-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(0 0 0 / 0.4);
+  font-family: var(--rz-font-sans);
+  user-select: text;
+  -webkit-user-select: text;
+  animation: rzp-fade 0.2s ease;
+}
+
+.rzp-panel {
+  display: flex;
+  width: min(440px, 100vw);
+  height: 100%;
+  flex-direction: column;
+  background: #fff;
+  color: #111;
+  box-shadow: -20px 0 50px rgb(0 0 0 / 0.3);
+  animation: rzp-slide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rzp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) 18px 12px;
+  border-bottom: 1px solid #ececec;
+}
+
+.rzp-top h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rzp-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f2f7;
+  color: #333;
+  cursor: pointer;
+}
+
+.rzp-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rzp-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 18px 20px;
+  overscroll-behavior: contain;
+}
+
+/* Am Handy als Bottom-Sheet: Der obere Rand bleibt dann sicher unter
+   Statusleiste, Notch und Dynamic Island — auch in Browsern, die
+   env(safe-area-inset-top) nicht oder zu klein melden (am Testgerät war die
+   Kopfzeile der Seitenleiste dort abgeschnitten). */
+@media (max-width: 600px) {
+  .rzp-overlay {
+    align-items: flex-end;
+  }
+
+  .rzp-panel {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - max(72px, calc(env(safe-area-inset-top) + 32px)));
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.25);
+    animation: rzp-rise 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .rzp-top {
+    padding-top: 16px;
+  }
+}
+
+/* „Fertig“ unten: am Handy deckt das Panel den ganzen Bildschirm ab, und das
+   X oben ist mit dem Daumen schwer zu erreichen. */
+.rzp-footer {
+  padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid #ececec;
+  background: #fff;
+}
+
+.rzp-done {
+  width: 100%;
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.rzp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.rzp-section:last-child {
+  border-bottom: 0;
+}
+
+.rzp-heading {
+  margin: 0;
+  color: var(--rz-green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rzp-hint {
+  margin: 0;
+  color: #6c6c70;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rzp-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.rzp-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.rzp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rzp-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rzp-field > span {
+  color: #444;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rzp-field--end {
+  justify-content: flex-end;
+}
+
+.rzp-field select,
+.rzp-field input[type="text"],
+.rzp-field input[type="number"] {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d8d8dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+}
+
+.rzp-field select:focus,
+.rzp-field input:focus {
+  outline: 2px solid var(--rz-green);
+  outline-offset: -1px;
+}
+
+.rzp-segmented {
+  display: flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f2f2f7;
+}
+
+.rzp-segment {
+  flex: 1;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #333;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rzp-segment[aria-checked="true"] {
+  background: #fff;
+  color: var(--rz-green);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.rzp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rzp-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #d8d8dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #555;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rzp-chip[aria-pressed="true"] {
+  border-color: var(--rz-green);
+  background: var(--rz-green);
+  color: #fff;
+}
+
+.rzp-chains {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+  container-type: inline-size;
+}
+
+.rzp-chain {
+  display: grid;
+  height: 56px;
+  place-items: center;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #f2f2f7;
+  cursor: pointer;
+  opacity: 0.4;
+  filter: grayscale(1);
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.rzp-chain[aria-pressed="true"] {
+  border-color: var(--rz-green);
+  opacity: 1;
+  filter: none;
+}
+
+.rzp-chain .rz-tile {
+  width: 100%;
+  height: 40px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.rzp-chain .rz-tile--name {
+  font-size: 12px;
+}
+
+.rzp-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #d8d8dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rzp-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rzp-button--primary {
+  border-color: var(--rz-green);
+  background: var(--rz-green);
+  color: #fff;
+}
+
+.rzp-range {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--rz-green);
+}
+
+.rzp-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 12px;
+  background: #f2f2f7;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rzp-stepper button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--rz-green);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.rzp-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rzp-stepper output {
+  min-width: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rzp-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rzp-history li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f7f9;
+}
+
+.rzp-history-meta {
+  grid-column: 1;
+  color: #888;
+  font-size: 11px;
+}
+
+.rzp-history-text {
+  grid-column: 1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rzp-history .rzp-link {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.rzp-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--rz-green);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rzp-field > .rzp-link {
+  align-self: flex-start;
+}
+
+.rzp-link--danger {
+  align-self: flex-start;
+  color: #d70015;
+}
+
+.rzp-keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.rzp-keys dt {
+  font-weight: 700;
+}
+
+.rzp-keys dd {
+  margin: 0;
+  color: #555;
+}
+
+
+/* ==========================================================================
+   Animationen
+   ========================================================================== */
+
+@keyframes rz-settle {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rz-toast {
+  0% {
+    opacity: 0;
+    translate: -50% -10px;
+  }
+  8%,
+  85% {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rzp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rzp-rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes rzp-slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
