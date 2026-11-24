@@ -57,7 +57,7 @@ export default function ImprintPage() {
 
       <LegalSection heading="Anbieter" id="anbieter">
         <p>
-          Verantwortlicher Anbieter dieses Internetangebots und der App Disha:
+          Verantwortlicher Anbieter dieses Internetangebots und der Apps Disha und Lumi:
         </p>
         <LegalList
           items={[

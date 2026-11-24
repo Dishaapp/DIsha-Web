@@ -36,6 +36,12 @@ npx eslint .    # muss ohne Befund durchlaufen
 | `/Kalia` | Startseite der App Kalia (EN), Platzhalter „im Aufbau“ mit animierter Wortmarke |
 | `/Kalia/privacy` | Datenschutzerklärung der App Kalia (EN), aus `legal/privacy-policy.en.md` |
 | `/Kalia/terms` | Nutzungsbedingungen der App Kalia (EN), aus `legal/terms-of-use.en.md` |
+| `/Lumi` | Hilfe & Kontakt der App Lumi (EN, Support-URL im App Store), aus `legal/lumi-support.en.md` |
+| `/Lumi/hilfe` | Hilfe & Kontakt der App Lumi (DE), aus `legal/lumi-hilfe.de.md` |
+| `/Lumi/privacy` | Datenschutzerklärung der App Lumi (EN), aus `legal/lumi-privacy-policy.en.md` |
+| `/Lumi/datenschutz` | Datenschutzerklärung der App Lumi (DE), aus `legal/lumi-datenschutz.de.md` |
+| `/Lumi/terms` | Nutzungsbedingungen der App Lumi (EN), aus `legal/lumi-terms-of-use.en.md` |
+| `/Lumi/nutzungsbedingungen` | Nutzungsbedingungen der App Lumi (DE), aus `legal/lumi-nutzungsbedingungen.de.md` |
 | `/randomizer` | TikTok-Randomizer (intern, `noindex`) — siehe unten |
 
 Die Kalia-Seiten haben ein eigenes Root-Layout (`src/app/Kalia/`) ohne
@@ -44,6 +50,18 @@ Disha-Header und -Footer; die Rechtstexte teilen sich zusätzlich
 Markdown-Dateien in `legal/` — Änderungen dort machen, dann neu bauen. Die App
 verlinkt genau diese Pfade (großes K). Die Animation der Startseite ist reines
 CSS (`src/components/kalia/kalia.css`), ohne JavaScript.
+
+Die Lumi-Seiten haben zwei eigene Root-Layouts, `src/app/Lumi/(en)/` und
+`src/app/Lumi/(de)/`, damit `<html lang>` zur Sprache passt (`en-US` bzw.
+`de-DE`). Kopf, Fuß und Sprachumschalter kommen aus
+`src/components/lumi/LumiShell.tsx`, die Nachtfarben aus
+`src/components/lumi/lumi.css` (nur unter `.lumi` aktiv, Disha und Kalia
+bleiben unverändert). Pfade und Rechtslinks stehen in `src/config/lumi.ts`.
+Die Texte kommen unverändert aus `LumiApp/lumi-web/legal/` — Änderungen
+dort machen und die Dateien neu nach `legal/` kopieren. Die App verlinkt
+genau diese Pfade (großes L). Für alle `/Lumi`-Seiten gilt Abschnitt 10 der
+Lumi-Datenschutzerklärung: keine Cookies, keine Analyse, keine externen
+Schriften oder Medien, kein Formular.
 
 Zusätzlich leiten `/disha/datenschutz`, `/datenschutz` und `/privacy` auf
 `/de/datenschutz` weiter — siehe Punkt 3 in `OFFENE-PUNKTE.md`.

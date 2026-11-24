@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Lumi — Nachtfarben für die Seiten unter /Lumi
+   Farben 1:1 aus Lumis Design-System (lumiapp/src/constants/colors.ts,
+   Palette „Nacht“). Nur im Lumi-Root-Layout importiert und zusätzlich an die
+   Klasse `.lumi` am <body> gebunden: Disha und Kalia bleiben unverändert.
+
+   Die Regeln stehen bewusst in keinem @layer. Ungeschichtete Regeln gewinnen
+   gegen Tailwinds Utilities — so bekommen die Überschriften und der Fließtext
+   von `LegalMarkdown` die Lumi-Farben, ohne dass die Komponente sich ändert.
+
+   Kontrast auf `ground` (#0E0A1F): ink 18,2:1 · accentInk 11,0:1 ·
+   inkMuted 10,2:1. Auf `surface` (#1B1238): ink 16,5:1 · accentInk 10,0:1 ·
+   inkMuted 9,3:1. Alles über 4,5:1.
+   ========================================================================== */
+
+.lumi {
+  --lumi-ground: #0e0a1f;
+  --lumi-surface: #1b1238;
+  --lumi-line: rgba(255, 255, 255, 0.16);
+  --lumi-ink: #fff6ec;
+  --lumi-ink-muted: #c4b9c0;
+  --lumi-accent-ink: #ffb547;
+  --lumi-focus: #ffe2b0;
+
+  /* Disha-Variablen, die globals.css und `.legal-prose` lesen */
+  --color-night: var(--lumi-ground);
+  --color-ink: var(--lumi-ink);
+  --color-accent: var(--lumi-accent-ink);
+  --color-accent-soft: var(--lumi-focus);
+
+  /* Systemschrift, keine Webfonts (Datenschutzerklärung, Abschnitt 10) */
+  --font-sans:
+    ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+  --font-display:
+    ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+
+  color-scheme: dark;
+  background-color: var(--lumi-ground);
+  background-image: radial-gradient(
+    120% 42rem at 50% -8rem,
+    var(--lumi-surface) 0%,
+    var(--lumi-ground) 100%
+  );
+  background-repeat: no-repeat;
+  color: var(--lumi-ink);
+}
+
+/* Fokusrahmen 2 px in `focusRing` */
+.lumi :focus-visible {
+  outline: 2px solid var(--lumi-focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lumi ::selection {
+  background-color: color-mix(in srgb, var(--lumi-accent-ink) 32%, transparent);
+  color: var(--lumi-ink);
+}
+
+/* Rechtstext: Überschriften und Text in `ink`, Links und Fett in `accentInk` */
+.lumi-legal h1,
+.lumi-legal h2,
+.lumi-legal h3 {
+  color: var(--lumi-ink);
+  /* Lange deutsche Wörter („Datenschutzerklärung“) brechen ab 320 px Breite
+     und bei 200 % Zoom um, statt die Seite waagerecht scrollbar zu machen. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.lumi-legal .legal-prose {
+  color: var(--lumi-ink);
+}
+
+/* Kopf und Fuß */
+.lumi-nav-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 0.25rem;
+  color: var(--lumi-ink-muted);
+  transition: color 0.2s;
+}
+
+.lumi-nav-link:hover {
+  color: var(--lumi-ink);
+}
+
+.lumi-lang-switch {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 1px solid var(--lumi-line);
+  border-radius: 999px;
+  padding-inline: 1rem;
+  color: var(--lumi-ink);
+  font-weight: 600;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.lumi-lang-switch:hover {
+  border-color: var(--lumi-ink-muted);
+  background-color: color-mix(in srgb, var(--lumi-surface) 70%, transparent);
+}
+
+.lumi-mail {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--lumi-accent-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--lumi-accent-ink) 35%,
+    transparent
+  );
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.lumi-mail:hover {
+  text-decoration-color: var(--lumi-accent-ink);
+}
+
+.lumi-header {
+  border-bottom: 1px solid var(--lumi-line);
+}
+
+.lumi-footer {
+  border-top: 1px solid var(--lumi-line);
+  background-color: var(--lumi-surface);
+}
+
+.lumi-skip:focus {
+  background-color: var(--lumi-surface);
+  color: var(--lumi-ink);
+}
+
+/* Die Wortmarke leuchtet ganz leicht nach — still, wenn Bewegung reduziert ist. */
+@keyframes lumi-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 181, 71, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 181, 71, 0.28));
+  }
+}
+
+.lumi-wordmark-hero {
+  animation: lumi-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumi-wordmark-hero {
+    animation: none;
+  }
+}

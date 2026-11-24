@@ -55,7 +55,7 @@ export default function LegalNoticePage() {
     >
       <LegalSection heading="Provider" id="provider">
         <p>
-          The provider responsible for this website and the Disha app is:
+          The provider responsible for this website and the Disha and Lumi apps is:
         </p>
         <LegalList
           items={[
