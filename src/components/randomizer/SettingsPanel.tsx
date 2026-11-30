@@ -1,31 +1,27 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import {
   appData,
   langCodes,
   mealOptions,
   regionCodes,
-  restrictionGroups,
   restrictionIds,
   type RegionCode,
   type RestrictionId,
 } from "@/content/randomizer";
 
 import {
-  budgetRange,
-  defaultBudgetRange,
+  challengeBudget,
+  challengeBudgetBounds,
   formatBudget,
-  isRestrictionAvailable,
   mealLabel,
   personsPool,
   regionSupermarkets,
   restrictionLabel,
   resultSummary,
-  smartBudget,
   supermarketName,
-  type BudgetRange,
   type HistoryEntry,
   type Locks,
   type Result,
@@ -139,52 +135,6 @@ function Stepper({
   );
 }
 
-/**
- * Drei Felder „von / bis / Schritt“. Getippt wird frei; übernommen wird beim
- * Verlassen des Feldes oder mit Enter. Ungültiges bleibt beim alten Wert,
- * vertauschte Grenzen werden gedreht.
- */
-function BudgetRangeEditor({ range, onCommit }: { range: BudgetRange; onCommit: (range: BudgetRange) => void }) {
-  const [draft, setDraft] = useState<Partial<Record<keyof BudgetRange, string>>>({});
-
-  const commit = () => {
-    if (Object.keys(draft).length === 0) return;
-    const read = (key: keyof BudgetRange) => {
-      const raw = draft[key];
-      if (raw === undefined) return range[key];
-      const value = Math.round(Number(raw.replace(",", ".").replace(/[^\d.]/g, "")));
-      return Number.isFinite(value) && value > 0 ? value : range[key];
-    };
-    let min = read("min");
-    let max = read("max");
-    if (max < min) [min, max] = [max, min];
-    onCommit({ min, max, step: read("step") });
-    setDraft({});
-  };
-
-  const field = (key: keyof BudgetRange, label: string) => (
-    <label className="rzp-field">
-      <span>{label}</span>
-      <input
-        type="text"
-        inputMode="numeric"
-        value={draft[key] ?? String(range[key])}
-        onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
-        onBlur={commit}
-        onKeyDown={(e) => e.key === "Enter" && commit()}
-      />
-    </label>
-  );
-
-  return (
-    <div className="rzp-grid3">
-      {field("min", "von")}
-      {field("max", "bis")}
-      {field("step", "Schritt")}
-    </div>
-  );
-}
-
 const toggle = <T,>(list: T[], value: T) =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 
@@ -213,41 +163,22 @@ export function SettingsPanel({
     onChange({ supermarkets: next });
   };
 
-  const range = budgetRange(settings);
-  const defaultRange = defaultBudgetRange(region);
-  const isDefaultRange =
-    range.min === defaultRange.min && range.max === defaultRange.max && range.step === defaultRange.step;
-
-  const setRange = (next: BudgetRange | null) => {
-    const ranges = { ...settings.budgetRanges };
-    const same =
-      next && next.min === defaultRange.min && next.max === defaultRange.max && next.step === defaultRange.step;
-    if (next && !same) ranges[region] = next;
-    else delete ranges[region];
-    onChange({ budgetRanges: ranges });
-  };
-
-  const money = (value: number) => formatBudget(value, region, "de");
-  const rangeCount = Math.floor((range.max - range.min) / range.step) + 1;
-  const rangePreview =
-    rangeCount <= 8
-      ? Array.from({ length: rangeCount }, (_, i) => money(range.min + i * range.step)).join(" · ")
-      : `${money(range.min)} bis ${money(range.max)} in ${money(range.step)}-Schritten (${rangeCount} Beträge)`;
-
-  const example = (persons: number, mealId: string, restriction: RestrictionId) =>
-    formatBudget(
-      smartBudget(
-        region,
-        mealOptions.find((m) => m.id === mealId)!,
-        persons,
-        restriction,
-        settings.difficulty,
-        () => 0.5,
-        range,
-      ),
-      region,
-      "de",
-    );
+  // Beispiele beim ersten aktiven Laden, Mitte des Spielraums.
+  const exampleChain = activeChains[0] ?? allChains[0];
+  const examples = (
+    [
+      [2, "d7", "vegetarian"],
+      [4, "d7", "high-protein"],
+      [2, "d3", "vegan"],
+      [2, "ld7", "gluten-free"],
+    ] as const
+  ).flatMap(([persons, mealId, restriction]) => {
+    const meal = mealOptions.find((m) => m.id === mealId)!;
+    const bounds = challengeBudgetBounds(region, exampleChain, meal, persons, restriction);
+    if (!bounds) return [];
+    const amount = formatBudget(challengeBudget(region, meal, bounds, settings.difficulty, () => 0.5).amount, region, "de");
+    return [`${persons} Personen · ${meal.count}× ${mealLabel(meal, "de")} · ${restrictionLabel(restriction, "de")} ≈ ${amount}`];
+  });
 
   const copy = async (text: string) => {
     notify((await copyText(text)) ? "Kopiert" : "Kopieren nicht möglich");
@@ -427,82 +358,56 @@ export function SettingsPanel({
           </Section>
 
           <Section
-            title="Einschränkungen"
-            hint="Geräte- und Stil-Challenges löst die App am besten mit der KI-Planung — der kostenlose Standardplan hat dafür nur wenige Rezepte."
+            title="Ernährung"
+            hint="Nur Ernährungsweisen, die es genau so in der App gibt. Halal ist standardmäßig aus."
           >
-            {(
-              [
-                ["Ernährung", restrictionGroups.diet],
-                ["Küche", restrictionGroups.kitchen],
-                ["Stil", restrictionGroups.style],
-              ] as const
-            ).map(([groupTitle, ids]) => (
-              <div key={groupTitle} className="rzp-field">
-                <span>{groupTitle}</span>
-                <div className="rzp-chips">
-                  {ids
-                    .filter((id) => isRestrictionAvailable(id, region))
-                    .map((id) => (
-                      <Chip
-                        key={id}
-                        active={settings.restrictions.includes(id)}
-                        onClick={() => onChange({ restrictions: toggle(settings.restrictions, id) })}
-                      >
-                        {restrictionLabel(id, "de", region)}
-                      </Chip>
-                    ))}
-                </div>
-              </div>
-            ))}
+            <div className="rzp-chips">
+              {restrictionIds.map((id) => (
+                <Chip
+                  key={id}
+                  active={settings.restrictions.includes(id)}
+                  onClick={() => onChange({ restrictions: toggle(settings.restrictions, id) })}
+                >
+                  {restrictionLabel(id, "de")}
+                </Chip>
+              ))}
+            </div>
           </Section>
 
           <Section
             title={`Budget (${currency})`}
             hint={
-              settings.budgetMode === "smart" ? (
-                <>
-                  Rechnet ein Budget passend zu Personen, Mahlzeiten und Einschränkung. Kombinationen, die
-                  mehr als „bis“ kosten würden, werden nicht gezogen; günstigere bekommen mindestens „von“.
-                  Beispiel: 2 Personen · 7× Abendessen ≈{" "}
-                  {example(2, "d7", "vegetarian")}, 4 Personen · 7× Mittag + Abend ≈{" "}
-                  {example(4, "ld7", "high-protein")}.
-                </>
-              ) : (
-                "Zieht einen zufälligen Betrag aus dem Bereich — unabhängig von der Kombination."
-              )
+              <>
+                Der echte Einkauf für Laden, Personen, Mahlzeiten und Ernährung, vorgerechnet mit dem
+                Planer der App — mal knapp, mal entspannt, aber jede Ziehung lässt sich dort planen. Bei 3×
+                oder 5× steht im Video der Betrag für diese Tage; im Budget-Screen der App stellt man das
+                Wochenbudget ein (steht nach der Ziehung unten bei „Verlauf“).
+              </>
             }
           >
-            <Segmented
-              value={settings.budgetMode}
-              onChange={(budgetMode) => onChange({ budgetMode })}
-              options={[
-                { value: "smart", label: "Passend zur Challenge" },
-                { value: "random", label: "Zufällig im Bereich" },
-              ]}
-            />
             <div className="rzp-field">
-              <span>Bereich ({currency})</span>
-              <BudgetRangeEditor key={region} range={range} onCommit={setRange} />
-              <p className="rzp-hint">{rangePreview}</p>
-              {!isDefaultRange && (
-                <button type="button" className="rzp-link" onClick={() => setRange(null)}>
-                  Zurück auf den Rahmen der App ({money(defaultRange.min)}–{money(defaultRange.max)})
-                </button>
-              )}
+              <span>Spielraum</span>
+              <Segmented
+                value={settings.difficulty}
+                onChange={(difficulty) => onChange({ difficulty })}
+                options={[
+                  { value: "easy", label: "Großzügig" },
+                  { value: "medium", label: "Realistisch" },
+                  { value: "hard", label: "Knapp" },
+                ]}
+              />
             </div>
-            {settings.budgetMode === "smart" && (
-              <div className="rzp-field">
-                <span>Schwierigkeit</span>
-                <Segmented
-                  value={settings.difficulty}
-                  onChange={(difficulty) => onChange({ difficulty })}
-                  options={[
-                    { value: "easy", label: "Großzügig" },
-                    { value: "medium", label: "Realistisch" },
-                    { value: "hard", label: "Knapp" },
-                  ]}
-                />
-              </div>
+            {examples.length > 0 && (
+              <p className="rzp-hint">
+                Beispiele bei {supermarketName(exampleChain, "de")}:
+                <br />
+                {examples.map((line) => (
+                  <span key={line}>
+                    {line}
+                    <br />
+                  </span>
+                ))}
+              </p>
             )}
           </Section>
 
@@ -556,7 +461,7 @@ export function SettingsPanel({
                 </select>
               </label>
               <label className="rzp-field">
-                <span>Einschränkung</span>
+                <span>Ernährung</span>
                 <select
                   value={locks.restriction ?? ""}
                   onChange={(e) =>
@@ -564,9 +469,9 @@ export function SettingsPanel({
                   }
                 >
                   <option value="">Zufall</option>
-                  {restrictionIds.filter((id) => isRestrictionAvailable(id, region)).map((id) => (
+                  {restrictionIds.map((id) => (
                     <option key={id} value={id}>
-                      {restrictionLabel(id, "de", region)}
+                      {restrictionLabel(id, "de")}
                     </option>
                   ))}
                 </select>
@@ -608,15 +513,23 @@ export function SettingsPanel({
 
           <Section title="Verlauf" hint="Für Caption und Planung — die letzten 50 Ziehungen bleiben in diesem Browser gespeichert.">
             {current && (
-              <div className="rzp-row">
-                <button
-                  type="button"
-                  className="rzp-button rzp-button--primary"
-                  onClick={() => void copy(resultSummary(current, region, lang))}
-                >
-                  Aktuelles Ergebnis kopieren
-                </button>
-              </div>
+              <>
+                <div className="rzp-row">
+                  <button
+                    type="button"
+                    className="rzp-button rzp-button--primary"
+                    onClick={() => void copy(resultSummary(current, region, lang))}
+                  >
+                    Aktuelles Ergebnis kopieren
+                  </button>
+                </div>
+                <p className="rzp-hint">
+                  In der App im Budget-Screen einstellen:{" "}
+                  <strong>{formatBudget(current.appBudget, region, "de")} pro Woche</strong>
+                  {current.appBudget !== current.budget &&
+                    ` — die App plant davon ${current.meals.count}/7 für die ${current.meals.count} Tage, also höchstens ${formatBudget(current.budget, region, "de")}.`}
+                </p>
+              </>
             )}
             {history.length === 0 ? (
               <p className="rzp-hint">Noch keine Ziehungen.</p>
@@ -635,6 +548,8 @@ export function SettingsPanel({
                             minute: "2-digit",
                           })}{" "}
                           · {entry.region}
+                          {entry.result.appBudget !== entry.result.budget &&
+                            ` · App: ${formatBudget(entry.result.appBudget, entry.region, "de")} pro Woche`}
                         </span>
                         <span className="rzp-history-text">{text}</span>
                         <button type="button" className="rzp-link" onClick={() => void copy(text)}>

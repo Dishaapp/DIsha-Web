@@ -12,7 +12,8 @@
   --rz-ink: #1a3a2a;
   --rz-ink-soft: rgb(26 58 42 / 0.55);
   --rz-on-ink: #f7f4ed;
-  --rz-fs: clamp(18px, min(5.6vw, 3.3vh), 64px);
+  /* Handy hochkant ≈ 35 px, Laptop ≈ 52 px, iPad ≈ 68 px. */
+  --rz-fs: clamp(26px, min(9vw, 5.8vh), 112px);
   --rz-font-display:
     ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
@@ -44,7 +45,7 @@
    eingeklappten oder durchsichtigen Browserleisten) plus Puffer — mit der
    kleinsten (svh) ragten die Knöpfe am Handy unten ins Bild. */
 .rz-stage {
-  --rz-start-h: 44px;
+  --rz-start-h: 56px;
   --rz-start-gap: max(20px, env(safe-area-inset-bottom));
 
   position: relative;
@@ -69,15 +70,15 @@
 
 .rz-title {
   position: absolute;
-  top: 22vh;
-  top: 22svh;
+  top: 15vh;
+  top: 15svh;
   left: 0;
   right: 0;
   margin: 0;
   padding: 0 6vw;
   color: var(--rz-ink-soft);
   font-size: calc(var(--rz-fs) * 0.62);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   text-align: center;
 }
@@ -86,27 +87,28 @@
    Wert um, verrutschen die schon stehenden Zeilen nicht. */
 .rz-lines {
   position: absolute;
-  top: 33vh;
-  top: 33svh;
+  top: 24vh;
+  top: 24svh;
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.22em;
+  gap: 0.3em;
   padding: 0 5vw;
   font-size: var(--rz-fs);
-  font-weight: 500;
-  line-height: 1.3;
+  font-weight: 650;
+  line-height: 1.2;
   text-align: center;
 }
 
 .rz-line {
   display: flex;
   max-width: 100%;
-  min-height: 1.3em;
+  min-height: 1.2em;
   align-items: center;
   justify-content: center;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -170,14 +172,14 @@
   right: max(20px, env(safe-area-inset-right));
   z-index: 10;
   height: var(--rz-start-h);
-  padding: 0 18px;
+  padding: 0 26px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--rz-ink);
   color: var(--rz-on-ink);
   font-family: var(--rz-font-sans);
-  font-size: clamp(14px, 1.7vh, 19px);
-  font-weight: 600;
+  font-size: clamp(18px, 2.3vh, 23px);
+  font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
   transition: transform 0.08s ease, opacity 0.2s ease;
@@ -212,24 +214,24 @@
 
 .rz-tool {
   display: inline-flex;
-  height: 44px;
+  height: 52px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 16px;
+  gap: 9px;
+  padding: 0 20px;
   border: 1px solid rgb(26 58 42 / 0.14);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.7);
   color: var(--rz-ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
 
 .rz-tool svg {
-  width: 19px;
-  height: 19px;
+  width: 21px;
+  height: 21px;
   flex: none;
 }
 
@@ -271,7 +273,7 @@
   background: rgb(0 0 0 / 0.78);
   color: #fff;
   font-family: var(--rz-font-sans);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-align: center;
   animation: rz-toast 3.4s ease forwards;
@@ -301,7 +303,7 @@
 
 .rzp-panel {
   display: flex;
-  width: min(440px, 100vw);
+  width: min(480px, 100vw);
   height: 100%;
   flex-direction: column;
   background: #fff;
@@ -320,14 +322,14 @@
 
 .rzp-top h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 700;
 }
 
 .rzp-close {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   border: 0;
   border-radius: 50%;
@@ -337,8 +339,8 @@
 }
 
 .rzp-close svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .rzp-scroll {
@@ -382,15 +384,15 @@
 
 .rzp-done {
   width: 100%;
-  min-height: 46px;
-  font-size: 15px;
+  min-height: 54px;
+  font-size: 17px;
 }
 
 .rzp-section {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px 0;
+  gap: 12px;
+  padding: 20px 0;
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -401,7 +403,7 @@
 .rzp-heading {
   margin: 0;
   color: var(--rz-green);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -410,19 +412,13 @@
 .rzp-hint {
   margin: 0;
   color: #6c6c70;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
 }
 
 .rzp-grid2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.rzp-grid3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
@@ -437,12 +433,12 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .rzp-field > span {
   color: #444;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -454,14 +450,14 @@
 .rzp-field input[type="text"],
 .rzp-field input[type="number"] {
   width: 100%;
-  height: 38px;
-  padding: 0 10px;
+  height: 46px;
+  padding: 0 12px;
   border: 1px solid #d8d8dc;
   border-radius: 10px;
   background: #fff;
   color: #111;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .rzp-field select:focus,
@@ -479,14 +475,14 @@
 
 .rzp-segment {
   flex: 1;
-  min-height: 32px;
+  min-height: 40px;
   padding: 4px 8px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: #333;
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -500,18 +496,18 @@
 .rzp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .rzp-chip {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 42px;
+  padding: 0 15px;
   border: 1px solid #d8d8dc;
   border-radius: 999px;
   background: #fff;
   color: #555;
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -524,14 +520,14 @@
 
 .rzp-chains {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 8px;
   container-type: inline-size;
 }
 
 .rzp-chain {
   display: grid;
-  height: 56px;
+  height: 64px;
   place-items: center;
   padding: 6px;
   border: 2px solid transparent;
@@ -551,24 +547,24 @@
 
 .rzp-chain .rz-tile {
   width: 100%;
-  height: 40px;
+  height: 48px;
   padding: 4px 8px;
   border-radius: 8px;
 }
 
 .rzp-chain .rz-tile--name {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .rzp-button {
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 1px solid #d8d8dc;
   border-radius: 10px;
   background: #fff;
   color: #111;
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -597,18 +593,18 @@
   padding: 4px 6px 4px 12px;
   border-radius: 12px;
   background: #f2f2f7;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .rzp-stepper button {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 8px;
   background: #fff;
   color: var(--rz-green);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
@@ -621,7 +617,7 @@
 
 .rzp-stepper output {
   min-width: 18px;
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   text-align: center;
 }
@@ -647,12 +643,12 @@
 .rzp-history-meta {
   grid-column: 1;
   color: #888;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .rzp-history-text {
   grid-column: 1;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
 }
 
@@ -668,13 +664,9 @@
   background: none;
   color: var(--rz-green);
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.rzp-field > .rzp-link {
-  align-self: flex-start;
 }
 
 .rzp-link--danger {
@@ -687,7 +679,7 @@
   grid-template-columns: auto 1fr;
   gap: 6px 14px;
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .rzp-keys dt {
@@ -698,7 +690,6 @@
   margin: 0;
   color: #555;
 }
-
 
 /* ==========================================================================
    Animationen

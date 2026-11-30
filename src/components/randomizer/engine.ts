@@ -3,37 +3,39 @@
  */
 import {
   appData,
+  budgetModels,
   defaultLanguageForRegion,
   defaultMealIds,
   defaultRestrictionIds,
   intlLocale,
   langCodes,
-  mealCostWeight,
   mealOptions,
   regionCodes,
-  onlyEquipment,
-  restrictionCostFactor,
   restrictionIds,
-  ui,
   type LangCode,
   type MealOption,
   type RegionCode,
   type RestrictionId,
 } from "@/content/randomizer";
 
+import {
+  budgetBounds,
+  budgetFactorRange,
+  budgetForDays,
+  drawBudget,
+  roundToStep,
+  weeklyForAmount,
+  type BudgetBounds,
+  type ChallengeBudget,
+  type Difficulty,
+} from "./budget";
+
+export type { Difficulty } from "./budget";
+
 /* -------------------------------------------------------------------------- */
 /* Einstellungen                                                              */
 /* -------------------------------------------------------------------------- */
 
-export type BudgetMode = "smart" | "random";
-
-/** Budget-Bereich eines Landes: Beträge von `min` bis `max` im Abstand `step`. */
-export interface BudgetRange {
-  min: number;
-  max: number;
-  step: number;
-}
-export type Difficulty = "easy" | "medium" | "hard";
 export type Speed = "fast" | "normal" | "dramatic";
 export type RevealMode = "auto" | "step";
 export type ChainDisplay = "logo" | "name";
@@ -53,10 +55,8 @@ export interface Settings {
    * bei bestehenden Einstellungen still abgewählt.
    */
   knownRestrictions: RestrictionId[];
-  budgetMode: BudgetMode;
+  /** Spielraum um den realistischen Einkauf (siehe `budgetFactorRange`). */
   difficulty: Difficulty;
-  /** Budget-Bereich je Land; fehlt ein Land, gilt `defaultBudgetRange()`. */
-  budgetRanges: Partial<Record<RegionCode, BudgetRange>>;
   speed: Speed;
   reveal: RevealMode;
   /** Supermarkt als Original-Logo oder als schlichter Name. */
@@ -79,9 +79,7 @@ export function defaultSettings(region: RegionCode = "DE"): Settings {
     personsMax: 5,
     restrictions: [...defaultRestrictionIds],
     knownRestrictions: [...restrictionIds],
-    budgetMode: "smart",
     difficulty: "medium",
-    budgetRanges: {},
     speed: "normal",
     reveal: "auto",
     chainDisplay: "logo",
@@ -122,26 +120,25 @@ const clampInt = (value: unknown, min: number, max: number, fallback: number) =>
 const isRestriction = (value: unknown): value is RestrictionId =>
   (restrictionIds as readonly unknown[]).includes(value);
 
-/** Bis zur Einführung von `knownRestrictions` gab es genau diese. */
-const legacyRestrictions: RestrictionId[] = [
-  "vegetarian", "vegan", "pescetarian", "low-carb", "high-protein",
-  "gluten-free", "lactose-free", "halal", "air-fryer-only", "no-oven",
-];
-
+/**
+ * Gespeicherte Auswahl übernehmen. Frühere Küchen- und Stil-Challenges
+ * („Kein Backofen“, „Meal Prep“ …) gibt es nicht mehr und fallen heraus.
+ */
 function sanitizeRestrictions(stored: unknown, known: unknown, fallback: RestrictionId[]): RestrictionId[] {
   if (!Array.isArray(stored)) return fallback;
   const chosen = stored.filter(isRestriction);
-  const seen = new Set<RestrictionId>(Array.isArray(known) ? known.filter(isRestriction) : legacyRestrictions);
+  const seen = new Set<RestrictionId>(Array.isArray(known) ? known.filter(isRestriction) : restrictionIds);
   const added = defaultRestrictionIds.filter((id) => !seen.has(id) && !chosen.includes(id));
   return [...chosen, ...added];
 }
 
-/** Gespeicherte (oder per URL übergebene) Werte gegen die aktuellen Daten prüfen. */
+/**
+ * Gespeicherte (oder per URL übergebene) Werte gegen die aktuellen Daten
+ * prüfen. Frühere Budget-Einstellungen (`budgetMode`, `budgetRanges`) fallen
+ * dabei weg — das Budget kommt immer aus der Rechnung der App.
+ */
 export function sanitizeSettings(input: unknown): Settings {
-  // `budgetLists` gab es bis zur Umstellung auf Bereiche — wird unten übernommen.
-  const raw = (typeof input === "object" && input !== null ? input : {}) as Partial<
-    Record<keyof Settings | "budgetLists", unknown>
-  >;
+  const raw = (typeof input === "object" && input !== null ? input : {}) as Partial<Record<keyof Settings, unknown>>;
   const region = isRegion(raw.region) ? raw.region : "DE";
   const base = defaultSettings(region);
   const { min: personsFloor, max: personsCeil } = appData.householdSizeRange;
@@ -152,26 +149,6 @@ export function sanitizeSettings(input: unknown): Settings {
       if (!isRegion(code) || !Array.isArray(list)) continue;
       const allowed = appData.regions[code].supermarkets;
       supermarkets[code] = list.filter((key): key is string => allowed.includes(key));
-    }
-  }
-
-  const budgetRanges: Settings["budgetRanges"] = {};
-  if (raw.budgetRanges && typeof raw.budgetRanges === "object") {
-    for (const [code, range] of Object.entries(raw.budgetRanges)) {
-      const valid = isRegion(code) ? sanitizeBudgetRange(range) : null;
-      if (isRegion(code) && valid) budgetRanges[code] = valid;
-    }
-  }
-  // Frühere Version: feste Budget-Liste → als Bereich übernehmen (20/40/60/80 → 20–80, Schritt 20).
-  if (raw.budgetLists && typeof raw.budgetLists === "object") {
-    for (const [code, list] of Object.entries(raw.budgetLists)) {
-      if (!isRegion(code) || budgetRanges[code] || !Array.isArray(list)) continue;
-      const values = list.filter((v): v is number => typeof v === "number" && v > 0).sort((a, b) => a - b);
-      if (values.length === 0) continue;
-      const gaps = values.slice(1).map((v, i) => v - values[i]).filter((gap) => gap > 0);
-      const step = gaps.length > 0 ? Math.min(...gaps) : appData.regions[code].budget.step;
-      const range = sanitizeBudgetRange({ min: values[0], max: values[values.length - 1], step });
-      if (range) budgetRanges[code] = range;
     }
   }
 
@@ -189,9 +166,7 @@ export function sanitizeSettings(input: unknown): Settings {
     personsMax,
     restrictions: sanitizeRestrictions(raw.restrictions, raw.knownRestrictions, base.restrictions),
     knownRestrictions: [...restrictionIds],
-    budgetMode: raw.budgetMode === "list" ? "random" : oneOf(raw.budgetMode, ["smart", "random"] as const, base.budgetMode),
     difficulty: oneOf(raw.difficulty, ["easy", "medium", "hard"] as const, base.difficulty),
-    budgetRanges,
     speed: oneOf(raw.speed, ["fast", "normal", "dramatic"] as const, base.speed),
     reveal: oneOf(raw.reveal, ["auto", "step"] as const, base.reveal),
     chainDisplay: oneOf(raw.chainDisplay, ["logo", "name"] as const, base.chainDisplay),
@@ -229,95 +204,52 @@ export function personsPool(settings: Settings): number[] {
   return out;
 }
 
-/** Landesklassiker gibt es nur in Ländern, für die die App welche hat. */
-export function isRestrictionAvailable(id: RestrictionId, region: RegionCode): boolean {
-  return id !== "classics" || Boolean(appData.classicsByRegion[region]);
-}
-
 export function restrictionPool(settings: Settings): RestrictionId[] {
-  const available = (list: readonly RestrictionId[]) =>
-    list.filter((id) => isRestrictionAvailable(id, settings.region));
-  const pool = available(settings.restrictions);
-  return pool.length > 0 ? pool : available(defaultRestrictionIds);
-}
-
-/**
- * Standard-Bereich = Rahmen des Budget-Reglers der App (DE: 20–200 €,
- * Schritt 5 €). Wer kleinere Challenges will, engt ihn im Panel ein.
- */
-export function defaultBudgetRange(region: RegionCode): BudgetRange {
-  const { min, max, step } = appData.regions[region].budget;
-  return { min, max, step };
-}
-
-export function budgetRange(settings: Settings): BudgetRange {
-  return settings.budgetRanges[settings.region] ?? defaultBudgetRange(settings.region);
-}
-
-/** Ganze, positive Zahlen; `max` ≥ `min`; sonst `null`. */
-export function sanitizeBudgetRange(input: unknown): BudgetRange | null {
-  const raw = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
-  const num = (value: unknown) =>
-    typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : null;
-  const min = num(raw.min);
-  const max = num(raw.max);
-  const step = num(raw.step);
-  if (min === null || max === null || step === null || max < min) return null;
-  return { min, max, step };
-}
-
-/** Zufälliger Betrag aus min, min+step, … ≤ max. */
-export function randomInRange(range: BudgetRange, random: () => number = Math.random): number {
-  const count = Math.floor((range.max - range.min) / range.step) + 1;
-  return range.min + Math.floor(random() * count) * range.step;
-}
-
-export function clampToRange(value: number, range: BudgetRange): number {
-  return Math.min(range.max, Math.max(range.min, value));
+  const pool = settings.restrictions.filter((id) => restrictionIds.includes(id));
+  return pool.length > 0 ? pool : [...defaultRestrictionIds];
 }
 
 /* -------------------------------------------------------------------------- */
 /* Budget                                                                     */
 /* -------------------------------------------------------------------------- */
 
-function roundTo(value: number, step: number) {
-  return Math.round(value / step) * step;
-}
-
-const difficultyRange: Record<Difficulty, [number, number]> = {
-  easy: [1.1, 1.35],
-  medium: [0.9, 1.12],
-  hard: [0.75, 0.9],
-};
-
 /**
- * Budget, das zur gezogenen Kombination passt.
- *
- * Basis ist der Regions-Standard der App: Er gilt für 2 Personen und liegt
- * rund 40 % über den typischen Plankosten (DE: 60 € Standard, 35 € typisch
- * für 14 Abendessen-Portionen). Daraus ergibt sich ein Preis je Portion, der
- * mit Personen, Mahlzeiten und der Einschränkung hochgerechnet und mit dem
- * Schwierigkeits-Faktor gestreut wird. Gerundet wird auf das Raster des
- * Budget-Bereichs (von, von + Schritt, …) — dieselben Beträge, die auch
- * „Zufällig im Bereich“ ziehen kann.
+ * Grenzen des Wochenbudgets für eine Kombination — wie der Budget-Regler der
+ * App sie zeigt. `null` = die App hat dafür keine Rezepte (z. B. Mittagessen
+ * in Japan); solche Kombinationen werden nicht gezogen.
  */
-export function smartBudget(
+export function challengeBudgetBounds(
   region: RegionCode,
+  supermarket: string,
   meals: MealOption,
   persons: number,
   restriction: RestrictionId,
+): BudgetBounds | null {
+  return budgetBounds(budgetModels[region], appData.regions[region].budget, supermarket, meals.id, persons, restriction);
+}
+
+/**
+ * Realistisches Budget innerhalb der Grenzen (Spielraum je nach Schwierigkeit):
+ * Betrag für die gezogenen Tage und das Wochenbudget für die App dazu.
+ */
+export function challengeBudget(
+  region: RegionCode,
+  meals: MealOption,
+  bounds: BudgetBounds,
   difficulty: Difficulty,
-  random: () => number,
-  grid: Pick<BudgetRange, "min" | "step"> = defaultBudgetRange(region),
-): number {
-  const base = appData.regions[region].budget.default;
-  const perPortion = (base * 0.6) / 14;
-  const portions =
-    persons * meals.count * meals.types.reduce((sum, type) => sum + mealCostWeight[type], 0);
-  const [lo, hi] = difficultyRange[difficulty];
-  const factor = lo + (hi - lo) * random();
-  const raw = perPortion * portions * restrictionCostFactor[restriction] * factor;
-  return Math.max(grid.min, grid.min + roundTo(raw - grid.min, grid.step));
+  random: () => number = Math.random,
+): ChallengeBudget {
+  const budget = appData.regions[region].budget;
+  const weekly = drawBudget(bounds, budget, budgetModels[region].realisticFactor, budgetFactorRange[difficulty], random);
+  return budgetForDays(weekly, meals.count, budget, bounds);
+}
+
+/**
+ * Betrag, der beim Durchmischen kurz aufblitzt: in der Nähe des Ergebnisses
+ * (60–150 %), damit schon das Mischen nach einem echten Einkauf aussieht.
+ */
+export function shuffleBudget(target: number, region: RegionCode, random: () => number = Math.random): number {
+  return roundToStep(target * (0.6 + 0.9 * random()), appData.regions[region].budget.step);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -329,7 +261,10 @@ export interface Result {
   meals: MealOption;
   persons: number;
   restriction: RestrictionId;
+  /** Betrag für die gezogenen Tage — steht im Video. */
   budget: number;
+  /** Wochenbudget für den Budget-Screen der App (bei 7 Tagen = `budget`). */
+  appBudget: number;
 }
 
 export interface Locks {
@@ -371,7 +306,8 @@ export function sanitizeHistory(input: unknown): HistoryEntry[] {
       at: entry.at,
       region: entry.region,
       lang: entry.lang,
-      result: { ...r, meals },
+      // Ältere Einträge kennen kein Wochenbudget der App.
+      result: { ...r, meals, appBudget: typeof r.appBudget === "number" ? r.appBudget : r.budget },
     });
   }
   return out.slice(0, 50);
@@ -385,11 +321,8 @@ const comboKey = (r: Result) => `${r.supermarket}|${r.meals.id}|${r.persons}|${r
 /**
  * Zieht eine neue Challenge. Vermeidet dieselbe Kette wie beim letzten Mal
  * und Kombinationen, die in den letzten Ziehungen schon vorkamen — so
- * wirken Serien von Videos abwechslungsreich.
- *
- * Budget im Modus „Passend“: Kombinationen, die mehr kosten würden als „bis“,
- * werden verworfen; günstigere bekommen mindestens „von“. Findet sich gar
- * keine passende (z. B. Personen fest auf 8), wird das Budget auf „bis“ gesetzt.
+ * wirken Serien von Videos abwechslungsreich. Kombinationen, die die App
+ * nicht planen kann, werden verworfen; das Budget ist immer planbar.
  */
 export function drawResult(
   settings: Settings,
@@ -404,9 +337,10 @@ export function drawResult(
   const recent = new Set(history.slice(0, 30).map(comboKey));
   const last = history[0];
 
-  const range = budgetRange(settings);
+  const { region } = settings;
+  const regionBudget = appData.regions[region].budget;
   let repeated: Result | null = null;
-  let outOfRange: Result | null = null;
+  let unplannable: Result | null = null;
 
   for (let attempt = 0; attempt < 120; attempt += 1) {
     const supermarket = locks.supermarket ?? pick(supermarkets, random);
@@ -414,22 +348,24 @@ export function drawResult(
     const personCount = locks.persons ?? pick(persons, random);
     const restriction = locks.restriction ?? pick(restrictions, random);
 
-    let budget: number;
-    let fits = true;
-    if (locks.budget !== undefined) {
-      budget = locks.budget;
-    } else if (settings.budgetMode === "random") {
-      budget = randomInRange(range, random);
-    } else {
-      budget = smartBudget(settings.region, meal, personCount, restriction, settings.difficulty, random, range);
-      // Zu teuer für den Bereich → andere Kombination ziehen. Nach unten
-      // begrenzt `smartBudget` selbst auf „von“ (dann eben großzügig).
-      fits = budget <= range.max;
-    }
-
-    const candidate: Result = { supermarket, meals: meal, persons: personCount, restriction, budget };
-    if (!fits) {
-      outOfRange ??= { ...candidate, budget: clampToRange(budget, range) };
+    const bounds = challengeBudgetBounds(region, supermarket, meal, personCount, restriction);
+    const { amount, weekly } =
+      locks.budget !== undefined
+        ? { amount: locks.budget, weekly: weeklyForAmount(locks.budget, meal.count, regionBudget) }
+        : bounds
+          ? challengeBudget(region, meal, bounds, settings.difficulty, random)
+          : { amount: regionBudget.default, weekly: regionBudget.default };
+    const candidate: Result = {
+      supermarket,
+      meals: meal,
+      persons: personCount,
+      restriction,
+      budget: amount,
+      appBudget: weekly,
+    };
+    if (!bounds) {
+      // Nur als letzter Ausweg (z. B. in Japan fest auf Mittagessen gestellt).
+      unplannable ??= candidate;
       continue;
     }
     const repeatsChain =
@@ -437,7 +373,7 @@ export function drawResult(
     if (!repeatsChain && !recent.has(comboKey(candidate))) return candidate;
     repeated ??= candidate;
   }
-  return repeated ?? outOfRange!;
+  return repeated ?? unplannable!;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -461,29 +397,10 @@ export function personsLabel(count: number, lang: LangCode, region: RegionCode):
   return template.replace("{{count}}", String(count));
 }
 
-export function restrictionLabel(id: RestrictionId, lang: LangCode, region: RegionCode): string {
+/** Beschriftung aus der App: Ernährungsweise, Allergie oder (High Protein) Vorliebe. */
+export function restrictionLabel(id: RestrictionId, lang: LangCode): string {
   const texts = appData.texts[lang];
-  const strings = ui[lang];
-
-  const equipment = onlyEquipment[id];
-  if (equipment) {
-    const name = texts.equipment[equipment] ?? equipment;
-    const word = strings.lowercaseInOnly ? name.toLocaleLowerCase(intlLocale(lang, region)) : name;
-    return strings.only.replace("{x}", word);
-  }
-
-  switch (id) {
-    case "no-oven":
-      return strings.noOven;
-    case "no-stove":
-      return strings.noStove;
-    case "classics": {
-      const key = appData.classicsByRegion[region];
-      return (key && texts.preferences[key]) ?? id;
-    }
-    default:
-      return texts.diets[id] ?? texts.preferences[id] ?? id;
-  }
+  return texts.diets[id] ?? texts.preferences[id] ?? id;
 }
 
 export function formatBudget(value: number, region: RegionCode, lang: LangCode): string {
@@ -507,7 +424,7 @@ export function resultSummary(result: Result, region: RegionCode, lang: LangCode
     supermarketName(result.supermarket, lang),
     `${result.meals.count}× ${mealLabel(result.meals, lang)}`,
     personsLabel(result.persons, lang, region),
-    restrictionLabel(result.restriction, lang, region),
+    restrictionLabel(result.restriction, lang),
     formatBudget(result.budget, region, lang),
   ].join(" – ");
 }

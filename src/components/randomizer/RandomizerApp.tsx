@@ -8,20 +8,18 @@ import {
   HISTORY_KEY,
   STORAGE_KEY,
   applyUrlParams,
-  budgetRange,
   drawResult,
   formatBudget,
-  isRestrictionAvailable,
   mealLabel,
   mealPool,
   personsLabel,
   personsPool,
-  randomInRange,
   regionSupermarkets,
   restrictionLabel,
   restrictionPool,
   sanitizeHistory,
   sanitizeSettings,
+  shuffleBudget,
   supermarketName,
   supermarketPool,
   type HistoryEntry,
@@ -182,10 +180,7 @@ function Randomizer() {
         mealOptions.map((m) => m.id),
       ),
       atLeast(personsPool(settings), [1, 2, 3, 4, 5, 6]).map(String),
-      atLeast<RestrictionId>(
-        restrictionPool(settings),
-        restrictionIds.filter((id) => isRestrictionAvailable(id, region)),
-      ),
+      atLeast<RestrictionId>(restrictionPool(settings), [...restrictionIds]),
     ];
   }, [settings, region]);
 
@@ -204,7 +199,7 @@ function Randomizer() {
       case 2:
         return <span>{personsLabel(Number(key), lang, region)}</span>;
       case 3:
-        return <span>{restrictionLabel(key as RestrictionId, lang, region)}</span>;
+        return <span>{restrictionLabel(key as RestrictionId, lang)}</span>;
       default:
         return <span>{formatBudget(Number(key), region, lang)}</span>;
     }
@@ -231,14 +226,13 @@ function Randomizer() {
   const shuffleLine = async (index: number, target: string, gen: number): Promise<boolean> => {
     const speed = settings.speed;
     const duration = SHUFFLE_MS[speed] + (speed === "dramatic" && index === LINE_COUNT - 1 ? 800 : 0);
-    const range = budgetRange(settings);
 
     const nextKey = (previous: string) => {
       for (let guard = 0; guard < 8; guard += 1) {
         let candidate: string;
         if (index === LINE_COUNT - 1) {
-          // Budget: zufällige Beträge aus dem eingestellten Bereich.
-          candidate = String(randomInRange(range));
+          // Budget: Beträge in der Nähe des Ergebnisses, nie absurd hoch oder niedrig.
+          candidate = String(shuffleBudget(Number(target), region));
         } else {
           const pool = fillers[index];
           candidate = pool[Math.floor(Math.random() * pool.length)];

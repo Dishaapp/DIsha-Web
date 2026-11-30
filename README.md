@@ -70,10 +70,19 @@ Zusätzlich leiten `/disha/datenschutz`, `/datenschutz` und `/privacy` auf
 
 Schlichter Randomizer für das Videoformat „Wochenplan-Challenge“: einfarbige
 Fläche, fünf zentrierte Zeilen (Supermarkt, Mahlzeiten, Personen,
-Einschränkung, Budget), kleiner Start-Button unten rechts. Jede Zeile mischt
+Ernährung, Budget), kleiner Start-Button unten rechts. Jede Zeile mischt
 kurz durch und rastet dann ein; danach wird die Lösung in der echten App
 gezeigt. Eigenes Root-Layout, nicht indexiert.
 
+- **Budget:** dieselbe Rechnung wie im Randomizer der App — der realistische
+  Einkauf für Laden, Personen, Mahlzeiten und Ernährung (Seed-Kosten ×
+  Aufschlag der Region × 0,7–1,1; die App nimmt 0,95–1,15, die Website lässt
+  auch knappere Beträge zu), nie unter der planbaren Untergrenze und nie über
+  dem Budget-Regler der App. Jede Ziehung ist in der App planbar.
+  Bei 3× oder 5× steht im Video der Betrag für diese Tage; das Wochenbudget
+  für den Budget-Screen der App zeigt das Panel unter „Verlauf“.
+- **Ernährung:** nur Ernährungsweisen, die es so in der App gibt (Vegetarisch,
+  Vegan, Pescetarisch, Low Carb, High Protein, Glutenfrei, Laktosefrei, Halal).
 - **Land/Sprache:** im Panel (⚙) oder per Link `/randomizer?land=FR&sprache=fr`.
 - **Creator-Modus:** Vollbild ohne Adresszeile und Bedienelemente, Bildschirm
   bleibt an. Beenden mit Esc oder Doppeltipp oben links. Am iPhone gibt es
@@ -83,19 +92,22 @@ gezeigt. Eigenes Root-Layout, nicht indexiert.
 - **Tastatur:** Leertaste/Enter/→ drehen (auch Bluetooth-Presenter), F Creator,
   M Ton, R Reset, S Einstellungen.
 
-Länder, Währungen, Budget-Rahmen, Supermärkte, Logos und alle App-Texte kommen
-aus dem App-Repo. Nach Änderungen dort (neues Land, neue Kette, neues Logo):
+Länder, Währungen, Budget-Rahmen, Supermärkte, Logos, alle App-Texte und die
+Budget-Tabelle kommen aus dem App-Repo. Nach Änderungen dort (neues Land, neue
+Kette, neues Logo, neue Rezepte oder Preise):
 
 ```bash
 node scripts/sync-randomizer-data.mjs            # Standard: ../dishaapp/dishaapp
 node scripts/sync-randomizer-data.mjs <pfad>     # anderer Ort des App-Repos
 ```
 
-Das schreibt `src/content/randomizer/app-data.generated.json` und
-`public/randomizer/logos/`. Die wenigen Randomizer-eigenen Texte (Start-Button,
-Vorlage „Nur …“ für Geräte, „Kein Backofen“, „Kein Herd“) und der Katalog der
-Einschränkungen (Ernährung, Küche, Stil) stehen in
-`src/content/randomizer/index.ts`.
+Das schreibt `src/content/randomizer/app-data.generated.json`,
+`src/content/randomizer/budgets.generated.json` und `public/randomizer/logos/`.
+Die Budget-Tabelle rechnet der Seed-Planer der App vor (2–3 Minuten, braucht
+`npm install` im App-Repo) und prüft sie danach stichprobenartig gegen die
+exakten Grenzen der App — weicht etwas ab, bricht der Sync ab. Die Rechnung
+selbst steht in `src/components/randomizer/budget.ts`, Mahlzeiten und
+Ernährung in `src/content/randomizer/catalog.ts`.
 
 ## Aufbau
 

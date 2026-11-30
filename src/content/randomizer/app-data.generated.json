@@ -5,22 +5,6 @@
   "max": 8,
   "step": 1
  },
- "classicsByRegion": {
-  "DE": "german-classics",
-  "US": "american-classics",
-  "ES": "spanish-classics",
-  "IT": "italian-classics",
-  "PT": "portuguese-classics",
-  "FR": "french-classics",
-  "NL": "dutch-classics",
-  "DK": "danish-classics",
-  "NO": "norwegian-classics",
-  "FI": "finnish-classics",
-  "SE": "swedish-classics",
-  "CA": "canadian-classics",
-  "JP": "japanese-classics",
-  "BR": "brazilian-classics"
- },
  "regions": {
   "DE": {
    "currency": "EUR",
@@ -2867,37 +2851,8 @@
     "gluten-free": "Glutenfrei",
     "lactose-free": "Laktosefrei"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Küchenmaschine",
-    "rice-cooker": "Reiskocher",
-    "multicooker": "Multicooker",
-    "microwave": "Mikrowelle",
-    "toaster": "Toaster",
-    "oven": "Backofen",
-    "stove": "Herd",
-    "blender": "Mixer"
-   },
    "preferences": {
-    "high-protein": "High Protein",
-    "quick-meals": "Schnell & einfach",
-    "meal-prep": "Meal Prep",
-    "comfort-food": "Comfort Food",
-    "exotic-dishes": "Ausgefallen & exotisch",
-    "german-classics": "Deutsche Klassiker",
-    "american-classics": "American Classics",
-    "spanish-classics": "Spanische Klassiker",
-    "italian-classics": "Italienische Klassiker",
-    "portuguese-classics": "Portugiesische Klassiker",
-    "french-classics": "Französische Klassiker",
-    "dutch-classics": "Niederländische Klassiker",
-    "danish-classics": "Dänische Klassiker",
-    "norwegian-classics": "Norwegische Klassiker",
-    "finnish-classics": "Finnische Klassiker",
-    "swedish-classics": "Schwedische Klassiker",
-    "canadian-classics": "Kanadische Klassiker",
-    "japanese-classics": "Japanische Klassiker",
-    "brazilian-classics": "Brasilianische Klassiker"
+    "high-protein": "High Protein"
    }
   },
   "en": {
@@ -3194,37 +3149,8 @@
     "gluten-free": "Gluten-Free",
     "lactose-free": "Lactose-Free"
    },
-   "equipment": {
-    "air-fryer": "Air Fryer",
-    "food-processor": "Food Processor",
-    "rice-cooker": "Rice Cooker",
-    "multicooker": "Multicooker",
-    "microwave": "Microwave",
-    "toaster": "Toaster",
-    "oven": "Oven",
-    "stove": "Stove",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "High Protein",
-    "quick-meals": "Quick & Easy",
-    "meal-prep": "Meal Prep",
-    "comfort-food": "Comfort Food",
-    "exotic-dishes": "Adventurous & exotic",
-    "german-classics": "German Classics",
-    "american-classics": "American Classics",
-    "spanish-classics": "Spanish Classics",
-    "italian-classics": "Italian Classics",
-    "portuguese-classics": "Portuguese Classics",
-    "french-classics": "French Classics",
-    "dutch-classics": "Dutch Classics",
-    "danish-classics": "Danish Classics",
-    "norwegian-classics": "Norwegian Classics",
-    "finnish-classics": "Finnish Classics",
-    "swedish-classics": "Swedish Classics",
-    "canadian-classics": "Canadian Classics",
-    "japanese-classics": "Japanese Classics",
-    "brazilian-classics": "Brazilian Classics"
+    "high-protein": "High Protein"
    }
   },
   "cs": {
@@ -3286,37 +3212,8 @@
     "gluten-free": "Bez lepku",
     "lactose-free": "Bez laktózy"
    },
-   "equipment": {
-    "air-fryer": "Horkovzdušná fritéza",
-    "food-processor": "Kuchyňský robot",
-    "rice-cooker": "Rýžovar",
-    "multicooker": "Multifunkční hrnec",
-    "microwave": "Mikrovlnná trouba",
-    "toaster": "Toustovač",
-    "oven": "Trouba",
-    "stove": "Sporák",
-    "blender": "Mixér"
-   },
    "preferences": {
-    "high-protein": "Hodně bílkovin",
-    "quick-meals": "Rychlé a jednoduché",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Nevšední a exotické",
-    "german-classics": "Německá klasika",
-    "american-classics": "Americká klasika",
-    "spanish-classics": "Španělská klasika",
-    "italian-classics": "Italská klasika",
-    "portuguese-classics": "Portugalská klasika",
-    "french-classics": "Francouzská klasika",
-    "dutch-classics": "Nizozemská klasika",
-    "danish-classics": "Dánská klasika",
-    "norwegian-classics": "Norská klasika",
-    "finnish-classics": "Finská klasika",
-    "swedish-classics": "Švédská klasika",
-    "canadian-classics": "Kanadská klasika",
-    "japanese-classics": "Japonská klasika",
-    "brazilian-classics": "Brazilská klasika"
+    "high-protein": "Hodně bílkovin"
    }
   },
   "da": {
@@ -3376,37 +3273,8 @@
     "gluten-free": "Glutenfri",
     "lactose-free": "Laktosefri"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Foodprocessor",
-    "rice-cooker": "Riskoger",
-    "multicooker": "Multikoger",
-    "microwave": "Mikroovn",
-    "toaster": "Brødrister",
-    "oven": "Ovn",
-    "stove": "Komfur",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Proteinrigt",
-    "quick-meals": "Hurtigt og nemt",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Vovet & eksotisk",
-    "german-classics": "Tyske klassikere",
-    "american-classics": "Amerikanske klassikere",
-    "spanish-classics": "Spanske klassikere",
-    "italian-classics": "Italienske klassikere",
-    "portuguese-classics": "Portugisiske klassikere",
-    "french-classics": "Franske klassikere",
-    "dutch-classics": "Hollandske klassikere",
-    "danish-classics": "Danske klassikere",
-    "norwegian-classics": "Norske klassikere",
-    "finnish-classics": "Finske klassikere",
-    "swedish-classics": "Svenske klassikere",
-    "canadian-classics": "Canadiske klassikere",
-    "japanese-classics": "Japanske klassikere",
-    "brazilian-classics": "Brasilianske klassikere"
+    "high-protein": "Proteinrigt"
    }
   },
   "el": {
@@ -3466,37 +3334,8 @@
     "gluten-free": "Χωρίς γλουτένη",
     "lactose-free": "Χωρίς λακτόζη"
    },
-   "equipment": {
-    "air-fryer": "Air fryer",
-    "food-processor": "Πολυμηχάνημα κουζίνας",
-    "rice-cooker": "Ρυζομάγειρας",
-    "multicooker": "Χύτρα πολλαπλών χρήσεων",
-    "microwave": "Φούρνος μικροκυμάτων",
-    "toaster": "Τοστιέρα",
-    "oven": "Φούρνος",
-    "stove": "Μάτια κουζίνας",
-    "blender": "Μπλέντερ"
-   },
    "preferences": {
-    "high-protein": "Πλούσια σε πρωτεΐνη",
-    "quick-meals": "Γρήγορα & εύκολα",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Τολμηρά & εξωτικά",
-    "german-classics": "Γερμανικά κλασικά",
-    "american-classics": "Αμερικανικά κλασικά",
-    "spanish-classics": "Ισπανικά κλασικά",
-    "italian-classics": "Ιταλικά κλασικά",
-    "portuguese-classics": "Πορτογαλικά κλασικά",
-    "french-classics": "Γαλλικά κλασικά",
-    "dutch-classics": "Ολλανδικά κλασικά",
-    "danish-classics": "Δανέζικα κλασικά",
-    "norwegian-classics": "Νορβηγικά κλασικά",
-    "finnish-classics": "Φινλανδικά κλασικά",
-    "swedish-classics": "Σουηδικά κλασικά",
-    "canadian-classics": "Καναδικά κλασικά",
-    "japanese-classics": "Ιαπωνικά κλασικά",
-    "brazilian-classics": "Βραζιλιάνικα κλασικά"
+    "high-protein": "Πλούσια σε πρωτεΐνη"
    }
   },
   "es": {
@@ -3556,37 +3395,8 @@
     "gluten-free": "Sin gluten",
     "lactose-free": "Sin lactosa"
    },
-   "equipment": {
-    "air-fryer": "Freidora de aire",
-    "food-processor": "Robot de cocina",
-    "rice-cooker": "Arrocera",
-    "multicooker": "Olla multifunción",
-    "microwave": "Microondas",
-    "toaster": "Tostadora",
-    "oven": "Horno",
-    "stove": "Fogón",
-    "blender": "Batidora"
-   },
    "preferences": {
-    "high-protein": "Alto en proteína",
-    "quick-meals": "Rápido y fácil",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Atrevido y exótico",
-    "german-classics": "Clásicos alemanes",
-    "american-classics": "Clásicos americanos",
-    "spanish-classics": "Clásicos españoles",
-    "italian-classics": "Clásicos italianos",
-    "portuguese-classics": "Clásicos portugueses",
-    "french-classics": "Clásicos franceses",
-    "dutch-classics": "Clásicos neerlandeses",
-    "danish-classics": "Clásicos daneses",
-    "norwegian-classics": "Clásicos noruegos",
-    "finnish-classics": "Clásicos finlandeses",
-    "swedish-classics": "Clásicos suecos",
-    "canadian-classics": "Clásicos canadienses",
-    "japanese-classics": "Clásicos japoneses",
-    "brazilian-classics": "Clásicos brasileños"
+    "high-protein": "Alto en proteína"
    }
   },
   "fi": {
@@ -3646,37 +3456,8 @@
     "gluten-free": "Gluteeniton",
     "lactose-free": "Laktoositon"
    },
-   "equipment": {
-    "air-fryer": "Ilmakeitin",
-    "food-processor": "Yleiskone",
-    "rice-cooker": "Riisikeitin",
-    "multicooker": "Monitoimikeitin",
-    "microwave": "Mikroaaltouuni",
-    "toaster": "Leivänpaahdin",
-    "oven": "Uuni",
-    "stove": "Liesi",
-    "blender": "Tehosekoitin"
-   },
    "preferences": {
-    "high-protein": "Proteiinipitoinen",
-    "quick-meals": "Nopeaa ja helppoa",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Rohkea & eksoottinen",
-    "german-classics": "Saksalaiset klassikot",
-    "american-classics": "Amerikkalaiset klassikot",
-    "spanish-classics": "Espanjalaiset klassikot",
-    "italian-classics": "Italialaiset klassikot",
-    "portuguese-classics": "Portugalilaiset klassikot",
-    "french-classics": "Ranskalaiset klassikot",
-    "dutch-classics": "Hollantilaiset klassikot",
-    "danish-classics": "Tanskalaiset klassikot",
-    "norwegian-classics": "Norjalaiset klassikot",
-    "finnish-classics": "Suomalaiset klassikot",
-    "swedish-classics": "Ruotsalaiset klassikot",
-    "canadian-classics": "Kanadalaiset klassikot",
-    "japanese-classics": "Japanilaiset klassikot",
-    "brazilian-classics": "Brasilialaiset klassikot"
+    "high-protein": "Proteiinipitoinen"
    }
   },
   "fr": {
@@ -3736,37 +3517,8 @@
     "gluten-free": "Sans gluten",
     "lactose-free": "Sans lactose"
    },
-   "equipment": {
-    "air-fryer": "Friteuse à air",
-    "food-processor": "Robot de cuisine",
-    "rice-cooker": "Cuiseur à riz",
-    "multicooker": "Multicuiseur",
-    "microwave": "Micro-ondes",
-    "toaster": "Grille-pain",
-    "oven": "Four",
-    "stove": "Plaques de cuisson",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Riche en protéines",
-    "quick-meals": "Rapide & facile",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Audacieux & exotique",
-    "german-classics": "Classiques allemands",
-    "american-classics": "Classiques américains",
-    "spanish-classics": "Classiques espagnols",
-    "italian-classics": "Classiques italiens",
-    "portuguese-classics": "Classiques portugais",
-    "french-classics": "Classiques français",
-    "dutch-classics": "Classiques néerlandais",
-    "danish-classics": "Classiques danois",
-    "norwegian-classics": "Classiques norvégiens",
-    "finnish-classics": "Classiques finlandais",
-    "swedish-classics": "Classiques suédois",
-    "canadian-classics": "Classiques canadiens",
-    "japanese-classics": "Classiques japonais",
-    "brazilian-classics": "Classiques brésiliens"
+    "high-protein": "Riche en protéines"
    }
   },
   "hr": {
@@ -3827,37 +3579,8 @@
     "gluten-free": "Bez glutena",
     "lactose-free": "Bez laktoze"
    },
-   "equipment": {
-    "air-fryer": "Friteza na vrući zrak",
-    "food-processor": "Multipraktik",
-    "rice-cooker": "Kuhalo za rižu",
-    "multicooker": "Multikuhalo",
-    "microwave": "Mikrovalna",
-    "toaster": "Toster",
-    "oven": "Pećnica",
-    "stove": "Štednjak",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Puno proteina",
-    "quick-meals": "Brzo i jednostavno",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Pustolovno i egzotično",
-    "german-classics": "Njemački klasici",
-    "american-classics": "Američki klasici",
-    "spanish-classics": "Španjolski klasici",
-    "italian-classics": "Talijanski klasici",
-    "portuguese-classics": "Portugalski klasici",
-    "french-classics": "Francuski klasici",
-    "dutch-classics": "Nizozemski klasici",
-    "danish-classics": "Danski klasici",
-    "norwegian-classics": "Norveški klasici",
-    "finnish-classics": "Finski klasici",
-    "swedish-classics": "Švedski klasici",
-    "canadian-classics": "Kanadski klasici",
-    "japanese-classics": "Japanski klasici",
-    "brazilian-classics": "Brazilski klasici"
+    "high-protein": "Puno proteina"
    }
   },
   "hu": {
@@ -3917,37 +3640,8 @@
     "gluten-free": "Gluténmentes",
     "lactose-free": "Laktózmentes"
    },
-   "equipment": {
-    "air-fryer": "Forrólevegős sütő",
-    "food-processor": "Konyhai robotgép",
-    "rice-cooker": "Rizsfőző",
-    "multicooker": "Multifunkciós főzőedény",
-    "microwave": "Mikrohullámú sütő",
-    "toaster": "Kenyérpirító",
-    "oven": "Sütő",
-    "stove": "Tűzhely",
-    "blender": "Turmixgép"
-   },
    "preferences": {
-    "high-protein": "Fehérjedús",
-    "quick-meals": "Gyors és egyszerű",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Különleges és egzotikus",
-    "german-classics": "Német klasszikusok",
-    "american-classics": "Amerikai klasszikusok",
-    "spanish-classics": "Spanyol klasszikusok",
-    "italian-classics": "Olasz klasszikusok",
-    "portuguese-classics": "Portugál klasszikusok",
-    "french-classics": "Francia klasszikusok",
-    "dutch-classics": "Holland klasszikusok",
-    "danish-classics": "Dán klasszikusok",
-    "norwegian-classics": "Norvég klasszikusok",
-    "finnish-classics": "Finn klasszikusok",
-    "swedish-classics": "Svéd klasszikusok",
-    "canadian-classics": "Kanadai klasszikusok",
-    "japanese-classics": "Japán klasszikusok",
-    "brazilian-classics": "Brazil klasszikusok"
+    "high-protein": "Fehérjedús"
    }
   },
   "it": {
@@ -4007,37 +3701,8 @@
     "gluten-free": "Senza glutine",
     "lactose-free": "Senza lattosio"
    },
-   "equipment": {
-    "air-fryer": "Friggitrice ad aria",
-    "food-processor": "Robot da cucina",
-    "rice-cooker": "Cuociriso",
-    "multicooker": "Pentola multifunzione",
-    "microwave": "Microonde",
-    "toaster": "Tostapane",
-    "oven": "Forno",
-    "stove": "Fornelli",
-    "blender": "Frullatore"
-   },
    "preferences": {
-    "high-protein": "Iperproteico",
-    "quick-meals": "Veloce e semplice",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Audace ed esotico",
-    "german-classics": "Classici tedeschi",
-    "american-classics": "Classici americani",
-    "spanish-classics": "Classici spagnoli",
-    "italian-classics": "Classici italiani",
-    "portuguese-classics": "Classici portoghesi",
-    "french-classics": "Classici francesi",
-    "dutch-classics": "Classici olandesi",
-    "danish-classics": "Classici danesi",
-    "norwegian-classics": "Classici norvegesi",
-    "finnish-classics": "Classici finlandesi",
-    "swedish-classics": "Classici svedesi",
-    "canadian-classics": "Classici canadesi",
-    "japanese-classics": "Classici giapponesi",
-    "brazilian-classics": "Classici brasiliani"
+    "high-protein": "Iperproteico"
    }
   },
   "ja": {
@@ -4097,37 +3762,8 @@
     "gluten-free": "グルテンフリー",
     "lactose-free": "乳糖不使用"
    },
-   "equipment": {
-    "air-fryer": "エアフライヤー",
-    "food-processor": "フードプロセッサー",
-    "rice-cooker": "炊飯器",
-    "multicooker": "電気圧力鍋",
-    "microwave": "電子レンジ",
-    "toaster": "トースター",
-    "oven": "オーブン",
-    "stove": "コンロ",
-    "blender": "ミキサー"
-   },
    "preferences": {
-    "high-protein": "高たんぱく",
-    "quick-meals": "時短・かんたん",
-    "meal-prep": "作り置き",
-    "comfort-food": "ほっとする味",
-    "exotic-dishes": "エスニック・冒険的",
-    "german-classics": "ドイツの定番",
-    "american-classics": "アメリカの定番",
-    "spanish-classics": "スペインの定番",
-    "italian-classics": "イタリアの定番",
-    "portuguese-classics": "ポルトガルの定番",
-    "french-classics": "フランスの定番",
-    "dutch-classics": "オランダの定番",
-    "danish-classics": "デンマークの定番",
-    "norwegian-classics": "ノルウェーの定番",
-    "finnish-classics": "フィンランドの定番",
-    "swedish-classics": "スウェーデンの定番",
-    "canadian-classics": "カナダの定番",
-    "japanese-classics": "和食の定番",
-    "brazilian-classics": "ブラジルの定番"
+    "high-protein": "高たんぱく"
    }
   },
   "nl": {
@@ -4187,37 +3823,8 @@
     "gluten-free": "Glutenvrij",
     "lactose-free": "Lactosevrij"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Keukenmachine",
-    "rice-cooker": "Rijstkoker",
-    "multicooker": "Multicooker",
-    "microwave": "Magnetron",
-    "toaster": "Broodrooster",
-    "oven": "Oven",
-    "stove": "Kookplaat",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Eiwitrijk",
-    "quick-meals": "Snel & makkelijk",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfortfood",
-    "exotic-dishes": "Gedurfd & exotisch",
-    "german-classics": "Duitse klassiekers",
-    "american-classics": "Amerikaanse klassiekers",
-    "spanish-classics": "Spaanse klassiekers",
-    "italian-classics": "Italiaanse klassiekers",
-    "portuguese-classics": "Portugese klassiekers",
-    "french-classics": "Franse klassiekers",
-    "dutch-classics": "Hollandse klassiekers",
-    "danish-classics": "Deense klassiekers",
-    "norwegian-classics": "Noorse klassiekers",
-    "finnish-classics": "Finse klassiekers",
-    "swedish-classics": "Zweedse klassiekers",
-    "canadian-classics": "Canadese klassiekers",
-    "japanese-classics": "Japanse klassiekers",
-    "brazilian-classics": "Braziliaanse klassiekers"
+    "high-protein": "Eiwitrijk"
    }
   },
   "no": {
@@ -4277,37 +3884,8 @@
     "gluten-free": "Glutenfri",
     "lactose-free": "Laktosefri"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Foodprosessor",
-    "rice-cooker": "Riskoker",
-    "multicooker": "Multikoker",
-    "microwave": "Mikrobølgeovn",
-    "toaster": "Brødrister",
-    "oven": "Stekeovn",
-    "stove": "Komfyr",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Proteinrikt",
-    "quick-meals": "Raskt og enkelt",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Vågalt & eksotisk",
-    "german-classics": "Tyske klassikere",
-    "american-classics": "Amerikanske klassikere",
-    "spanish-classics": "Spanske klassikere",
-    "italian-classics": "Italienske klassikere",
-    "portuguese-classics": "Portugisiske klassikere",
-    "french-classics": "Franske klassikere",
-    "dutch-classics": "Nederlandske klassikere",
-    "danish-classics": "Danske klassikere",
-    "norwegian-classics": "Norske klassikere",
-    "finnish-classics": "Finske klassikere",
-    "swedish-classics": "Svenske klassikere",
-    "canadian-classics": "Kanadiske klassikere",
-    "japanese-classics": "Japanske klassikere",
-    "brazilian-classics": "Brasilianske klassikere"
+    "high-protein": "Proteinrikt"
    }
   },
   "pl": {
@@ -4369,37 +3947,8 @@
     "gluten-free": "Bezglutenowa",
     "lactose-free": "Bez laktozy"
    },
-   "equipment": {
-    "air-fryer": "Frytkownica beztłuszczowa",
-    "food-processor": "Robot kuchenny",
-    "rice-cooker": "Garnek do ryżu",
-    "multicooker": "Multicooker",
-    "microwave": "Mikrofalówka",
-    "toaster": "Toster",
-    "oven": "Piekarnik",
-    "stove": "Kuchenka",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Wysokobiałkowe",
-    "quick-meals": "Szybkie i łatwe",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Odważnie i egzotycznie",
-    "german-classics": "Klasyka niemiecka",
-    "american-classics": "Klasyka amerykańska",
-    "spanish-classics": "Klasyka hiszpańska",
-    "italian-classics": "Klasyka włoska",
-    "portuguese-classics": "Klasyka portugalska",
-    "french-classics": "Klasyka francuska",
-    "dutch-classics": "Klasyka holenderska",
-    "danish-classics": "Klasyka duńska",
-    "norwegian-classics": "Klasyka norweska",
-    "finnish-classics": "Klasyka fińska",
-    "swedish-classics": "Klasyka szwedzka",
-    "canadian-classics": "Klasyka kanadyjska",
-    "japanese-classics": "Japońska klasyka",
-    "brazilian-classics": "Brazylijska klasyka"
+    "high-protein": "Wysokobiałkowe"
    }
   },
   "pt": {
@@ -4459,37 +4008,8 @@
     "gluten-free": "Sem glúten",
     "lactose-free": "Sem lactose"
    },
-   "equipment": {
-    "air-fryer": "Air fryer",
-    "food-processor": "Robô de cozinha",
-    "rice-cooker": "Panela de arroz",
-    "multicooker": "Panela multifunções",
-    "microwave": "Micro-ondas",
-    "toaster": "Torradeira",
-    "oven": "Forno",
-    "stove": "Fogão",
-    "blender": "Liquidificador"
-   },
    "preferences": {
-    "high-protein": "Rico em proteína",
-    "quick-meals": "Rápido e fácil",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Ousado e exótico",
-    "german-classics": "Clássicos alemães",
-    "american-classics": "Clássicos americanos",
-    "spanish-classics": "Clássicos espanhóis",
-    "italian-classics": "Clássicos italianos",
-    "portuguese-classics": "Clássicos portugueses",
-    "french-classics": "Clássicos franceses",
-    "dutch-classics": "Clássicos neerlandeses",
-    "danish-classics": "Clássicos dinamarqueses",
-    "norwegian-classics": "Clássicos noruegueses",
-    "finnish-classics": "Clássicos finlandeses",
-    "swedish-classics": "Clássicos suecos",
-    "canadian-classics": "Clássicos canadianos",
-    "japanese-classics": "Clássicos japoneses",
-    "brazilian-classics": "Clássicos brasileiros"
+    "high-protein": "Rico em proteína"
    }
   },
   "pt-BR": {
@@ -4549,37 +4069,8 @@
     "gluten-free": "Sem glúten",
     "lactose-free": "Sem lactose"
    },
-   "equipment": {
-    "air-fryer": "Air fryer",
-    "food-processor": "Processador de alimentos",
-    "rice-cooker": "Panela de arroz",
-    "multicooker": "Panela multifuncional",
-    "microwave": "Micro-ondas",
-    "toaster": "Torradeira",
-    "oven": "Forno",
-    "stove": "Fogão",
-    "blender": "Liquidificador"
-   },
    "preferences": {
-    "high-protein": "Rico em proteína",
-    "quick-meals": "Rápido e fácil",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comida afetiva",
-    "exotic-dishes": "Ousado e exótico",
-    "german-classics": "Clássicos alemães",
-    "american-classics": "Clássicos americanos",
-    "spanish-classics": "Clássicos espanhóis",
-    "italian-classics": "Clássicos italianos",
-    "portuguese-classics": "Clássicos portugueses",
-    "french-classics": "Clássicos franceses",
-    "dutch-classics": "Clássicos holandeses",
-    "danish-classics": "Clássicos dinamarqueses",
-    "norwegian-classics": "Clássicos noruegueses",
-    "finnish-classics": "Clássicos finlandeses",
-    "swedish-classics": "Clássicos suecos",
-    "canadian-classics": "Clássicos canadenses",
-    "japanese-classics": "Clássicos japoneses",
-    "brazilian-classics": "Clássicos brasileiros"
+    "high-protein": "Rico em proteína"
    }
   },
   "sk": {
@@ -4641,37 +4132,8 @@
     "gluten-free": "Bez lepku",
     "lactose-free": "Bez laktózy"
    },
-   "equipment": {
-    "air-fryer": "Teplovzdušná fritéza",
-    "food-processor": "Kuchynský robot",
-    "rice-cooker": "Varič na ryžu",
-    "multicooker": "Multifunkčný hrniec",
-    "microwave": "Mikrovlnná rúra",
-    "toaster": "Toastovač",
-    "oven": "Rúra",
-    "stove": "Sporák",
-    "blender": "Mixér"
-   },
    "preferences": {
-    "high-protein": "Veľa bielkovín",
-    "quick-meals": "Rýchle a jednoduché",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Nezvyčajné a exotické",
-    "german-classics": "Nemecká klasika",
-    "american-classics": "Americká klasika",
-    "spanish-classics": "Španielska klasika",
-    "italian-classics": "Talianska klasika",
-    "portuguese-classics": "Portugalská klasika",
-    "french-classics": "Francúzska klasika",
-    "dutch-classics": "Holandská klasika",
-    "danish-classics": "Dánska klasika",
-    "norwegian-classics": "Nórska klasika",
-    "finnish-classics": "Fínska klasika",
-    "swedish-classics": "Švédska klasika",
-    "canadian-classics": "Kanadská klasika",
-    "japanese-classics": "Japonská klasika",
-    "brazilian-classics": "Brazílska klasika"
+    "high-protein": "Veľa bielkovín"
    }
   },
   "sl": {
@@ -4733,37 +4195,8 @@
     "gluten-free": "Brez glutena",
     "lactose-free": "Brez laktoze"
    },
-   "equipment": {
-    "air-fryer": "Cvrtnik na vroč zrak",
-    "food-processor": "Kuhinjski robot",
-    "rice-cooker": "Kuhalnik za riž",
-    "multicooker": "Večnamenski kuhalnik",
-    "microwave": "Mikrovalovna pečica",
-    "toaster": "Opekač",
-    "oven": "Pečica",
-    "stove": "Štedilnik",
-    "blender": "Mešalnik"
-   },
    "preferences": {
-    "high-protein": "Veliko beljakovin",
-    "quick-meals": "Hitro in preprosto",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Nenavadno in eksotično",
-    "german-classics": "Nemška klasika",
-    "american-classics": "Ameriška klasika",
-    "spanish-classics": "Španska klasika",
-    "italian-classics": "Italijanska klasika",
-    "portuguese-classics": "Portugalska klasika",
-    "french-classics": "Francoska klasika",
-    "dutch-classics": "Nizozemska klasika",
-    "danish-classics": "Danska klasika",
-    "norwegian-classics": "Norveška klasika",
-    "finnish-classics": "Finska klasika",
-    "swedish-classics": "Švedska klasika",
-    "canadian-classics": "Kanadska klasika",
-    "japanese-classics": "Japonska klasika",
-    "brazilian-classics": "Brazilska klasika"
+    "high-protein": "Veliko beljakovin"
    }
   },
   "sv": {
@@ -4823,37 +4256,8 @@
     "gluten-free": "Glutenfritt",
     "lactose-free": "Laktosfritt"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Matberedare",
-    "rice-cooker": "Riskokare",
-    "multicooker": "Multikokare",
-    "microwave": "Mikrovågsugn",
-    "toaster": "Brödrost",
-    "oven": "Ugn",
-    "stove": "Spis",
-    "blender": "Mixer"
-   },
    "preferences": {
-    "high-protein": "Proteinrikt",
-    "quick-meals": "Snabbt och enkelt",
-    "meal-prep": "Meal prep",
-    "comfort-food": "Comfort food",
-    "exotic-dishes": "Djärvt & exotiskt",
-    "german-classics": "Tyska klassiker",
-    "american-classics": "Amerikanska klassiker",
-    "spanish-classics": "Spanska klassiker",
-    "italian-classics": "Italienska klassiker",
-    "portuguese-classics": "Portugisiska klassiker",
-    "french-classics": "Franska klassiker",
-    "dutch-classics": "Nederländska klassiker",
-    "danish-classics": "Danska klassiker",
-    "norwegian-classics": "Norska klassiker",
-    "finnish-classics": "Finska klassiker",
-    "swedish-classics": "Svenska klassiker",
-    "canadian-classics": "Kanadensiska klassiker",
-    "japanese-classics": "Japanska klassiker",
-    "brazilian-classics": "Brasilianska klassiker"
+    "high-protein": "Proteinrikt"
    }
   },
   "tr": {
@@ -4913,37 +4317,8 @@
     "gluten-free": "Glutensiz",
     "lactose-free": "Laktozsuz"
    },
-   "equipment": {
-    "air-fryer": "Airfryer",
-    "food-processor": "Mutfak robotu",
-    "rice-cooker": "Pilav pişirici",
-    "multicooker": "Çok amaçlı pişirici",
-    "microwave": "Mikrodalga",
-    "toaster": "Ekmek kızartma makinesi",
-    "oven": "Fırın",
-    "stove": "Ocak",
-    "blender": "Blender"
-   },
    "preferences": {
-    "high-protein": "Bol protein",
-    "quick-meals": "Hızlı ve kolay",
-    "meal-prep": "Önceden hazırlık",
-    "comfort-food": "İçini ısıtan yemekler",
-    "exotic-dishes": "Maceralı ve egzotik",
-    "german-classics": "Alman klasikleri",
-    "american-classics": "Amerikan klasikleri",
-    "spanish-classics": "İspanyol klasikleri",
-    "italian-classics": "İtalyan klasikleri",
-    "portuguese-classics": "Portekiz klasikleri",
-    "french-classics": "Fransız klasikleri",
-    "dutch-classics": "Hollanda klasikleri",
-    "danish-classics": "Danimarka klasikleri",
-    "norwegian-classics": "Norveç klasikleri",
-    "finnish-classics": "Fin klasikleri",
-    "swedish-classics": "İsveç klasikleri",
-    "canadian-classics": "Kanada klasikleri",
-    "japanese-classics": "Japon klasikleri",
-    "brazilian-classics": "Brezilya klasikleri"
+    "high-protein": "Bol protein"
    }
   }
  }
