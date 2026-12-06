@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 
 import "@/app/globals.css";
-import "@/components/randomizer/randomizer.css";
+import "./randomizer.css";
 
 import { site } from "@/config/site";
 
 /**
- * Eigenes Root-Layout für den TikTok-Randomizer.
+ * Gemeinsamer Inhalt der beiden Randomizer-Root-Layouts: `/randomizer/(de)`
+ * (alle Länder, Bedienung auf Deutsch) und `/randomizer/(sv)` (nur Schweden,
+ * Bedienung auf Schwedisch). Zwei Root-Layouts, damit `<html lang>` passt —
+ * sonst bietet Chrome der Creatorin mitten in der Aufnahme an, die Seite aus
+ * dem Deutschen zu übersetzen.
  *
  * Internes Produktionswerkzeug, keine Marketingseite: kein Header, kein
  * Footer, nicht indexiert und nicht in der Sitemap. Der statische Ordner hat
@@ -15,10 +20,11 @@ import { site } from "@/config/site";
  * Vollbild ohne Adresszeile: Desktop, Android und iPad über die Fullscreen-API
  * (Creator-Modus). Das iPhone kennt die API für Seiten nicht — dort über
  * „Zum Home-Bildschirm“, dafür sorgen Manifest (`display: fullscreen`) und
- * `appleWebApp`.
+ * `appleWebApp`. Jede Ausgabe hat ihr eigenes Manifest, damit das Icon auf dem
+ * Home-Bildschirm genau ihre Seite öffnet.
  */
 
-export const metadata: Metadata = {
+export const randomizerMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Disha Challenge Randomizer",
   description: "Randomizer für Disha-TikTok-Videos.",
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const randomizerViewport: Viewport = {
   themeColor: "#f5f0e6",
   width: "device-width",
   initialScale: 1,
@@ -46,9 +52,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RandomizerLayout({ children }: LayoutProps<"/randomizer">) {
+export function RandomizerRootLayout({ lang, children }: { lang: string; children: ReactNode }) {
   return (
-    <html lang="de" className="rz-html">
+    <html lang={lang} className="rz-html">
       <body className="bg-[#f5f0e6] antialiased">{children}</body>
     </html>
   );

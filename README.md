@@ -43,6 +43,7 @@ npx eslint .    # muss ohne Befund durchlaufen
 | `/Lumi/terms` | Nutzungsbedingungen der App Lumi (EN), aus `legal/lumi-terms-of-use.en.md` |
 | `/Lumi/nutzungsbedingungen` | Nutzungsbedingungen der App Lumi (DE), aus `legal/lumi-nutzungsbedingungen.de.md` |
 | `/randomizer` | TikTok-Randomizer (intern, `noindex`) — siehe unten |
+| `/randomizer/sverige` | Derselbe Randomizer fest auf Schweden, Bedienung auf Schwedisch |
 
 Die Kalia-Seiten haben ein eigenes Root-Layout (`src/app/Kalia/`) ohne
 Disha-Header und -Footer; die Rechtstexte teilen sich zusätzlich
@@ -84,6 +85,15 @@ gezeigt. Eigenes Root-Layout, nicht indexiert.
 - **Ernährung:** nur Ernährungsweisen, die es so in der App gibt (Vegetarisch,
   Vegan, Pescetarisch, Low Carb, High Protein, Glutenfrei, Laktosefrei, Halal).
 - **Land/Sprache:** im Panel (⚙) oder per Link `/randomizer?land=FR&sprache=fr`.
+- **Schweden-Link für die schwedische Creatorin:** `/randomizer/sverige` — fest
+  auf Schweden (schwedische Ketten, Kronen, Video auf Schwedisch), Land und
+  Sprache nicht umstellbar, auch nicht per `?land=`. Leiste, Hinweise und
+  Einstellungen sind auf Schwedisch, `<html lang="sv">` (eigenes Root-Layout
+  in `src/app/randomizer/(sv)/`, eigenes Manifest
+  `public/randomizer/manifest-sverige.webmanifest`). Einstellungen und Verlauf
+  liegen getrennt vom Haupt-Randomizer. Die Ausgaben stehen in
+  `src/components/randomizer/editions.ts`, die Texte der Bedienung in
+  `src/components/randomizer/controls-text.ts`.
 - **Creator-Modus:** Vollbild ohne Adresszeile und Bedienelemente, Bildschirm
   bleibt an. Beenden mit Esc oder Doppeltipp oben links. Am iPhone gibt es
   kein Seiten-Vollbild — dort „Teilen → Zum Home-Bildschirm“ und von dort

@@ -4,9 +4,8 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalSt
 
 import { appData, defaultLanguageForRegion, mealOptions, restrictionIds, ui, type RestrictionId } from "@/content/randomizer";
 
+import { editions, type Edition, type EditionId } from "./editions";
 import {
-  HISTORY_KEY,
-  STORAGE_KEY,
   applyUrlParams,
   drawResult,
   formatBudget,
@@ -99,18 +98,26 @@ const lineKeys = (r: Result) => [r.supermarket, r.meals.id, String(r.persons), r
 /**
  * Rendert erst im Browser: Einstellungen und Verlauf liegen im localStorage —
  * das darf nicht in einen Hydration-Mismatch laufen.
+ *
+ * `edition` wählt die Ausgabe (siehe `editions.ts`): Haupt-Randomizer mit
+ * allen Ländern oder z. B. fest auf Schweden.
  */
-export function RandomizerApp() {
+export function RandomizerApp({ edition = "main" }: { edition?: EditionId }) {
   const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
   if (!isClient) return <div className="rz-root" />;
-  return <Randomizer />;
+  return <Randomizer edition={editions[edition]} />;
 }
 
-function Randomizer() {
-  const [settings, setSettings] = useState<Settings>(() =>
-    applyUrlParams(sanitizeSettings(readJson(STORAGE_KEY)), window.location.search),
-  );
-  const [history, setHistory] = useState<HistoryEntry[]>(() => sanitizeHistory(readJson(HISTORY_KEY)));
+/** Gespeicherte Auswahl laden; eine feste Ausgabe überschreibt Land und Sprache. */
+function initialSettings(edition: Edition): Settings {
+  const stored = sanitizeSettings(readJson(edition.storageKey));
+  return edition.fixed ? { ...stored, ...edition.fixed } : applyUrlParams(stored, window.location.search);
+}
+
+function Randomizer({ edition }: { edition: Edition }) {
+  const t = edition.text;
+  const [settings, setSettings] = useState<Settings>(() => initialSettings(edition));
+  const [history, setHistory] = useState<HistoryEntry[]>(() => sanitizeHistory(readJson(edition.historyKey)));
   const [result, setResult] = useState<Result | null>(null);
   const [lines, setLines] = useState<Array<Line | null>>(EMPTY_LINES);
   const [revealed, setRevealed] = useState(0);
@@ -137,18 +144,20 @@ function Randomizer() {
     window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => writeJson(STORAGE_KEY, settings), [settings]);
-  useEffect(() => writeJson(HISTORY_KEY, history), [history]);
+  useEffect(() => writeJson(edition.storageKey, settings), [edition, settings]);
+  useEffect(() => writeJson(edition.historyKey, history), [edition, history]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    // Eine feste Ausgabe braucht kein `?land=` — ihr Link bleibt kurz.
+    if (edition.fixed) return;
     const url = new URL(window.location.href);
     url.searchParams.set("land", region);
     url.searchParams.set("sprache", lang);
     url.searchParams.delete("country");
     url.searchParams.delete("lang");
     window.history.replaceState(null, "", url);
-  }, [region, lang]);
+  }, [edition, region, lang]);
 
   useEffect(() => {
     slotAudio.enabled = settings.sound;
@@ -333,9 +342,9 @@ function Randomizer() {
       } catch {
         enteredFullscreen.current = false;
       }
-      showToast("Creator-Modus · Beenden: Esc oder 2× oben links tippen");
+      showToast(t.creatorToast);
     } else {
-      showToast("Echtes Vollbild am iPhone: Teilen → „Zum Home-Bildschirm“ und von dort öffnen");
+      showToast(t.iphoneToast);
     }
   };
 
@@ -504,30 +513,35 @@ function Randomizer() {
       {/* Bewusst unterhalb des ersten Bildschirms: Im Video ist nur „Drehen“
           zu sehen, die übrigen Knöpfe erreicht man durch kurzes Runterscrollen. */}
       {!creator && (
-        <nav className="rz-toolbar" aria-label="Steuerung">
+        <nav className="rz-toolbar" aria-label={t.controls}>
           <button type="button" className="rz-tool" onClick={() => setPanelOpen(true)}>
-            {appData.texts.de.regionNames[region]} · {appData.texts[lang].languageName}
+            {appData.texts[t.lang].regionNames[region]} · {appData.texts[lang].languageName}
           </button>
           <button
             type="button"
             className="rz-tool"
             onClick={() => updateSettings({ sound: !settings.sound })}
-            title="Taste M"
+            title={t.keyHint("M")}
           >
             <SoundIcon muted={!settings.sound} />
-            <span>{settings.sound ? "Ton an" : "Ton aus"}</span>
+            <span>{settings.sound ? t.soundOn : t.soundOff}</span>
           </button>
-          <button type="button" className="rz-tool" onClick={reset} title="Taste R">
+          <button type="button" className="rz-tool" onClick={reset} title={t.keyHint("R")}>
             <ResetIcon />
-            <span>Zurücksetzen</span>
+            <span>{t.reset}</span>
           </button>
-          <button type="button" className="rz-tool" onClick={() => setPanelOpen(true)} title="Taste S">
+          <button type="button" className="rz-tool" onClick={() => setPanelOpen(true)} title={t.keyHint("S")}>
             <GearIcon />
-            <span>Einstellungen</span>
+            <span>{t.settings}</span>
           </button>
-          <button type="button" className="rz-tool rz-tool--primary" onClick={() => void enterCreator()} title="Taste F">
+          <button
+            type="button"
+            className="rz-tool rz-tool--primary"
+            onClick={() => void enterCreator()}
+            title={t.keyHint("F")}
+          >
             <FullscreenIcon />
-            <span>Creator-Modus</span>
+            <span>{t.creator}</span>
           </button>
         </nav>
       )}
@@ -536,7 +550,7 @@ function Randomizer() {
         <button
           type="button"
           className="rz-exit-hotspot"
-          aria-label="Creator-Modus beenden (doppelt tippen)"
+          aria-label={t.exitCreator}
           onPointerUp={() => {
             const now = performance.now();
             if (now - lastHotspotTap.current < 450) exitCreator();
@@ -553,6 +567,7 @@ function Randomizer() {
 
       {panelOpen && !creator && (
         <SettingsPanel
+          edition={edition}
           settings={settings}
           onChange={updateSettings}
           locks={locks}

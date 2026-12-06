@@ -1,0 +1,19 @@
+{
+  "name": "Disha Randomizer Sverige",
+  "short_name": "Randomizer",
+  "description": "Randomizer för Disha-videor på TikTok",
+  "lang": "sv",
+  "id": "/randomizer/sverige",
+  "start_url": "/randomizer/sverige",
+  "scope": "/randomizer/sverige",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#f5f0e6",
+  "theme_color": "#f5f0e6",
+  "icons": [
+    { "src": "/randomizer/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/randomizer/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/randomizer/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
