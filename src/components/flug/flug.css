@@ -1,0 +1,1394 @@
+/* ==========================================================================
+   Disha Flug-Challenge — /flug
+   Nachthimmel in Deep-Green, Globus aus Licht, Fallblatt-Tafel wie am
+   Flughafen, Bordkarte auf Creme-Papier. Bernstein (Anzeigetafel-Gelb) ist
+   die Signalfarbe für das Ziel.
+   Schriftgrößen hängen an der kürzeren Bildschirmkante bzw. an der Breite
+   ihres Containers (cqw), damit Handy, iPad und Laptop im Video gleich wirken.
+   ========================================================================== */
+
+.fl-root {
+  --fl-night: #040907;
+  --fl-cream: #f5f0e6;
+  --fl-ink: #1a3a2a;
+  --fl-mint: #a9c7b2;
+  --fl-amber: #ffbf4d;
+  --fl-ok: #1d7a4b;
+  --fl-bad: #c63a2f;
+  --fl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fl-font-display:
+    ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --fl-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fl-font-board: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial,
+    sans-serif;
+  /* Für die Panel-Stile aus randomizer.css */
+  --rz-green: #1a3a2a;
+  --rz-ink: #1a3a2a;
+  --rz-font-sans: var(--fl-font-sans);
+
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 42%, #0e2419 0%, rgb(9 24 17 / 0.6) 45%, transparent 75%),
+    radial-gradient(ellipse 70% 40% at 80% 100%, rgb(255 191 77 / 0.05), transparent 70%),
+    var(--fl-night);
+  color: var(--fl-cream);
+  font-family: var(--fl-font-display);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.fl-html {
+  background: #040907;
+  scrollbar-width: none;
+  /* iPhone: keine automatische Textvergrößerung im Querformat, kein
+     Gummiband-Scrollen, das beim Filmen das Bild verschiebt */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+.fl-html::-webkit-scrollbar {
+  display: none;
+}
+
+.fl-root[data-cursor="off"],
+.fl-root[data-cursor="off"] * {
+  cursor: none !important;
+}
+
+.fl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Bühne -------------------------------------------------------- */
+
+/* Wie beim Randomizer: Die Bühne ist höher als der größte Sichtbereich, die
+   Bedienknöpfe liegen darunter und kommen erst beim Runterscrollen ins Bild. */
+.fl-stage {
+  position: relative;
+  height: calc(100vh + 48px);
+  height: calc(100lvh + 48px);
+  overflow: hidden;
+}
+
+.fl-root[data-creator] .fl-stage {
+  height: 100vh;
+  height: 100lvh;
+}
+
+.fl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fl-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 115% 85% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.6) 100%);
+}
+
+/* ---------- Überschrift --------------------------------------------------- */
+
+.fl-headline {
+  position: absolute;
+  z-index: 3;
+  top: max(4.5svh, calc(env(safe-area-inset-top) + 12px));
+  left: 0;
+  right: 0;
+  max-width: 21em;
+  margin: 0 auto;
+  padding: 0 6vw;
+  font-size: clamp(19px, min(5.5vw, 3.1svh), 44px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 18px rgb(0 0 0 / 0.75),
+    0 0 2px rgb(0 0 0 / 0.5);
+  animation: fl-rise 1s var(--fl-ease) 0.15s both;
+}
+
+.fl-slot {
+  position: relative;
+  display: inline-flex;
+  min-width: 2.2em;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0 0.06em;
+  padding: 0 0.12em;
+  color: var(--fl-amber);
+  white-space: nowrap;
+}
+
+.fl-slot::after {
+  content: "";
+  position: absolute;
+  left: 0.08em;
+  right: 0.08em;
+  bottom: -0.06em;
+  height: 0.085em;
+  border-radius: 1em;
+  background: var(--fl-amber);
+  box-shadow: 0 0 14px rgb(255 191 77 / 0.9);
+  opacity: 0.85;
+  transform-origin: left;
+}
+
+.fl-slot[data-state="search"]::after {
+  animation: fl-scan 0.8s ease-in-out infinite alternate;
+}
+
+.fl-slot[data-state="name"]::after {
+  animation: fl-underline 0.7s var(--fl-ease) 0.25s both;
+}
+
+.fl-slot-dots {
+  display: inline-flex;
+  gap: 0.14em;
+  padding: 0 0.1em;
+}
+
+.fl-slot-dots i {
+  width: 0.17em;
+  height: 0.17em;
+  border-radius: 50%;
+  background: currentColor;
+  animation: fl-dot 1.1s ease-in-out infinite;
+}
+
+.fl-slot-dots i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.fl-slot-dots i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.fl-slot-name {
+  text-shadow:
+    0 0 22px rgb(255 191 77 / 0.55),
+    0 2px 14px rgb(0 0 0 / 0.7);
+}
+
+.fl-slot-name > span {
+  display: inline-block;
+  white-space: pre;
+  animation: fl-letter 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
+  animation-delay: calc(var(--i) * 45ms + 180ms);
+}
+
+/* ---------- Globus-Platzhalter -------------------------------------------- */
+
+/* Leer: bestimmt nur, wo der Globus sitzt, und nimmt Wischgesten an. */
+.fl-globe {
+  position: absolute;
+  z-index: 2;
+  top: 16.5svh;
+  left: 0;
+  right: 0;
+  height: 48svh;
+  cursor: grab;
+  touch-action: none;
+}
+
+.fl-root:not([data-phase="idle"]) .fl-globe {
+  cursor: default;
+  touch-action: pan-y;
+}
+
+/* Ticket braucht Platz: Globus klein darüber */
+.fl-root[data-phase="ticket"] .fl-globe {
+  top: 14svh;
+  height: 24svh;
+}
+
+/* Im Flug: großes Bild, das Flug-Display sitzt darunter */
+.fl-root[data-phase="flying"] .fl-globe {
+  top: 16svh;
+  height: 56svh;
+}
+
+/* ---------- Fallblatt-Tafel ----------------------------------------------- */
+
+.fl-board {
+  position: absolute;
+  z-index: 3;
+  top: 67svh;
+  left: 50%;
+  width: min(92vw, 660px);
+  translate: -50% 0;
+  container-type: inline-size;
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--fl-ease);
+  animation: fl-rise 1s var(--fl-ease) 0.35s both;
+}
+
+.fl-root[data-phase="ticket"] .fl-board,
+.fl-root[data-phase="flying"] .fl-board {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.96);
+  pointer-events: none;
+}
+
+.fl-board-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0.3em 0.7em;
+  color: var(--fl-amber);
+  font: 800 clamp(10px, 2.5cqw, 14px) / 1.3 var(--fl-font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+}
+
+.fl-board-top {
+  gap: 1em;
+}
+
+.fl-board-top > span {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+
+.fl-board-top > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-board-top > span:last-child {
+  flex: none;
+}
+
+.fl-board-plane {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.fl-flaps {
+  display: grid;
+  grid-template-columns: repeat(var(--fl-cells), minmax(0, 1fr));
+  gap: calc(10.5cqw / var(--fl-cells));
+  padding: 1.5cqw;
+  border-radius: 2.2cqw;
+  background: linear-gradient(180deg, #0c110e, #060907);
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(255 255 255 / 0.05) inset,
+    0 1px 0 rgb(255 255 255 / 0.06) inset;
+  /* 14 Zellen → 5,1 cqw; Sprachen mit längeren Namen bekommen mehr, kleinere Zellen */
+  font-size: min(calc(72cqw / var(--fl-cells)), 42px);
+}
+
+.fl-flap {
+  --h: 1.56em;
+  position: relative;
+  height: var(--h);
+  perspective: 3.2em;
+  color: #f6f1e4;
+  font-family: var(--fl-font-board);
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+}
+
+.fl-flap-half {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.fl-flap-half > i {
+  display: block;
+  height: var(--h);
+  font-style: normal;
+  line-height: var(--h);
+  text-align: center;
+}
+
+.fl-flap-top,
+.fl-flap-fold {
+  top: 0;
+  border-radius: 0.13em 0.13em 0 0;
+  background: linear-gradient(180deg, #2a312c, #1d231f);
+}
+
+.fl-flap-bottom,
+.fl-flap-unfold {
+  bottom: 0;
+  border-radius: 0 0 0.13em 0.13em;
+  background: linear-gradient(180deg, #181d19, #111512);
+}
+
+.fl-flap-bottom > i,
+.fl-flap-unfold > i {
+  transform: translateY(-50%);
+}
+
+.fl-flap-fold {
+  z-index: 2;
+  transform-origin: 50% 100%;
+  animation: fl-fold 55ms ease-in forwards;
+}
+
+.fl-flap-unfold {
+  z-index: 2;
+  transform: rotateX(90deg);
+  transform-origin: 50% 0;
+  animation: fl-unfold 55ms ease-out 55ms forwards;
+}
+
+/* Scharnier in der Mitte */
+.fl-flap::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 0.5px);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.8);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.fl-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.fl-chip {
+  padding: 0.5em 0.9em;
+  border: 1px solid rgb(169 199 178 / 0.24);
+  border-radius: 999px;
+  background: rgb(10 22 16 / 0.62);
+  color: var(--fl-cream);
+  font: 700 clamp(12px, 3.3cqw, 17px) / 1 var(--fl-font-sans);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fl-chip 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+.fl-chip:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.fl-chip:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.fl-chip:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.fl-chip--code {
+  color: var(--fl-amber);
+  letter-spacing: 0.1em;
+}
+
+.fl-chip--num {
+  min-width: 6.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ticket -------------------------------------------------------- */
+
+/* Hauptteil und Abschnitt sind getrennte Papierstücke. Ihre gemeinsame
+   Kante ist dieselbe Zickzacklinie (clip-path aus Ticket.tsx), deshalb
+   greifen sie lückenlos ineinander — bis man zieht. */
+.fl-ticket {
+  position: absolute;
+  z-index: 4;
+  top: 38svh;
+  left: 50%;
+  /* Höhe ≈ 1,1 × Breite: so schmal, dass es über dem Knopf endet (iPhone SE) */
+  width: min(90vw, 470px, calc((62svh - 100px) / 1.1));
+  translate: -50% 0;
+  container-type: inline-size;
+  color: var(--fl-ink);
+  font-family: var(--fl-font-sans);
+  filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.55)) drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
+  transform-origin: 50% 0;
+  animation: fl-print 1.05s var(--fl-ease) both;
+}
+
+.fl-ticket[data-instant],
+.fl-ticket[data-instant] .fl-ticket-main::after {
+  animation: none;
+}
+
+.fl-ticket[data-instant] .fl-ticket-main::after {
+  opacity: 0;
+}
+
+.fl-ticket-main,
+.fl-ticket-stub {
+  position: relative;
+  background:
+    radial-gradient(ellipse 120% 80% at 20% 0%, #fffdf7 0%, transparent 60%),
+    linear-gradient(170deg, #f8f4ea, #efe8d9);
+}
+
+.fl-ticket-main {
+  overflow: hidden;
+  padding: 5cqw 5.6cqw 5.6cqw;
+  border-radius: 4.6cqw 4.6cqw 0 0;
+  /* Kerben links und rechts an der Perforation */
+  -webkit-mask:
+    radial-gradient(circle at 0 100%, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 100%, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) right / 51% 100% no-repeat;
+}
+
+/* Glanzlicht, das einmal über das frisch gedruckte Papier läuft */
+.fl-ticket-main::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.65) 50%, transparent 60%);
+  pointer-events: none;
+  transform: translateX(-70%);
+  animation: fl-glare 1.3s ease-in-out 0.55s both;
+}
+
+.fl-ticket-stub {
+  /* überlappt den Hauptteil um die Zahnhöhe der Zickzackkante */
+  margin-top: -0.9cqw;
+  padding: 3.4cqw 5.6cqw 5cqw;
+  border-radius: 0 0 4.6cqw 4.6cqw;
+  -webkit-mask:
+    radial-gradient(circle at 0 0.45cqw, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0.45cqw, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0.45cqw, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0.45cqw, transparent 3.2cqw, #000 calc(3.2cqw + 0.5px)) right / 51% 100% no-repeat;
+  /* Reißt von links nach rechts auf: dreht sich um die rechte Kerbe */
+  transform: translateY(calc(var(--pull, 0) * 2.6cqw)) rotate(calc(var(--pull, 0) * -11deg));
+  transform-origin: calc(100% - 3.4cqw) 0;
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+  cursor: grab;
+  touch-action: none;
+}
+
+.fl-ticket-stub[data-dragging] {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* Lädt zum Abreißen ein: kurzes Zupfen alle paar Sekunden */
+.fl-ticket-stub[data-idle] {
+  animation: fl-tug 3s ease-in-out 1.8s infinite;
+}
+
+/* Perforation */
+.fl-ticket-stub::before {
+  content: "";
+  position: absolute;
+  top: 1.5cqw;
+  right: 4cqw;
+  left: 4cqw;
+  border-top: 0.5cqw dashed rgb(26 58 42 / 0.25);
+}
+
+.fl-ticket[data-torn] .fl-ticket-stub {
+  pointer-events: none;
+  animation: fl-stub-fall 1.3s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+
+.fl-ticket[data-torn] .fl-ticket-main {
+  animation: fl-ticket-away 0.95s cubic-bezier(0.6, 0, 0.75, 0.3) 0.55s forwards;
+}
+
+.fl-ticket-stub-in {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqw;
+}
+
+.fl-ticket-stub-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1cqw;
+}
+
+.fl-ticket-stub-info strong {
+  font: 900 11cqw / 1 var(--fl-font-display);
+  letter-spacing: -0.02em;
+}
+
+.fl-ticket-stub-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1cqw 3.6cqw;
+  color: rgb(26 58 42 / 0.62);
+  font-size: 3.2cqw;
+  font-weight: 700;
+}
+
+.fl-ticket-stub-row b {
+  color: var(--fl-ink);
+  font-weight: 850;
+}
+
+.fl-ticket-hint {
+  position: absolute;
+  top: 3.4cqw;
+  right: 5.6cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1cqw 2.2cqw;
+  border-radius: 999px;
+  background: var(--fl-ink);
+  color: var(--fl-amber);
+  font-size: 2.6cqw;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+  animation: fl-hint 1.5s ease-in-out infinite;
+}
+
+.fl-ticket-hint svg {
+  width: 2.8cqw;
+  height: 2.8cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fl-ticket-stub:not([data-idle]) .fl-ticket-hint {
+  opacity: 0;
+}
+
+.fl-pass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding-bottom: 3.2cqw;
+  border-bottom: 1px solid rgb(26 58 42 / 0.12);
+}
+
+.fl-pass-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font: 850 4.2cqw / 1 var(--fl-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.fl-pass-brand svg {
+  width: 6.4cqw;
+  height: 6.4cqw;
+  padding: 1.1cqw;
+  border-radius: 50%;
+  background: var(--fl-ink);
+  color: var(--fl-amber);
+}
+
+.fl-pass-kind {
+  text-align: right;
+  color: rgb(26 58 42 / 0.6);
+  font-size: 2.9cqw;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fl-pass-route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3cqw;
+  padding: 4cqw 0 3.4cqw;
+}
+
+.fl-pass-port {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1cqw;
+}
+
+.fl-pass-port--to {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.fl-pass-port b {
+  font: 900 13.5cqw / 0.95 var(--fl-font-display);
+  letter-spacing: -0.02em;
+}
+
+.fl-pass-port small {
+  overflow: hidden;
+  max-width: 30cqw;
+  color: rgb(26 58 42 / 0.65);
+  font-size: 3.3cqw;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-pass-path {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  color: var(--fl-ink);
+}
+
+.fl-pass-path i {
+  flex: 1;
+  height: 0;
+  border-top: 0.55cqw dashed rgb(26 58 42 / 0.3);
+}
+
+.fl-pass-path svg {
+  width: 7cqw;
+  height: 7cqw;
+  animation: fl-hover 2.6s ease-in-out infinite;
+}
+
+.fl-pass-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.6cqw 3cqw;
+  margin: 0;
+}
+
+.fl-pass-fields > div {
+  min-width: 0;
+}
+
+.fl-pass-field--wide {
+  grid-column: 1 / -1;
+}
+
+.fl-pass-fields dt {
+  color: rgb(26 58 42 / 0.55);
+  font-size: 2.5cqw;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.fl-pass-fields dd {
+  overflow: hidden;
+  margin: 0.6cqw 0 0;
+  font-size: 4.1cqw;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-pass-field--wide dd {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fl-pass-label {
+  color: rgb(26 58 42 / 0.6);
+  font-size: 2.7cqw;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.fl-barcode {
+  width: 24cqw;
+  height: 13cqw;
+  flex: none;
+  fill: var(--fl-ink);
+  opacity: 0.88;
+}
+
+/* ---------- Flug-Display -------------------------------------------------- */
+
+.fl-hud {
+  position: absolute;
+  z-index: 3;
+  top: 76svh;
+  left: 50%;
+  width: min(92vw, 560px);
+  padding: 12px 16px 13px;
+  border: 1px solid rgb(169 199 178 / 0.2);
+  border-radius: 18px;
+  background: rgb(6 14 10 / 0.72);
+  translate: -50% 0;
+  container-type: inline-size;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fl-chip 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.4s both;
+}
+
+.fl-hud-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fl-amber);
+  font: 850 clamp(13px, 3.6cqw, 18px) / 1 var(--fl-font-sans);
+  letter-spacing: 0.08em;
+}
+
+.fl-hud-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgb(245 240 230 / 0.35) 0 6px, transparent 6px 11px);
+}
+
+.fl-hud-line > i {
+  position: absolute;
+  inset: 0;
+  background: var(--fl-amber);
+  box-shadow: 0 0 8px rgb(255 191 77 / 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.fl-hud-plane {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(20px, 6cqw, 28px);
+  height: clamp(20px, 6cqw, 28px);
+  color: var(--fl-cream);
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 6px rgb(255 191 77 / 0.7));
+}
+
+.fl-hud-plane svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fl-hud-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fl-hud-data > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.fl-hud-data small {
+  color: rgb(169 199 178 / 0.85);
+  font: 800 clamp(9px, 2.4cqw, 12px) / 1 var(--fl-font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fl-hud-data b {
+  color: var(--fl-cream);
+  font: 800 clamp(15px, 4.4cqw, 23px) / 1 var(--fl-font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Knopf „Flugpreis checken“ (während des Flugs) --------------- */
+
+/* Mittig unter dem Flugzeug, über dem Flug-Display. Ein echter Link, damit
+   kein Browser das Öffnen blockiert; er öffnet einen neuen Tab. */
+.fl-price {
+  position: absolute;
+  z-index: 6;
+  top: 63svh;
+  left: 50%;
+  display: inline-flex;
+  max-width: calc(100vw - 32px);
+  height: 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 0 18px;
+  border-radius: 999px;
+  background: var(--fl-amber);
+  color: #1a1205;
+  font: 800 clamp(16px, 2.3vh, 20px) / 1 var(--fl-font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 14px 34px rgb(0 0 0 / 0.5),
+    0 0 0 1px rgb(255 255 255 / 0.35) inset;
+  translate: -50% 0;
+  animation: fl-price-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.fl-price::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--fl-amber);
+  border-radius: inherit;
+  animation: fl-attention 1.8s ease-out 0.6s infinite;
+  pointer-events: none;
+}
+
+.fl-price svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.fl-price svg:last-child {
+  width: 17px;
+  height: 17px;
+  opacity: 0.7;
+}
+
+/* Zeilenhöhe > 1, sonst schneidet overflow die Unterlängen (g, p, y) ab */
+.fl-price span {
+  overflow: hidden;
+  padding: 0.12em 0;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.fl-price:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Start-Button -------------------------------------------------- */
+
+.fl-start {
+  --fl-start-h: 56px;
+  position: absolute;
+  z-index: 6;
+  top: calc(100vh - var(--fl-start-h) - max(20px, env(safe-area-inset-bottom)));
+  top: calc(100svh - var(--fl-start-h) - max(20px, env(safe-area-inset-bottom)));
+  right: max(20px, env(safe-area-inset-right));
+  display: inline-flex;
+  height: var(--fl-start-h);
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px 0 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fl-cream);
+  color: var(--fl-ink);
+  max-width: calc(100vw - 40px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  font: 750 clamp(17px, 2.2vh, 21px) / 1 var(--fl-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 12px 34px rgb(0 0 0 / 0.5),
+    0 1px 0 rgb(255 255 255 / 0.7) inset;
+  transition:
+    transform 0.1s ease,
+    opacity 0.25s ease;
+}
+
+.fl-start svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.fl-start:active {
+  transform: scale(0.96);
+}
+
+.fl-start[data-busy] {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.fl-root[data-phase="flying"] .fl-start {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fl-start[data-attention]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--fl-amber);
+  border-radius: 18px;
+  animation: fl-attention 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+.fl-start:focus-visible {
+  outline: 2px solid var(--fl-amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Knöpfe unterhalb des ersten Bildschirms ---------------------- */
+
+.fl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px max(16px, env(safe-area-inset-left)) max(36px, calc(env(safe-area-inset-bottom) + 24px));
+  border-top: 1px solid rgb(169 199 178 / 0.12);
+  background: #030705;
+  font-family: var(--fl-font-sans);
+}
+
+.fl-tool {
+  display: inline-flex;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid rgb(169 199 178 / 0.22);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--fl-cream);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fl-tool svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+
+@media (hover: hover) {
+  .fl-tool:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .fl-tool--primary:hover {
+    background: #fff;
+  }
+}
+
+.fl-tool--flights {
+  border-color: rgb(255 191 77 / 0.55);
+  background: rgb(255 191 77 / 0.12);
+  color: var(--fl-amber);
+}
+
+.fl-tool--primary {
+  border-color: transparent;
+  background: var(--fl-cream);
+  color: var(--fl-ink);
+}
+
+
+.fl-exit-hotspot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+.fl-toast {
+  position: fixed;
+  top: max(56px, calc(env(safe-area-inset-top) + 12px));
+  left: 50%;
+  z-index: 60;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font: 600 15px / 1.3 var(--fl-font-sans);
+  text-align: center;
+  translate: -50% 0;
+  pointer-events: none;
+  animation: fl-toast 3.4s ease forwards;
+}
+
+/* ---------- Einstellungen (Ergänzungen zu .rzp-*) ------------------------- */
+
+.fl-panel {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.fl-panel-results {
+  display: grid;
+  gap: 8px;
+}
+
+.fl-panel-results .rzp-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 14px;
+  text-align: left;
+}
+
+.fl-panel-results small {
+  color: #6c6c70;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fl-panel-next {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--fl-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fl-panel-market {
+  color: var(--fl-ink);
+  font-weight: 700;
+}
+
+.fl-panel-url {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f2f2f7;
+  color: #111;
+  font: 600 14px / 1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  user-select: all;
+}
+
+/* dt/dd bleiben im Raster der Tastatur-Liste */
+.fl-panel-key {
+  display: contents;
+}
+
+.fl-panel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ---------- Querformat (Laptop, iPad quer) -------------------------------- */
+
+@media (min-aspect-ratio: 5/4) {
+  .fl-headline {
+    max-width: 30em;
+    font-size: clamp(20px, 3.5vh, 46px);
+  }
+
+  .fl-headline {
+    padding: 0 max(6vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+
+  .fl-globe {
+    top: 15vh;
+    right: auto;
+    left: max(3vw, env(safe-area-inset-left));
+    width: 50vw;
+    height: 82vh;
+  }
+
+  .fl-root[data-phase="ticket"] .fl-globe,
+  .fl-root[data-phase="flying"] .fl-globe {
+    top: 15vh;
+    height: 82vh;
+  }
+
+  .fl-board {
+    top: 42vh;
+    left: 54vw;
+    width: min(42vw, 680px, calc(46vw - env(safe-area-inset-right)));
+    translate: none;
+  }
+
+  .fl-ticket {
+    top: max(17vh, calc(50vh - 24vw));
+    left: 58vw;
+    width: min(34vw, 62vh, 500px);
+    translate: none;
+  }
+
+  .fl-hud {
+    top: 44vh;
+    left: 55vw;
+    width: min(40vw, 600px, calc(44vw - env(safe-area-inset-right)));
+    translate: none;
+  }
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .fl-price {
+    top: 80vh;
+  }
+}
+
+/* iPhone quer: wenig Höhe — alles etwas kompakter */
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .fl-headline {
+    top: max(3vh, calc(env(safe-area-inset-top) + 6px));
+    font-size: clamp(15px, 4.6vh, 22px);
+  }
+
+  .fl-board {
+    top: 30vh;
+  }
+
+  .fl-hud {
+    top: 34vh;
+    padding: 8px 12px;
+  }
+
+  .fl-ticket {
+    top: 13vh;
+    width: min(36vw, 64vh, 420px);
+  }
+
+  .fl-start {
+    --fl-start-h: 46px;
+    font-size: 16px;
+  }
+}
+
+/* Tablets: größerer Knopf, mehr Luft */
+@media (min-width: 700px) and (min-height: 700px) {
+  .fl-price {
+    height: 64px;
+    padding: 0 26px 0 22px;
+    font-size: 22px;
+  }
+
+  .fl-start {
+    --fl-start-h: 64px;
+    right: max(28px, env(safe-area-inset-right));
+    padding: 0 28px 0 22px;
+    border-radius: 18px;
+    font-size: 22px;
+  }
+
+  .fl-start svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .fl-start[data-attention]::after {
+    border-radius: 20px;
+  }
+
+  .fl-hud {
+    padding: 16px 20px;
+  }
+}
+
+/* ==========================================================================
+   Animationen
+   ========================================================================== */
+
+@keyframes fl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fl-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) scale(0.6);
+    filter: blur(6px);
+  }
+}
+
+@keyframes fl-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-0.12em);
+  }
+}
+
+@keyframes fl-scan {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fl-underline {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fl-fold {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes fl-unfold {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes fl-chip {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+
+@keyframes fl-print {
+  0% {
+    opacity: 0;
+    transform: translateY(46%) rotateX(-28deg) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes fl-glare {
+  to {
+    transform: translateX(70%);
+  }
+}
+
+@keyframes fl-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.6cqw);
+  }
+}
+
+@keyframes fl-attention {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.07, 1.3);
+  }
+}
+
+@keyframes fl-toast {
+  0% {
+    opacity: 0;
+    translate: -50% -10px;
+  }
+  8%,
+  85% {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fl-tug {
+  0%,
+  72%,
+  100% {
+    rotate: 0deg;
+  }
+  80% {
+    rotate: -2.4deg;
+  }
+  90% {
+    rotate: 0.5deg;
+  }
+}
+
+@keyframes fl-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.7cqw);
+  }
+}
+
+@keyframes fl-stub-fall {
+  from {
+    transform: translateY(2.6cqw) rotate(-11deg);
+  }
+  to {
+    transform: translate(-16cqw, 120svh) rotate(-52deg);
+  }
+}
+
+@keyframes fl-ticket-away {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  15% {
+    transform: translateY(-1.5cqw) rotate(-0.8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60svh) rotate(-7deg) scale(0.72);
+  }
+}
+
+@keyframes fl-price-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+}

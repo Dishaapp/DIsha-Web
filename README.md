@@ -44,6 +44,8 @@ npx eslint .    # muss ohne Befund durchlaufen
 | `/Lumi/nutzungsbedingungen` | Nutzungsbedingungen der App Lumi (DE), aus `legal/lumi-nutzungsbedingungen.de.md` |
 | `/randomizer` | TikTok-Randomizer (intern, `noindex`) — siehe unten |
 | `/randomizer/sverige` | Derselbe Randomizer fest auf Schweden, Bedienung auf Schwedisch |
+| `/flug` | TikTok-Flug-Challenge: Globus-Randomizer (intern, `noindex`) — siehe unten |
+| `/flug/de`, `/flug/at`, `/flug/ch` … | Länder-Links der Flug-Challenge für die Creatorinnen (31 Länder) |
 
 Die Kalia-Seiten haben ein eigenes Root-Layout (`src/app/Kalia/`) ohne
 Disha-Header und -Footer; die Rechtstexte teilen sich zusätzlich
@@ -118,6 +120,102 @@ Die Budget-Tabelle rechnet der Seed-Planer der App vor (2–3 Minuten, braucht
 exakten Grenzen der App — weicht etwas ab, bricht der Sync ab. Die Rechnung
 selbst steht in `src/components/randomizer/budget.ts`, Mahlzeiten und
 Ernährung in `src/content/randomizer/catalog.ts`.
+
+## TikTok-Flug-Challenge (`/flug`)
+
+Videoformat „Wir kaufen diese Woche für so viel ein, wie der Flug nach …
+kostet.“ Die Seite liefert die Show: Globus, Ticket, Flug. Preis und
+Einkauf macht das Video woanders. Bewusst aufwendig animiert, aber in den
+Markenfarben (Deep-Green-Nachthimmel, Creme-Ticket, Bernstein als
+Signalfarbe). Eigenes Root-Layout, nicht indexiert.
+
+Ablauf über den Knopf unten rechts (oder Leertaste/Enter/→):
+
+1. **Globus drehen** — er holt aus, dreht mit Bewegungsunschärfe und läuft
+   genau auf dem ausgelosten **Flughafen** aus (die Ziele sind
+   Flughafen-Koordinaten). Die Fallblatt-Tafel zeigt unterwegs, welcher
+   Flughafen gerade unter dem Fadenkreuz vorbeizieht. Beim Einrasten:
+   Lichtstrahl, Stecknadel, eine Welle läuft über die Kugel, das Zielland
+   leuchtet auf, Flughafen-Gong. Den Globus kann man auch mit dem Finger
+   anschubsen.
+2. **Ticket abreißen** — das Ticket wird gedruckt; den Abschnitt mit dem
+   Finger nach unten ziehen (reißt an der Perforation von links nach rechts
+   auf und fällt ab) oder den Knopf drücken.
+3. **Der Flug** — Startlauf auf der nächtlichen Bahn des Heimatflughafens,
+   Abheben, Reiseflug über den Globus (Verfolgerkamera, das Flugzeug fliegt
+   immer nach oben, Wolken, Kondensstreifen), Sinkflug und Landung auf der
+   Bahn des ausgelosten Flughafens, Ausrollen, Kabinen-Gong. Ein
+   Flug-Display zeigt Höhe, Tempo und Restkilometer. Am Ende die ganze
+   Strecke im Überblick.
+   Ab dem Abheben steht mittig der Knopf **„Flugpreis checken“** (in der
+   Video-Sprache): Er öffnet Google Flights mit der Strecke in einem neuen
+   Tab — als angetippter Link wird er von keinem Browser geblockt, und der
+   Flug läuft im ursprünglichen Tab weiter. Einbetten in die Seite geht
+   nicht, Google verbietet das (`X-Frame-Options`).
+
+Die laufende Reise bleibt im Browser gespeichert (Ticket bzw. gelandet);
+**Neue Reise** (Taste R) setzt zurück.
+
+- **Ziele:** rund 210 Flughäfen mit Linienflug ab DACH in
+  `src/content/flug/destinations.ts` (IATA-Code, Flughafenname,
+  Koordinaten des Flughafens). Ab Werk sind Kurz- und Mittelstrecke an,
+  Langstrecke muss man im Panel einschalten. Jede eingeschaltete
+  Streckenart (gemessen ab dem Heimatflughafen) kommt gleich oft dran; unter
+  350 km und die letzten 25 Ziele werden übersprungen.
+- **Länder-Links für die Creatorinnen:** `/flug/<land>` mit den 31
+  Disha-Ländern (de, at, ch, gb, us, ca, au, nz, is, ae, es, it, pt, br, fr,
+  lu, nl, be, dk, no, se, fi, pl, cz, sk, hu, si, hr, gr, tr, jp). Jeder Link
+  bringt die Sprache des Landes, den Heimatflughafen (z. B. Wien, Zürich) und
+  Google Flights im Landesmarkt mit (`gl` + Währung, z. B. CHF) — Tabelle in
+  `src/content/flug/markets.ts`. Einstellungen und Verlauf liegen je Land
+  getrennt, jedes Land hat ein eigenes Manifest (Home-Bildschirm öffnet genau
+  diesen Link). Die Sprache lässt sich im Panel trotzdem umstellen (Schweiz,
+  Belgien, Kanada …), der Flughafen bleibt dann der des Landes. Unter `/flug`
+  zeigt das Panel unter „Links für Creator“ alle Links zum Kopieren.
+- **Ziel aus den Kommentaren:** im Panel (⚙) suchen, gilt nur für den nächsten
+  Dreh.
+- **Google Flights:** Sobald ein Ziel feststeht, steht unter dem ersten
+  Bildschirm (runterscrollen) und im Panel ein Link mit vorbelegter Strecke —
+  nicht im Videobild.
+- **Einstellungen:** Video-Sprache, Heimatflughafen, Überschrift („…“ wird
+  zum Ziel, leer = Standardtext der Sprache), Name auf dem Ticket, Tempo des
+  Globus (Schnell/Normal/Dramatisch), Ton.
+- **Sprachen:** alle 21 Disha-Sprachen im Video — Überschrift, Tafel, Knopf,
+  Ticket, Flug-Display und Städtenamen (`src/content/flug/i18n.ts`:
+  Englisch als Grundlage, je Sprache nur die Abweichungen, Griechisch und
+  Japanisch vollständig in eigener Schrift). Ländernamen, Zahlen, Datum und
+  Einheiten kommen aus `Intl`. Sprachen mit Fällen stellen das Ziel in der
+  Überschrift hinter einen Doppelpunkt. Wahl im Panel oder per Link
+  `/flug?sprache=fr` (setzt auch den Heimatflughafen der Sprache, z. B.
+  Paris; `&ab=LYS` überschreibt ihn). Neue Geräte starten in der
+  Browsersprache. Die Bedienung (Panel, Leiste) folgt der Browsersprache:
+  Deutsch, Schwedisch, sonst Englisch (`src/components/flug/controls.ts`).
+- **iPhone und iPad:** Ton startet nach der ersten Berührung (iOS-Regel); ab
+  iOS 17 auch bei eingeschaltetem Stummschalter. Vollbild am iPhone über
+  „Teilen → Zum Home-Bildschirm“, am iPad auch über den Creator-Modus.
+  Layout für iPhone hoch/quer (inkl. SE und Notch), iPad hoch/quer; Pinch-Zoom
+  ist gesperrt, damit beim Filmen nichts verrutscht.
+- **Creator-Modus, Sound, Tastatur** wie beim Randomizer (F, M, R, S).
+
+Technik: Der Globus ist WebGL (`src/components/flug/globe.ts`) mit 2D-Ebenen
+für Sterne und Effekte, ohne Bibliothek. Flugplan, Flugzeug, Landebahn und
+Wolken stehen in `src/components/flug/flight.ts`. Eine echte Landebahn wäre
+auf dem Punkte-Globus kleiner als ein Pixel — Start und Landung laufen
+deshalb in einer Nahaufnahme, die am Flughafen hängt und beim Steigen auf
+Globus-Größe zusammenschrumpft. Alle Töne entstehen per Web Audio
+(`sound.ts`); das Triebwerk besteht aus fünf Schichten (Grollen, Düse,
+Fahrtwind, Fan, Turbine) plus Bahnfugen-Rumpeln, Umkehrschub und Auslaufen.
+
+Das Punktraster der Länder (`public/flug/globe.json`, ~58 KB) wird aus
+Natural Earth erzeugt:
+
+```bash
+node scripts/flug-globe-data.mjs            # schreibt public/flug/globe.json
+node scripts/flug-globe-data.mjs --preview  # zusätzlich Weltkarte im Terminal
+```
+
+Nur nötig, wenn sich die Auflösung oder die Ländergrenzen ändern sollen
+(`world-atlas` und `topojson-client` sind reine devDependencies).
 
 ## Aufbau
 
