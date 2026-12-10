@@ -115,10 +115,8 @@ export interface VideoText {
   departure: string;
   destination: string;
   flight: string;
-  landed: string;
   spin: string;
   tear: string;
-  goodFlight: string;
   newTrip: string;
   boardingPass: string;
   passenger: string;
@@ -131,10 +129,7 @@ export interface VideoText {
   tearHint: string;
   /** Name auf dem Ticket, solange keiner eingetragen ist */
   defaultPassenger: string;
-  altitude: string;
-  speed: string;
-  remaining: string;
-  /** Knopf während des Flugs: öffnet Google Flights mit der Strecke */
+  /** Knopf nach dem Abreißen des Tickets: öffnet Google Flights mit der Strecke */
   checkPrice: string;
 }
 
@@ -147,10 +142,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Abflug",
     destination: "Ziel",
     flight: "Flug",
-    landed: "Gelandet",
     spin: "Globus drehen",
     tear: "Ticket abreißen",
-    goodFlight: "Guten Flug!",
     newTrip: "Neue Reise",
     boardingPass: "Bordkarte",
     passenger: "Passagier",
@@ -162,9 +155,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sitz",
     tearHint: "Abreißen",
     defaultPassenger: "Wocheneinkauf",
-    altitude: "Höhe",
-    speed: "Tempo",
-    remaining: "Noch",
     checkPrice: "Flugpreis checken",
   },
   en: {
@@ -173,10 +163,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Departure",
     destination: "Destination",
     flight: "Flight",
-    landed: "Landed",
     spin: "Spin the globe",
     tear: "Tear off ticket",
-    goodFlight: "Have a good flight!",
     newTrip: "New trip",
     boardingPass: "Boarding pass",
     passenger: "Passenger",
@@ -188,9 +176,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Seat",
     tearHint: "Tear here",
     defaultPassenger: "Weekly shop",
-    altitude: "Altitude",
-    speed: "Speed",
-    remaining: "To go",
     checkPrice: "Check flight price",
   },
   cs: {
@@ -199,10 +184,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Odlet",
     destination: "Cíl",
     flight: "Let",
-    landed: "Přílet",
     spin: "Roztoč glóbus",
     tear: "Odtrhni letenku",
-    goodFlight: "Šťastný let!",
     newTrip: "Nová cesta",
     boardingPass: "Palubní vstupenka",
     passenger: "Cestující",
@@ -214,9 +197,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sedadlo",
     tearHint: "Odtrhnout",
     defaultPassenger: "Týdenní nákup",
-    altitude: "Výška",
-    speed: "Rychlost",
-    remaining: "Zbývá",
     checkPrice: "Zjistit cenu letenky",
   },
   da: {
@@ -225,10 +205,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Afgang",
     destination: "Destination",
     flight: "Fly",
-    landed: "Landet",
     spin: "Drej globussen",
     tear: "Riv billetten af",
-    goodFlight: "God tur!",
     newTrip: "Ny rejse",
     boardingPass: "Boardingkort",
     passenger: "Passager",
@@ -240,9 +218,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sæde",
     tearHint: "Riv af her",
     defaultPassenger: "Ugens indkøb",
-    altitude: "Højde",
-    speed: "Fart",
-    remaining: "Tilbage",
     checkPrice: "Tjek flyprisen",
   },
   el: {
@@ -251,10 +226,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Αναχώρηση",
     destination: "Προορισμός",
     flight: "Πτήση",
-    landed: "Άφιξη",
     spin: "Γύρνα την υδρόγειο",
     tear: "Σκίσε το εισιτήριο",
-    goodFlight: "Καλή πτήση!",
     newTrip: "Νέο ταξίδι",
     boardingPass: "Κάρτα επιβίβασης",
     passenger: "Επιβάτης",
@@ -266,9 +239,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Θέση",
     tearHint: "Σκίσε εδώ",
     defaultPassenger: "Ψώνια εβδομάδας",
-    altitude: "Υψόμετρο",
-    speed: "Ταχύτητα",
-    remaining: "Απομένουν",
     checkPrice: "Δες την τιμή της πτήσης",
   },
   es: {
@@ -277,10 +247,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Salida",
     destination: "Destino",
     flight: "Vuelo",
-    landed: "Llegada",
     spin: "Girar el globo",
     tear: "Arrancar el billete",
-    goodFlight: "¡Buen vuelo!",
     newTrip: "Nuevo viaje",
     boardingPass: "Tarjeta de embarque",
     passenger: "Pasajero",
@@ -292,9 +260,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Asiento",
     tearHint: "Arrancar",
     defaultPassenger: "Compra semanal",
-    altitude: "Altitud",
-    speed: "Velocidad",
-    remaining: "Faltan",
     checkPrice: "Ver precio del vuelo",
   },
   fi: {
@@ -303,10 +268,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Lähtö",
     destination: "Kohde",
     flight: "Lento",
-    landed: "Laskeutui",
     spin: "Pyöräytä karttapalloa",
     tear: "Repäise lippu",
-    goodFlight: "Hyvää matkaa!",
     newTrip: "Uusi matka",
     boardingPass: "Tarkastuskortti",
     passenger: "Matkustaja",
@@ -318,9 +281,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Paikka",
     tearHint: "Repäise",
     defaultPassenger: "Viikon ostokset",
-    altitude: "Korkeus",
-    speed: "Nopeus",
-    remaining: "Jäljellä",
     checkPrice: "Katso lennon hinta",
   },
   fr: {
@@ -329,10 +289,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Départ",
     destination: "Destination",
     flight: "Vol",
-    landed: "Arrivée",
     spin: "Faire tourner le globe",
     tear: "Détacher le billet",
-    goodFlight: `Bon vol${NB}!`,
     newTrip: "Nouveau voyage",
     boardingPass: "Carte d’embarquement",
     passenger: "Passager",
@@ -344,9 +302,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Siège",
     tearHint: "Détacher",
     defaultPassenger: "Courses de la semaine",
-    altitude: "Altitude",
-    speed: "Vitesse",
-    remaining: "Reste",
     checkPrice: "Voir le prix du vol",
   },
   hr: {
@@ -355,10 +310,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Polazak",
     destination: "Odredište",
     flight: "Let",
-    landed: "Dolazak",
     spin: "Zavrti globus",
     tear: "Otrgni kartu",
-    goodFlight: "Sretan put!",
     newTrip: "Novo putovanje",
     boardingPass: "Ukrcajna karta",
     passenger: "Putnik",
@@ -370,9 +323,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sjedalo",
     tearHint: "Otrgni",
     defaultPassenger: "Tjedna kupovina",
-    altitude: "Visina",
-    speed: "Brzina",
-    remaining: "Još",
     checkPrice: "Provjeri cijenu leta",
   },
   hu: {
@@ -381,10 +331,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Indulás",
     destination: "Úti cél",
     flight: "Járat",
-    landed: "Érkezés",
     spin: "Pörgesd a földgömböt",
     tear: "Tépd le a jegyet",
-    goodFlight: "Jó utat!",
     newTrip: "Új utazás",
     boardingPass: "Beszállókártya",
     passenger: "Utas",
@@ -396,9 +344,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Ülés",
     tearHint: "Letépni",
     defaultPassenger: "Heti bevásárlás",
-    altitude: "Magasság",
-    speed: "Sebesség",
-    remaining: "Hátra",
     checkPrice: "Jegyár megnézése",
   },
   it: {
@@ -407,10 +352,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Partenza",
     destination: "Destinazione",
     flight: "Volo",
-    landed: "Arrivo",
     spin: "Gira il mappamondo",
     tear: "Strappa il biglietto",
-    goodFlight: "Buon volo!",
     newTrip: "Nuovo viaggio",
     boardingPass: "Carta d’imbarco",
     passenger: "Passeggero",
@@ -422,9 +365,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Posto",
     tearHint: "Strappa qui",
     defaultPassenger: "Spesa settimanale",
-    altitude: "Quota",
-    speed: "Velocità",
-    remaining: "Mancano",
     checkPrice: "Vedi il prezzo del volo",
   },
   ja: {
@@ -433,10 +373,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "出発",
     destination: "目的地",
     flight: "便",
-    landed: "到着",
     spin: "地球儀を回す",
     tear: "チケットを切り離す",
-    goodFlight: "よい空の旅を！",
     newTrip: "新しい旅",
     boardingPass: "搭乗券",
     passenger: "搭乗者",
@@ -448,9 +386,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "座席",
     tearHint: "ここで切り離す",
     defaultPassenger: "今週の買い物",
-    altitude: "高度",
-    speed: "速度",
-    remaining: "残り",
     checkPrice: "航空券の値段を見る",
   },
   nl: {
@@ -459,10 +394,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Vertrek",
     destination: "Bestemming",
     flight: "Vlucht",
-    landed: "Geland",
     spin: "Draai de wereldbol",
     tear: "Ticket afscheuren",
-    goodFlight: "Goede vlucht!",
     newTrip: "Nieuwe reis",
     boardingPass: "Instapkaart",
     passenger: "Passagier",
@@ -474,9 +407,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Stoel",
     tearHint: "Afscheuren",
     defaultPassenger: "Weekboodschappen",
-    altitude: "Hoogte",
-    speed: "Snelheid",
-    remaining: "Nog",
     checkPrice: "Vluchtprijs bekijken",
   },
   no: {
@@ -485,10 +415,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Avgang",
     destination: "Destinasjon",
     flight: "Fly",
-    landed: "Landet",
     spin: "Snurr globusen",
     tear: "Riv av billetten",
-    goodFlight: "God tur!",
     newTrip: "Ny reise",
     boardingPass: "Boardingkort",
     passenger: "Passasjer",
@@ -500,9 +428,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sete",
     tearHint: "Riv av her",
     defaultPassenger: "Ukens handel",
-    altitude: "Høyde",
-    speed: "Fart",
-    remaining: "Igjen",
     checkPrice: "Sjekk flyprisen",
   },
   pl: {
@@ -511,10 +436,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Wylot",
     destination: "Cel",
     flight: "Lot",
-    landed: "Przylot",
     spin: "Zakręć globusem",
     tear: "Oderwij bilet",
-    goodFlight: "Miłego lotu!",
     newTrip: "Nowa podróż",
     boardingPass: "Karta pokładowa",
     passenger: "Pasażer",
@@ -526,9 +449,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Miejsce",
     tearHint: "Oderwij",
     defaultPassenger: "Tygodniowe zakupy",
-    altitude: "Wysokość",
-    speed: "Prędkość",
-    remaining: "Zostało",
     checkPrice: "Sprawdź cenę lotu",
   },
   pt: {
@@ -537,10 +457,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Partida",
     destination: "Destino",
     flight: "Voo",
-    landed: "Chegada",
     spin: "Girar o globo",
     tear: "Rasgar o bilhete",
-    goodFlight: "Boa viagem!",
     newTrip: "Nova viagem",
     boardingPass: "Cartão de embarque",
     passenger: "Passageiro",
@@ -552,9 +470,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Lugar",
     tearHint: "Rasgar aqui",
     defaultPassenger: "Compras da semana",
-    altitude: "Altitude",
-    speed: "Velocidade",
-    remaining: "Faltam",
     checkPrice: "Ver preço do voo",
   },
   "pt-BR": {
@@ -563,10 +478,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Partida",
     destination: "Destino",
     flight: "Voo",
-    landed: "Chegada",
     spin: "Girar o globo",
     tear: "Rasgar a passagem",
-    goodFlight: "Boa viagem!",
     newTrip: "Nova viagem",
     boardingPass: "Cartão de embarque",
     passenger: "Passageiro",
@@ -578,9 +491,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Assento",
     tearHint: "Rasgue aqui",
     defaultPassenger: "Compras da semana",
-    altitude: "Altitude",
-    speed: "Velocidade",
-    remaining: "Faltam",
     checkPrice: "Ver preço da passagem",
   },
   sk: {
@@ -589,10 +499,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Odlet",
     destination: "Cieľ",
     flight: "Let",
-    landed: "Prílet",
     spin: "Roztoč glóbus",
     tear: "Odtrhni letenku",
-    goodFlight: "Šťastný let!",
     newTrip: "Nová cesta",
     boardingPass: "Palubný lístok",
     passenger: "Cestujúci",
@@ -604,9 +512,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sedadlo",
     tearHint: "Odtrhnúť",
     defaultPassenger: "Týždenný nákup",
-    altitude: "Výška",
-    speed: "Rýchlosť",
-    remaining: "Zostáva",
     checkPrice: "Pozrieť cenu letenky",
   },
   sl: {
@@ -615,10 +520,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Odhod",
     destination: "Cilj",
     flight: "Let",
-    landed: "Prihod",
     spin: "Zavrti globus",
     tear: "Odtrgaj vozovnico",
-    goodFlight: "Srečen let!",
     newTrip: "Novo potovanje",
     boardingPass: "Vstopni kupon",
     passenger: "Potnik",
@@ -630,9 +533,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Sedež",
     tearHint: "Odtrgaj",
     defaultPassenger: "Tedenski nakup",
-    altitude: "Višina",
-    speed: "Hitrost",
-    remaining: "Še",
     checkPrice: "Preveri ceno leta",
   },
   sv: {
@@ -641,10 +541,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Avgång",
     destination: "Destination",
     flight: "Flyg",
-    landed: "Landat",
     spin: "Snurra jordgloben",
     tear: "Riv av biljetten",
-    goodFlight: "Trevlig resa!",
     newTrip: "Ny resa",
     boardingPass: "Boardingkort",
     passenger: "Passagerare",
@@ -656,9 +554,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Plats",
     tearHint: "Riv av här",
     defaultPassenger: "Veckohandling",
-    altitude: "Höjd",
-    speed: "Fart",
-    remaining: "Kvar",
     checkPrice: "Kolla flygpriset",
   },
   tr: {
@@ -667,10 +562,8 @@ export const videoText: Record<FlugLang, VideoText> = {
     departure: "Kalkış",
     destination: "Varış",
     flight: "Uçuş",
-    landed: "İniş",
     spin: "Küreyi çevir",
     tear: "Bileti kopar",
-    goodFlight: "İyi uçuşlar!",
     newTrip: "Yeni seyahat",
     boardingPass: "Biniş kartı",
     passenger: "Yolcu",
@@ -682,9 +575,6 @@ export const videoText: Record<FlugLang, VideoText> = {
     seat: "Koltuk",
     tearHint: "Buradan kopar",
     defaultPassenger: "Haftalık alışveriş",
-    altitude: "İrtifa",
-    speed: "Hız",
-    remaining: "Kalan",
     checkPrice: "Bilet fiyatına bak",
   },
 };
@@ -1116,8 +1006,6 @@ function unit(lang: FlugLang, u: string, display: "short" | "narrow" = "short") 
 }
 
 export const formatKm = (km: number, lang: FlugLang) => unit(lang, "kilometer").format(km);
-export const formatMeters = (m: number, lang: FlugLang) => unit(lang, "meter").format(m);
-export const formatKmh = (v: number, lang: FlugLang) => unit(lang, "kilometer-per-hour").format(v);
 
 /** „≈ 10 Std. 55 Min.“ / „≈ 10 hr 55 min“ / „≈ 10時間55分“ */
 export function formatDuration(minutes: number, lang: FlugLang): string {

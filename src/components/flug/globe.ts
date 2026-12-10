@@ -1,28 +1,5 @@
 import { highlightCountry, type Destination } from "@/content/flug/destinations";
 
-import {
-  altitudeAt,
-  drawAirliner,
-  drawAirport,
-  drawContrails,
-  drawPlaneShadow,
-  drawPuffs,
-  dynamicsAt,
-  makeCloudSprites,
-  planFlight,
-  progressAt,
-  smooth as smoothstep,
-  spawnCloud,
-  stageAt,
-  zoomAt,
-  type Cloud,
-  type FlightFrame,
-  type FlightPlan,
-  type FlightStage,
-  type Puff,
-  type RunwayGeom,
-} from "./flight";
-
 /**
  * Der Globus der Flug-Challenge — drei übereinanderliegende Canvas-Ebenen:
  *
@@ -33,11 +10,7 @@ import {
  *                   Beim Landen läuft eine Welle über die Kugel und das Zielland
  *                   leuchtet auf.
  *  3. fx   (2D)     Flughäfen, Fadenkreuz, Lichtstrahl, Stecknadel, Wellen,
- *                   Flugroute; im Flug Flughafen-Nahaufnahme, Flugzeug, Wolken
- *
- * Der Flug (`fly`) ist eine Verfolgerkamera: Sie hängt über dem Flugzeug und
- * dreht den Globus so, dass es immer nach oben fliegt. Plan und Zeichnungen
- * dazu stehen in `flight.ts`.
+ *                   Strecke vom Heimatflughafen zum Ziel
  *
  * Projektion: orthografisch (wie ein echter Globus von außen). Die Kamera ist
  * Länge/Breite des Bildmittelpunkts plus Rollwinkel, Zoom und Versatz. Alle
@@ -60,17 +33,13 @@ export interface GlobeEvents {
   onSpeed?(speed: number): void;
   /** Globus mit dem Finger angeschubst: Drehrichtung der Längengrade. */
   onFling?(dir: 1 | -1): void;
-  /** Neuer Abschnitt des Flugs (Startlauf, Abheben, Aufsetzen …) — für den Ton. */
-  onFlightStage?(stage: FlightStage): void;
-  /** Jedes Frame während des Flugs: Strecke, Höhe, Tempo, Schub. */
-  onFlight?(frame: FlightFrame): void;
 }
 
 export type SpinSpeed = "fast" | "normal" | "dramatic";
 
 type V3 = [number, number, number];
 type Ease = (t: number) => number;
-type Mode = "idle" | "spin" | "locked" | "route" | "flight";
+type Mode = "idle" | "spin" | "locked" | "route";
 
 interface Cam {
   lon: number;
@@ -108,21 +77,6 @@ interface Frame {
 interface Place {
   d: Destination;
   v: V3;
-}
-
-interface Flight {
-  plan: FlightPlan;
-  o: V3;
-  d: V3;
-  pts: V3[];
-  start: number;
-  from: Cam;
-  fromVec: V3;
-  zMid: number;
-  stage: FlightStage;
-  clouds: Cloud[];
-  puffs: Puff[];
-  resolve: () => void;
 }
 
 interface Star {
@@ -197,10 +151,11 @@ const spinEase: Ease = (() => {
   };
 })();
 
+/** Kurz gehalten fürs Video: Bei „Normal“ steht das Ziel nach gut 3 s fest. */
 const SPIN: Record<SpinSpeed, { dur: number; turns: number }> = {
-  fast: { dur: 3.4, turns: 1.5 },
-  normal: { dur: 5.4, turns: 2.4 },
-  dramatic: { dur: 8, turns: 3.2 },
+  fast: { dur: 2.2, turns: 1.1 },
+  normal: { dur: 3.4, turns: 1.6 },
+  dramatic: { dur: 5.4, turns: 2.4 },
 };
 
 const IDLE_CAM: Cam = { lon: -10, lat: 24, roll: -9, zoom: 1, ox: 0, oy: 0 };
@@ -388,9 +343,6 @@ export class Globe {
   private nextShooting = 6;
   private readonly stars: Star[];
   private drag: { id: number; x: number; y: number; samples: Array<[number, number, number]> } | null = null;
-  private flight: Flight | null = null;
-  private cloudSprites: HTMLCanvasElement[] = [];
-  private lastDt = 1 / 60;
 
   private raf = 0;
   private readonly ro: ResizeObserver;
@@ -446,7 +398,6 @@ export class Globe {
     this.dotsCanvas.removeEventListener("webglcontextrestored", this.onContextRestored);
     for (const t of this.tweens) t.resolve?.();
     this.route?.resolve?.();
-    this.endFlight();
   }
 
   /* ------------------------------ Daten ---------------------------------- */
@@ -473,7 +424,6 @@ export class Globe {
   /** Dreht den Globus und lässt ihn genau über `dest` auslaufen. */
   spin(dest: Destination, speed: SpinSpeed, dir: 1 | -1 = -1): Promise<void> {
     this.cancelTweens();
-    this.endFlight();
     this.route?.resolve?.();
     this.route = null;
     this.target = null;
@@ -485,7 +435,7 @@ export class Globe {
     this.spinStart = this.now;
 
     const { dur, turns } = SPIN[speed];
-    const windUp = 0.26;
+    const windUp = 0.18;
     const lonStart = this.cam.lon - dir * 8;
     // Mindestens `turns` Umdrehungen, dann weiter bis genau auf die Länge des
     // Flughafens — so steht er am Ende exakt unter dem Fadenkreuz.
@@ -523,94 +473,37 @@ export class Globe {
     this.hiAlphaTarget = 1;
     this.shakeT = this.now;
     this.events.onCity?.(null);
-    return this.animate(1.15, [{ key: "zoom", to: LOCK_ZOOM, ease: easeOutBack }], 0.08);
+    return this.animate(0.9, [{ key: "zoom", to: LOCK_ZOOM, ease: easeOutBack }], 0.05);
   }
 
   /**
-   * Der Flug: Kamera gleitet zum Heimatflughafen, Startlauf auf der Bahn,
-   * Steigflug, Reiseflug über den Globus (Verfolgerkamera, das Flugzeug
-   * fliegt immer nach oben), Sinkflug, Aufsetzen auf der Bahn des
-   * ausgelosten Flughafens, Ausrollen — am Ende die ganze Strecke im Überblick.
+   * Nach dem Abreißen des Tickets: Kamera fährt auf die ganze Strecke, der
+   * goldene Bogen zeichnet sich vom Heimatflughafen zum Ziel (gut 1 s).
    */
-  fly(origin: Destination, dest: Destination): Promise<void> {
+  revealRoute(origin: Destination, dest: Destination): Promise<void> {
     this.cancelTweens();
-    this.endFlight();
+    this.route?.resolve?.();
     this.setOrigin(origin);
     const o = toVec(origin.lat, origin.lon);
     const d = toVec(dest.lat, dest.lon);
     if (!this.target || this.target.d.code !== dest.code) {
       this.target = { d: dest, v: d, country: this.countryOf(dest, d) };
       this.hiT = this.now - 30;
+      this.lockT = this.now - 30;
     }
     this.hiAlpha = Math.max(this.hiAlpha, 0.6);
     this.hiAlphaTarget = 1;
-    this.route = null;
-    this.lockT = null;
-    this.mode = "flight";
-    if (!this.cloudSprites.length) this.cloudSprites = makeCloudSprites();
-    const plan = planFlight(Math.acos(clamp(dot(o, d), -1, 1)), this.frame.r);
-    const fit = this.routeCam(o, d).zoom ?? 1;
-    return new Promise((resolve) => {
-      this.flight = {
-        plan,
-        o,
-        d,
-        pts: slerpPoints(o, d, 160),
-        start: this.now,
-        from: { ...this.cam },
-        fromVec: [this.m[6], this.m[7], this.m[8]],
-        zMid: Math.min(this.cam.zoom, plan.zAir, fit * 0.92),
-        stage: "glide",
-        clouds: [],
-        puffs: [],
-        resolve,
-      };
-      this.events.onFlightStage?.("glide");
-    });
-  }
-
-  /** Nach dem Neuladen: Globus steht auf dem ausgelosten Flughafen, noch ohne Flug. */
-  showTarget(dest: Destination) {
-    this.cancelTweens();
-    this.endFlight();
-    const v = toVec(dest.lat, dest.lon);
-    this.target = { d: dest, v, country: this.countryOf(dest, v) };
-    this.mode = "locked";
-    this.lockT = this.now - 30;
-    this.hiT = this.now - 30;
-    this.hiAlpha = 1;
-    this.hiAlphaTarget = 1;
-    this.route = null;
-    Object.assign(this.cam, { lon: dest.lon, lat: dest.lat, roll: 0, zoom: LOCK_ZOOM, ox: 0, oy: 0 });
-  }
-
-  private endFlight() {
-    const f = this.flight;
-    if (!f) return;
-    this.flight = null;
-    f.resolve();
-  }
-
-  /** Zustand nach einem Neuladen: Route steht schon, keine Animation. */
-  showRoute(origin: Destination, dest: Destination) {
-    this.cancelTweens();
-    this.setOrigin(origin);
-    const o = toVec(origin.lat, origin.lon);
-    const d = toVec(dest.lat, dest.lon);
-    this.target = { d: dest, v: d, country: this.countryOf(dest, d) };
     this.mode = "route";
-    this.lockT = this.now - 30;
-    this.hiT = this.now - 30;
-    this.hiAlpha = 1;
-    this.hiAlphaTarget = 1;
-    this.route = { o, d, pts: slerpPoints(o, d, 120), start: this.now - 30, dur: 1, done: true };
-    Object.assign(this.cam, this.routeCam(o, d), { roll: 0 });
+    const dur = 1.1;
+    void this.animate(dur, this.camTracks(this.routeCam(o, d), easeInOutCubic));
+    return new Promise((resolve) => {
+      this.route = { o, d, pts: slerpPoints(o, d, 120), start: this.now + 0.15, dur, done: false, resolve };
+    });
   }
 
   /** Zurück zum langsam drehenden Globus. */
   reset() {
     this.cancelTweens();
-    this.endFlight();
     this.route?.resolve?.();
     this.route = null;
     this.hiAlphaTarget = 0;
@@ -922,8 +815,13 @@ export class Globe {
       if (p >= 1) this.frameTween = null;
     }
 
-    this.lastDt = dt;
-    if (this.flight) this.updateFlight(this.flight);
+    // Bogen fertig gezeichnet → Lichtpunkt läuft die Strecke entlang.
+    const route = this.route;
+    if (route && !route.done && this.now - route.start >= route.dur) {
+      route.done = true;
+      route.resolve?.();
+      route.resolve = undefined;
+    }
 
     const dLon = this.cam.lon - this.prevLon;
     this.prevLon = this.cam.lon;
@@ -972,100 +870,6 @@ export class Globe {
       }
     }
     this.blips = this.blips.filter((b) => this.now - b.t < 0.7);
-  }
-
-  /* ------------------------------- Flug ---------------------------------- */
-
-  /** Kamera, Abschnitte und Meldungen des Flugs — vor dem Zeichnen. */
-  private updateFlight(f: Flight) {
-    const p = f.plan;
-    const rel = this.now - f.start;
-    const stage = stageAt(p, rel);
-
-    if (stage !== f.stage) {
-      f.stage = stage;
-      this.events.onFlightStage?.(stage);
-      if (stage === "rollout") this.touchdown(f);
-      if (stage === "outro") {
-        // Schlussbild: ganze Strecke, Stecknadel auf dem Zielflughafen.
-        this.route = { o: f.o, d: f.d, pts: slerpPoints(f.o, f.d, 120), start: this.now - 30, dur: 1, done: true };
-        this.lockT = this.now - 2;
-        void this.animate(p.outro * 0.95, this.camTracks(this.routeCam(f.o, f.d), easeInOutCubic));
-      }
-    }
-    if (rel >= p.tEnd) {
-      this.mode = "route";
-      this.endFlight();
-      return;
-    }
-
-    let s = 0;
-    if (stage === "glide") {
-      // Vom ausgelosten Ziel zurück zum Heimatflughafen, unterwegs etwas
-      // herauszoomen, damit die ganze Strecke einmal zu sehen ist.
-      const e = easeInOutCubic(clamp(rel / p.glide, 0, 1));
-      const { lat, lon } = toLatLon(slerpVec(f.fromVec, f.o, e));
-      this.cam.lat = lat;
-      this.cam.lon = lon;
-      this.cam.zoom =
-        e < 0.5
-          ? geoLerp(f.from.zoom, f.zMid, smoothstep(0, 1, e * 2))
-          : geoLerp(f.zMid, p.zAir, smoothstep(0, 1, (e - 0.5) * 2));
-      this.cam.roll = lerpAngle(f.from.roll, this.headingAt(f, 0), e);
-      this.cam.ox = lerp(f.from.ox, 0, e);
-      this.cam.oy = lerp(f.from.oy, 0, e);
-    } else if (stage !== "outro") {
-      s = progressAt(p, rel);
-      const { lat, lon } = toLatLon(slerpUnit(f.o, f.d, p.omega, s));
-      this.cam.lat = lat;
-      this.cam.lon = lon;
-      this.cam.zoom = zoomAt(p, rel);
-      this.cam.roll = this.headingAt(f, s);
-      this.cam.ox = 0;
-      // Beim Landen sitzt das Flugzeug etwas tiefer, damit es zum Ausrollen Platz hat.
-      const land = smoothstep(p.tTouch - p.descent, p.tTouch - p.descent * 0.3, rel);
-      this.cam.oy = (0.1 * this.frame.h * land) / (this.frame.r * this.cam.zoom);
-    } else {
-      s = 1;
-    }
-
-    const { speed, power } = dynamicsAt(p, rel);
-    this.events.onFlight?.({ stage, progress: s, altitude: altitudeAt(p, rel), speed, power });
-  }
-
-  /** Kurs auf dem Großkreis, als Rollwinkel der Kamera: Das Flugzeug zeigt nach oben. */
-  private headingAt(f: Flight, s: number): number {
-    const om = f.plan.omega;
-    const P = slerpUnit(f.o, f.d, om, s);
-    const c0 = -Math.cos((1 - s) * om);
-    const c1 = Math.cos(s * om);
-    const T: V3 = [c0 * f.o[0] + c1 * f.d[0], c0 * f.o[1] + c1 * f.d[1], c0 * f.o[2] + c1 * f.d[2]];
-    const { lat, lon } = toLatLon(P);
-    const la = lat * D2R;
-    const lo = lon * D2R;
-    const e: V3 = [-Math.sin(lo), Math.cos(lo), 0];
-    const n: V3 = [-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la)];
-    return Math.atan2(dot(T, e), dot(T, n)) * R2D;
-  }
-
-  /** Reifenqualm an beiden Hauptfahrwerken. */
-  private touchdown(f: Flight) {
-    const S = this.planeSize();
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < 4; i += 1) {
-        f.puffs.push({
-          x: side * S * 0.1 + (Math.random() - 0.5) * S * 0.04,
-          y: S * 0.06 + i * S * 0.05,
-          t: this.now + i * 0.06,
-          r: S * (0.16 + Math.random() * 0.08),
-        });
-      }
-    }
-  }
-
-  /** Länge des Flugzeugs am Boden in Pixeln. */
-  private planeSize() {
-    return clamp(Math.min(this.frame.w, this.frame.h) * 0.25, 64, 150);
   }
 
   /* ------------------------------ Projektion ----------------------------- */
@@ -1332,11 +1136,6 @@ export class Globe {
     ctx.clearRect(0, 0, w, h);
     const p = { x: 0, y: 0, z: 0 };
 
-    if (this.flight) {
-      this.drawFlight(ctx, this.flight);
-      return;
-    }
-
     // Flughäfen als feine Lichter (nicht während der Route — da zählt nur die Strecke).
     if (this.mode !== "route" && this.mode !== "locked") {
       const spin = this.mode === "spin" ? clamp(this.speed / 400, 0, 1) : 0;
@@ -1368,160 +1167,6 @@ export class Globe {
     if (this.route) this.drawRoute(ctx);
     if (this.mode === "spin" || (this.mode === "locked" && this.lockT !== null && this.now - this.lockT < 0.6)) this.drawReticle(ctx);
     if (this.target && this.lockT !== null && this.hiAlphaTarget > 0) this.drawTarget(ctx, p, this.lockT);
-  }
-
-  private drawFlight(ctx: CanvasRenderingContext2D, f: Flight) {
-    const p = f.plan;
-    const rel = this.now - f.start;
-    const a = altitudeAt(p, rel);
-    const s = progressAt(p, rel);
-    const P0 = this.planeSize();
-    const tmp = { x: 0, y: 0, z: 0 };
-    // Bodengeschwindigkeit im Bild (px/s) — während des Flugs konstant.
-    const vS = (p.omega * this.frame.r) / (p.f1 * p.flight);
-    // Startlauf: so lang, dass er im Bild beginnt (iPhone quer hat wenig Höhe)
-    const L1 = Math.min(2.3 * P0, this.frame.h * 0.4);
-    const vLift = (2 * L1) / p.roll;
-    const vTouch = 1.5 * P0;
-    const rollDist = (vTouch * p.rollout) / 2;
-    const fadeOut = 1 - smoothstep(p.tOutro, p.tOutro + 0.7, rel);
-    const fadeIn = smoothstep(p.tOutro + 0.3, p.tEnd, rel);
-
-    // 1) Strecke auf dem Globus: gestrichelt die ganze, golden die geflogene
-    this.drawTrack(ctx, f, rel < p.tRoll ? 0 : s, fadeOut);
-
-    // 2) Globus abdunkeln, solange das Flugzeug am Boden ist
-    const env = smoothstep(p.glide - 0.7, p.glide, rel) * fadeOut;
-    const ground = 1 - smoothstep(0, 0.75, a);
-    const dim = 0.84 * ground * env;
-    if (dim > 0.01) {
-      ctx.fillStyle = `rgb(3 8 6 / ${dim})`;
-      ctx.fillRect(0, 0, this.w, this.h);
-    }
-
-    // 3) Flughafen-Nahaufnahme, hängt am Flughafen und schrumpft beim Steigen
-    const sceneScale = (this.cam.zoom / p.zAir) * lerp(1, 0.22, a);
-    const sceneAlpha = env * (1 - smoothstep(0.2, 0.8, a));
-    const takeoff = rel < p.tLift + p.climb;
-    if (sceneAlpha > 0.01) {
-      const geom: RunwayGeom = takeoff
-        ? { top: -1.7 * P0, threshold: L1 + 0.3 * P0, width: 0.8 * P0, approach: 1.4 * P0 }
-        : { top: -(rollDist + 1.5 * P0), threshold: 0.6 * P0, width: 0.8 * P0, approach: 2.6 * P0 };
-      this.project(takeoff ? f.o : f.d, tmp);
-      drawAirport(ctx, tmp.x, tmp.y, sceneScale, sceneAlpha, geom, P0, this.now);
-      if (!takeoff && f.puffs.length) drawPuffs(ctx, tmp.x, tmp.y, sceneScale, f.puffs, this.now);
-    }
-
-    // 4) Position des Flugzeugs im Bild
-    let py = this.cy;
-    if (rel < p.tLift) {
-      const u = clamp((rel - p.tRoll) / p.roll, 0, 1);
-      py = this.cy + L1 * (1 - u * u);
-    } else if (rel < p.tTouch) {
-      // Übergänge Bahn ↔ Luft ohne Ruck: kurz vor- bzw. nachlaufen lassen.
-      const up = rel - p.tLift;
-      const down = p.tTouch - rel;
-      py = this.cy - (vLift - vS) * up * Math.exp(-up / 0.5) + (vTouch - vS) * down * Math.exp(-down / 0.5);
-    } else {
-      const w = Math.min(rel - p.tTouch, p.rollout);
-      py = this.cy - (vTouch * w - (vTouch * w * w) / (2 * p.rollout));
-    }
-    const px = this.cx;
-    const S = P0 * (1 + 0.5 * a);
-    const planeAlpha = smoothstep(p.tRoll - 0.7, p.tRoll - 0.1, rel) * fadeOut;
-    const yaw = Math.sin(this.now * 0.8) * 0.035 * a;
-    const shake = f.stage === "roll" || f.stage === "rollout" ? Math.sin(this.now * 70) * 0.5 : 0;
-
-    // 5) Schatten am Boden, Wolken darunter, Kondensstreifen, Flugzeug, Wolken darüber
-    drawPlaneShadow(ctx, px + a * 0.55 * P0, py + a * 0.85 * P0, P0 * (1 - 0.15 * a), 0.42 * (1 - 0.8 * a) * planeAlpha);
-    this.updateClouds(f, a, vS);
-    this.drawClouds(ctx, f, 0, a * fadeOut);
-    drawContrails(ctx, px, py, S, smoothstep(0.45, 0.9, a) * fadeOut, yaw);
-    const landingLights =
-      f.stage === "roll" || f.stage === "climb" || f.stage === "descent" || f.stage === "rollout" ? 1 - a : 0;
-    drawAirliner(ctx, px + shake, py, S, { alpha: planeAlpha, yaw, now: this.now, landingLights, dpr: this.dpr });
-    this.drawClouds(ctx, f, 1, a * fadeOut);
-
-    // 6) Schlussbild einblenden
-    if (fadeIn > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = fadeIn;
-      if (this.route) this.drawRoute(ctx);
-      if (this.target && this.lockT !== null) this.drawTarget(ctx, tmp, this.lockT);
-      ctx.restore();
-    }
-  }
-
-  /** Großkreis der Strecke ohne Bogen — darauf fliegt das Flugzeug. */
-  private drawTrack(ctx: CanvasRenderingContext2D, f: Flight, s: number, alpha: number) {
-    if (alpha <= 0.01) return;
-    const p = { x: 0, y: 0, z: 0 };
-    const n = f.pts.length;
-    const pts = f.pts.map((v) => {
-      this.project(v, p);
-      return [p.x, p.y, p.z > 0] as const;
-    });
-    const stroke = (from: number, to: number) => {
-      ctx.beginPath();
-      let pen = false;
-      const last = Math.min(n - 1, Math.ceil(to * (n - 1)));
-      for (let i = Math.floor(from * (n - 1)); i <= last; i += 1) {
-        const [x, y, vis] = pts[i];
-        if (!vis) {
-          pen = false;
-          continue;
-        }
-        if (pen) ctx.lineTo(x, y);
-        else ctx.moveTo(x, y);
-        pen = true;
-      }
-      ctx.stroke();
-    };
-    ctx.save();
-    ctx.globalAlpha *= alpha;
-    ctx.lineCap = "round";
-    ctx.setLineDash([3, 8]);
-    ctx.strokeStyle = `rgb(${CREAM} / 0.5)`;
-    ctx.lineWidth = 1.6;
-    stroke(s, 1);
-    ctx.setLineDash([]);
-    if (s > 0) {
-      ctx.strokeStyle = `rgb(${AMBER} / 0.25)`;
-      ctx.lineWidth = 6;
-      stroke(0, s);
-      ctx.strokeStyle = "rgb(255 214 140)";
-      ctx.lineWidth = 2;
-      stroke(0, s);
-    }
-    ctx.restore();
-  }
-
-  private updateClouds(f: Flight, a: number, vS: number) {
-    if (a <= 0.01 && !f.clouds.length) return;
-    if (!f.clouds.length) {
-      // Beim ersten Abheben einmal übers ganze Bild verteilen.
-      for (let i = 0; i < 13; i += 1) f.clouds.push(spawnCloud(this.w, this.h, 0, true));
-      for (let i = 0; i < 3; i += 1) f.clouds.push(spawnCloud(this.w, this.h, 1, true));
-    }
-    const dt = this.lastDt;
-    for (let i = 0; i < f.clouds.length; i += 1) {
-      const c = f.clouds[i];
-      c.y += (c.layer ? vS * 2.4 + 150 : vS * 1.35 + 55) * dt;
-      c.x += c.drift * dt;
-      if (c.y - c.size * 0.5 > this.h) f.clouds[i] = spawnCloud(this.w, this.h, c.layer, false);
-    }
-  }
-
-  private drawClouds(ctx: CanvasRenderingContext2D, f: Flight, layer: 0 | 1, alpha: number) {
-    if (alpha <= 0.01 || !this.cloudSprites.length) return;
-    ctx.save();
-    for (const c of f.clouds) {
-      if (c.layer !== layer) continue;
-      ctx.globalAlpha = alpha * (layer ? 0.32 : 0.75);
-      const sprite = this.cloudSprites[c.sprite];
-      ctx.drawImage(sprite, c.x - c.size / 2, c.y - c.size * 0.31, c.size, c.size * 0.62);
-    }
-    ctx.restore();
   }
 
   private drawOrigin(ctx: CanvasRenderingContext2D, p: { x: number; y: number; z: number }) {
@@ -1874,25 +1519,6 @@ function arch(
   const height = Math.sin(Math.PI * t) * Math.min(len * 0.24, 0.42 * scale);
   return [x + px * height, y + py * height];
 }
-
-/** Punkt auf dem Großkreis von o nach d (Winkel om), s ∈ [0, 1]. */
-function slerpUnit(o: V3, d: V3, om: number, s: number): V3 {
-  const so = Math.sin(om);
-  if (so < 1e-6) return o;
-  const k0 = Math.sin((1 - s) * om) / so;
-  const k1 = Math.sin(s * om) / so;
-  return [o[0] * k0 + d[0] * k1, o[1] * k0 + d[1] * k1, o[2] * k0 + d[2] * k1];
-}
-
-function slerpVec(a: V3, b: V3, t: number): V3 {
-  return slerpUnit(a, b, Math.acos(clamp(dot(a, b), -1, 1)), t);
-}
-
-/** Zoom gleichmäßig wirken lassen: logarithmisch überblenden. */
-const geoLerp = (a: number, b: number, t: number) => Math.exp(lerp(Math.log(a), Math.log(b), t));
-
-/** Winkel (Grad) auf dem kürzesten Weg überblenden. */
-const lerpAngle = (a: number, b: number, t: number) => a + (((((b - a) % 360) + 540) % 360) - 180) * t;
 
 function slerpPoints(a: V3, b: V3, n: number): V3[] {
   const omega = Math.acos(clamp(dot(a, b), -1, 1));

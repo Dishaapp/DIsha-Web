@@ -35,7 +35,7 @@ const STUB_CLIP = `polygon(${Array.from(
  * Ticket von „Disha Air“. Der Abschnitt unten wird an der Perforation
  * abgerissen — mit dem Finger nach unten ziehen (er reißt von links nach
  * rechts auf und fällt ab), oder per Knopf/Leertaste (`autoTear` hochzählen).
- * Erst danach geht der Flug los.
+ * Erst danach kommt der Knopf „Flugpreis checken“.
  */
 export function Ticket({
   trip,
@@ -44,7 +44,6 @@ export function Ticket({
   lang,
   passenger,
   minutes,
-  instant,
   autoTear,
   onTearProgress,
   onTorn,
@@ -59,8 +58,6 @@ export function Ticket({
   passenger: string;
   /** Geschätzte Flugzeit */
   minutes: number;
-  /** Nach dem Neuladen: ohne Druck-Animation */
-  instant: boolean;
   autoTear: number;
   onTearProgress: (pull: number) => void;
   onTorn: () => void;
@@ -135,7 +132,6 @@ export function Ticket({
   return (
     <article
       className="fl-ticket"
-      data-instant={instant ? "true" : undefined}
       data-torn={torn ? "true" : undefined}
       aria-label={`${t.boardingPass} ${origin.code} → ${dest.code}`}
     >

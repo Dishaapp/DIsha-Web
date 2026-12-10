@@ -84,10 +84,10 @@ const de: ControlsText = {
   close: "Schließen",
   videoLanguage: "Sprache im Video",
   videoLanguageHint:
-    "Überschrift, Tafel, Knopf, Ticket und Flug-Display — Städte und Länder heißen dann wie in dieser Sprache.",
+    "Überschrift, Tafel, Knöpfe und Ticket — Städte und Länder heißen dann wie in dieser Sprache.",
   departure: "Abflug",
   homeAirport: "Heimatflughafen",
-  homeAirportHint: "Von hier startet das Flugzeug, und danach richtet sich, was Kurz- oder Langstrecke ist.",
+  homeAirportHint: "Von hier geht die Strecke los (Ticket, Google Flights), und danach richtet sich, was Kurz- oder Langstrecke ist.",
   destinations: "Ziele",
   rangeLabels: { short: "Kurzstrecke", medium: "Mittelstrecke", long: "Langstrecke" },
   rangesHint:
@@ -161,10 +161,10 @@ const en: ControlsText = {
   close: "Close",
   videoLanguage: "Video language",
   videoLanguageHint:
-    "Headline, board, button, ticket and flight display — cities and countries are named as in this language.",
+    "Headline, board, buttons and ticket — cities and countries are named as in this language.",
   departure: "Departure",
   homeAirport: "Home airport",
-  homeAirportHint: "The plane takes off here, and short or long haul is measured from here.",
+  homeAirportHint: "The route starts here (ticket, Google Flights), and short or long haul is measured from here.",
   destinations: "Destinations",
   rangeLabels: { short: "Short haul", medium: "Medium haul", long: "Long haul" },
   rangesHint:
@@ -238,10 +238,10 @@ const sv: ControlsText = {
   close: "Stäng",
   videoLanguage: "Språk i videon",
   videoLanguageHint:
-    "Rubrik, tavla, knapp, biljett och flygdisplay — städer och länder heter som på det här språket.",
+    "Rubrik, tavla, knappar och biljett — städer och länder heter som på det här språket.",
   departure: "Avgång",
   homeAirport: "Hemflygplats",
-  homeAirportHint: "Här lyfter planet, och härifrån räknas kort- och långdistans.",
+  homeAirportHint: "Här börjar resan (biljett, Google Flights), och härifrån räknas kort- och långdistans.",
   destinations: "Resmål",
   rangeLabels: { short: "Kortdistans", medium: "Mellandistans", long: "Långdistans" },
   rangesHint:

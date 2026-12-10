@@ -9,8 +9,6 @@ import {
   destName,
   formatDuration,
   formatKm,
-  formatKmh,
-  formatMeters,
   intlLocale,
   videoText,
 } from "@/content/flug/i18n";
@@ -25,14 +23,12 @@ import {
   pickDestination,
   sanitizeHistory,
   sanitizeSettings,
-  sanitizeTrip,
   splitHeadline,
   storageKeys,
   type Settings,
   type Trip,
 } from "./engine";
 import { controlsLangFromBrowser, controlsText } from "./controls";
-import type { FlightFrame, FlightStage } from "./flight";
 import { Globe } from "./globe";
 import { ExternalIcon, FullscreenIcon, GearIcon, GlobeIcon, PlaneIcon, ResetIcon, SoundIcon } from "./parts";
 import { SettingsPanel } from "./SettingsPanel";
@@ -51,18 +47,23 @@ import { Ticket } from "./Ticket";
  *  3. landing   Einrasten genau auf dem ausgelosten Flughafen: Lichtstrahl,
  *               Stecknadel, das Land leuchtet, Gong
  *  4. ticket    Ticket wird gedruckt — Abschnitt abreißen
- *  5. flying    Startbahn, Abheben, Reiseflug über den Globus, Landung auf
- *               der Bahn des ausgelosten Flughafens. Ab dem Abheben steht
- *               mittig der Knopf „Flugpreis checken“ — er öffnet Google
- *               Flights in einem neuen Tab (ein angetippter Link wird nie
- *               geblockt, und der Flug läuft hier weiter).
- *  6. arrived   Ganze Strecke im Überblick
+ *  5. done      Ticket fliegt weg, die Strecke zeichnet sich auf dem Globus,
+ *               und mittig erscheint der Knopf „Flugpreis checken“ — er
+ *               öffnet Google Flights in einem neuen Tab (ein angetippter
+ *               Link wird nie geblockt). Kein Flug mehr: fürs Video zählt,
+ *               dass es schnell zum Preis geht.
  *
- * Die laufende Reise bleibt im localStorage (Ticket bzw. gelandet). Jeder
- * Länder-Link (`/flug/at` …) hat eigene Speicherplätze.
+ * Wer die Seite verlässt (Tab zu, wegnavigieren, neu laden), fängt beim
+ * nächsten Öffnen wieder beim Globus an — auch per Zurück-Taste aus dem
+ * Back-Forward-Cache. Nur Einstellungen und Verlauf liegen im localStorage,
+ * je Länder-Link (`/flug/at` …) getrennt. Google Flights öffnet in einem
+ * neuen Tab, das zählt nicht als Verlassen.
  */
 
-type Phase = "idle" | "spinning" | "landing" | "ticket" | "flying" | "arrived";
+type Phase = "idle" | "spinning" | "landing" | "ticket" | "done";
+
+/** Nach dem Abreißen: so lange fliegt das Ticket weg, bevor der Preis-Knopf kommt (ms). */
+const PRICE_DELAY = 900;
 
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -106,19 +107,11 @@ const fullscreenElement = () =>
 const fullscreenSupported = () =>
   Boolean(document.fullscreenEnabled || (document as FullscreenDoc).webkitFullscreenEnabled);
 
-/** Reiseflughöhe und -tempo fürs Flug-Display, je nach Strecke. */
-const cruiseOf = (km: number) =>
-  km < 700
-    ? { altitude: 7600, speed: 720 }
-    : km < 2500
-      ? { altitude: 10360, speed: 830 }
-      : { altitude: 11280, speed: 905 };
-
 /* -------------------------------------------------------------------------- */
 /* Einstieg                                                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Rendert erst im Browser: Einstellungen und Reise liegen im localStorage. */
+/** Rendert erst im Browser: Einstellungen und Verlauf liegen im localStorage. */
 export function FlugApp({ market }: { market?: MarketCode }) {
   const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
   if (!isClient) return <div className="fl-root" />;
@@ -128,11 +121,6 @@ export function FlugApp({ market }: { market?: MarketCode }) {
 function FlightChallenge({ market }: { market: MarketCode | null }) {
   const marketData = market ? MARKETS[market] : undefined;
   const keys = storageKeys(market ?? undefined);
-  const [initial] = useState(() => {
-    const trip = sanitizeTrip(readJson(keys.trip));
-    const phase: Phase = !trip ? "idle" : trip.flown ? "arrived" : "ticket";
-    return { trip, phase };
-  });
   const [settings, setSettings] = useState<Settings>(() =>
     applyUrlParams(
       sanitizeSettings(readJson(keys.settings), marketData?.lang ?? langFromBrowser(), marketData?.origin),
@@ -145,20 +133,17 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
   const ctl = controlsText[ctlLang];
   const [history, setHistory] = useState<Trip[]>(() => sanitizeHistory(readJson(keys.history)));
 
-  const [trip, setTrip] = useState<Trip | null>(initial.trip);
-  const [phase, setPhase] = useState<Phase>(initial.phase);
-  const [ticketShown, setTicketShown] = useState(initial.phase === "ticket");
-  /** Ticket ohne Druck-Animation, solange es aus dem Speicher kommt. */
-  const [instantTicket, setInstantTicket] = useState(initial.phase === "ticket");
+  const [trip, setTrip] = useState<Trip | null>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [ticketShown, setTicketShown] = useState(false);
   const [autoTear, setAutoTear] = useState(0);
-  /** Knopf „Flugpreis checken“ — sichtbar vom Abheben bis zur Ankunft */
+  /** Knopf „Flugpreis checken“ — kommt, sobald das Ticket abgerissen ist */
   const [priceShown, setPriceShown] = useState(false);
-  const [board, setBoard] = useState<{ text: string; mode: FlapMode; seq: number }>(() => {
-    const dest = initial.trip ? destinationByCode[initial.trip.dest] : null;
-    return dest
-      ? { text: destName(dest, settings.lang), mode: "static", seq: 0 }
-      : { text: videoText[settings.lang].where, mode: "settle", seq: 0 };
-  });
+  const [board, setBoard] = useState<{ text: string; mode: FlapMode; seq: number }>(() => ({
+    text: videoText[settings.lang].where,
+    mode: "settle",
+    seq: 0,
+  }));
   const [creator, setCreator] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
@@ -169,11 +154,6 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
   const skyRef = useRef<HTMLCanvasElement>(null);
   const dotsRef = useRef<HTMLCanvasElement>(null);
   const fxRef = useRef<HTMLCanvasElement>(null);
-  const hudPlaneRef = useRef<HTMLSpanElement>(null);
-  const hudFillRef = useRef<HTMLElement>(null);
-  const altRef = useRef<HTMLElement>(null);
-  const speedRef = useRef<HTMLElement>(null);
-  const remainRef = useRef<HTMLElement>(null);
   const globeRef = useRef<Globe | null>(null);
   const busy = useRef(false);
   const generation = useRef(0);
@@ -201,7 +181,8 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
 
   useEffect(() => writeJson(keys.settings, settings), [keys.settings, settings]);
   useEffect(() => writeJson(keys.history, history), [keys.history, history]);
-  useEffect(() => writeJson(keys.trip, trip), [keys.trip, trip]);
+  // Früher blieb die laufende Reise gespeichert — alte Stände einmal wegräumen.
+  useEffect(() => writeJson(keys.oldTrip, null), [keys.oldTrip]);
 
   // Seiten-Sprache = Video-Sprache (sonst bietet Chrome mitten im Dreh eine
   // Übersetzung an); der Link merkt sich die Sprache wie beim Randomizer.
@@ -215,7 +196,7 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
   }, [lang, locale, marketData]);
 
   // Tab im Hintergrund (z. B. nach „Flugpreis checken“): Ton anhalten, damit
-  // das Triebwerk nicht hinter Google Flights weiterdröhnt.
+  // nichts hinter Google Flights weiterklingt.
   useEffect(() => {
     const onVisibility = () => {
       if (document.visibilityState === "hidden") flightAudio.pause();
@@ -302,11 +283,10 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
     setBoard((b) => ({ text: destName(target, lang), mode: "settle", seq: b.seq + 1 }));
     await globe.lock(target);
     if (gen !== generation.current) return;
-    await sleep(700);
+    await sleep(450);
     if (gen !== generation.current) return;
 
     // Ticket drucken
-    setInstantTicket(false);
     setTicketShown(true);
     setPhase("ticket");
     flightAudio.whoosh();
@@ -314,28 +294,25 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
     busy.current = false;
   };
 
-  /** Ticket ist ab — der Flug geht los. */
-  const takeOff = async () => {
+  /** Ticket ist ab — Strecke auf dem Globus, dann der Knopf „Flugpreis checken“. */
+  const ticketTorn = () => {
     const globe = globeRef.current;
     if (busy.current || !globe || !trip || !dest) return;
-    busy.current = true;
     generation.current += 1;
-    const gen = generation.current;
     const current = trip;
     flightAudio.unlock();
     flightAudio.rip();
     vibrate([20, 30, 40]);
     later(1500, () => setTicketShown(false));
-    setPhase("flying");
-
-    await globe.fly(tripOrigin, dest);
-    flightAudio.engineStop(0.6);
-    if (gen !== generation.current) return;
     setTrip((t) => (t && t.id === current.id ? { ...t, flown: true } : t));
     setHistory((h) => h.map((t) => (t.id === current.id ? { ...t, flown: true } : t)));
-    setPriceShown(false);
-    setPhase("arrived");
-    busy.current = false;
+    setPhase("done");
+    void globe.revealRoute(tripOrigin, dest);
+    later(PRICE_DELAY, () => {
+      setPriceShown(true);
+      flightAudio.cabin();
+      vibrate(20);
+    });
   };
 
   const reset = () => {
@@ -344,7 +321,6 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current.length = 0;
     flightAudio.spinStop();
-    flightAudio.engineStop(0.3);
     globeRef.current?.reset();
     globeRef.current?.setOrigin(origin);
     setTrip(null);
@@ -357,7 +333,7 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
   /** Großer Knopf / Leertaste: immer der nächste Schritt. */
   const advance = () => {
     flightAudio.unlock();
-    if (phase === "idle" || phase === "arrived") void spin();
+    if (phase === "idle" || phase === "done") void spin();
     else if (phase === "ticket") setAutoTear((n) => n + 1);
   };
 
@@ -382,52 +358,6 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
     if (phase === "idle" && !panelOpen) void spin(dir);
   });
 
-  const onFlightStage = useEffectEvent((stage: FlightStage) => {
-    switch (stage) {
-      case "glide":
-        flightAudio.engineStart();
-        break;
-      case "climb":
-        flightAudio.liftoff();
-        vibrate(25);
-        setPriceShown(true);
-        break;
-      case "descent":
-        flightAudio.gearDown();
-        break;
-      case "rollout":
-        flightAudio.touchdown();
-        vibrate(30);
-        break;
-      case "parked":
-        // Gelandet und steht: Turbinen laufen kurz aus, Pling — danach Ruhe.
-        flightAudio.engineStop(1.4);
-        flightAudio.cabin();
-        break;
-    }
-  });
-
-  const onFlight = useEffectEvent((f: FlightFrame) => {
-    if (f.stage === "parked" || f.stage === "outro") {
-      // Steht schon im Schlussbild (Flug ist übersprungen worden): sofort still.
-      flightAudio.engineStop(f.stage === "outro" ? 0.2 : 1.4);
-      return;
-    }
-    flightAudio.engineLevel({
-      power: f.power,
-      speed: f.speed,
-      ground: f.stage === "roll" || f.stage === "rollout",
-      reverse: f.stage === "rollout" ? f.power : 0,
-      drag: f.stage === "descent" ? 0.55 + 0.45 * (1 - f.altitude) : f.stage === "climb" ? 0.4 * (1 - f.altitude) : 0,
-    });
-    const cruise = cruiseOf(km);
-    if (hudPlaneRef.current) hudPlaneRef.current.style.left = `${f.progress * 100}%`;
-    if (hudFillRef.current) hudFillRef.current.style.transform = `scaleX(${f.progress})`;
-    if (altRef.current) altRef.current.textContent = formatMeters(Math.round((f.altitude * cruise.altitude) / 10) * 10, lang);
-    if (speedRef.current) speedRef.current.textContent = formatKmh(Math.round(f.speed * cruise.speed), lang);
-    if (remainRef.current) remainRef.current.textContent = formatKm(Math.round(km * (1 - f.progress)), lang);
-  });
-
   useEffect(() => {
     const globe = new Globe(
       {
@@ -441,33 +371,32 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
         onCity: (code) => onCity(code),
         onSpeed: (s) => flightAudio.spinSpeed(s),
         onFling: (dir) => onFling(dir),
-        onFlightStage: (stage) => onFlightStage(stage),
-        onFlight: (f) => onFlight(f),
       },
     );
     globe.setPlaces(destinations);
     globeRef.current = globe;
-    const restored = initial.trip;
-    const restoredOrigin = restored ? destinationByCode[restored.origin] : null;
-    const restoredDest = restored ? destinationByCode[restored.dest] : null;
-    if (restoredOrigin) globe.setOrigin(restoredOrigin);
-    void globe
-      .load("/flug/globe.json")
-      .then(() => {
-        if (!restored || !restoredOrigin || !restoredDest || globeRef.current !== globe) return;
-        if (restored.flown) globe.showRoute(restoredOrigin, restoredDest);
-        else globe.showTarget(restoredDest);
-      })
-      .catch(() => {
-        /* ohne Punkte bleibt die Kugel trotzdem stehen */
-      });
+    void globe.load("/flug/globe.json").catch(() => {
+      /* ohne Punkte bleibt die Kugel trotzdem stehen */
+    });
     const pending = timers.current;
     return () => {
       globe.destroy();
       globeRef.current = null;
       pending.forEach((id) => window.clearTimeout(id));
     };
-  }, [initial.trip]);
+  }, []);
+
+  // Zurück-Taste nach dem Verlassen: Safari & Co. holen die Seite samt altem
+  // Zustand aus dem Back-Forward-Cache — dann trotzdem frisch beim Globus starten.
+  const onPageShow = useEffectEvent((event: PageTransitionEvent) => {
+    if (event.persisted) reset();
+  });
+
+  useEffect(() => {
+    const handler = (event: PageTransitionEvent) => onPageShow(event);
+    window.addEventListener("pageshow", handler);
+    return () => window.removeEventListener("pageshow", handler);
+  }, []);
 
   // Erst nach dem Anlegen des Globus (Effekte laufen in dieser Reihenfolge).
   // Heimatflughafen auf dem Globus, solange keine Reise läuft.
@@ -633,21 +562,12 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
 
   const headline = splitHeadline(settings.headline.trim() || video.headline);
   const showName = Boolean(dest) && phase !== "spinning";
-  const running = phase === "spinning" || phase === "landing" || phase === "flying";
-  const startLabel =
-    phase === "ticket"
-      ? video.tear
-      : phase === "flying"
-        ? video.goodFlight
-        : phase === "arrived"
-          ? video.newTrip
-          : video.spin;
+  const running = phase === "spinning" || phase === "landing";
+  const startLabel = phase === "ticket" ? video.tear : phase === "done" ? video.newTrip : video.spin;
   const boardLabel =
-    phase === "flying" && trip
-      ? `${video.flight} ${trip.flight} · ${tripOrigin.code} → ${dest?.code ?? ""}`
-      : phase === "arrived" && dest
-        ? `${video.landed} · ${dest.airport}`
-        : `${video.departure} ${destName(tripOrigin, lang)} · ${tripOrigin.code}`;
+    phase === "done" && trip && dest
+      ? `${video.flight} ${trip.flight} · ${tripOrigin.code} → ${dest.code}`
+      : `${video.departure} ${destName(tripOrigin, lang)} · ${tripOrigin.code}`;
   const destLabel = dest ? destName(dest, lang) : "";
   const searchUrl = dest ? flightSearchUrl(tripOrigin, dest, lang, marketData) : null;
 
@@ -691,7 +611,7 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
               <PlaneIcon className="fl-board-plane" />
               {boardLabel}
             </span>
-            <span>{phase === "arrived" ? "" : video.destination}</span>
+            <span>{phase === "done" ? "" : video.destination}</span>
           </div>
           <SplitFlap
             text={board.text}
@@ -708,13 +628,13 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
           />
           <p className="fl-sr">{dest ? `${destLabel}, ${dest.code} ${dest.airport}, ${countryName(dest, lang)}` : ""}</p>
 
-          {dest && (phase === "landing" || phase === "arrived") && (
+          {dest && (phase === "landing" || phase === "done") && (
             <div key={`${trip?.id}-${phase}`} className="fl-info">
               <span className="fl-chip">{countryName(dest, lang)}</span>
               <span className="fl-chip fl-chip--code">
                 {dest.code} · {dest.airport}
               </span>
-              {phase === "arrived" && (
+              {phase === "done" && (
                 <>
                   <span className="fl-chip fl-chip--num">{formatKm(Math.round(km), lang)}</span>
                   <span className="fl-chip">{formatDuration(minutes, lang)}</span>
@@ -724,37 +644,7 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
           )}
         </section>
 
-        {dest && phase === "flying" && (
-          <div className="fl-hud">
-            <div className="fl-hud-track">
-              <b>{tripOrigin.code}</b>
-              <span className="fl-hud-line">
-                <i ref={hudFillRef} />
-                <span ref={hudPlaneRef} className="fl-hud-plane">
-                  <PlaneIcon />
-                </span>
-              </span>
-              <b>{dest.code}</b>
-            </div>
-            <div className="fl-hud-data">
-              <span>
-                <small>{video.altitude}</small>
-                <b ref={altRef}>0 m</b>
-              </span>
-              <span>
-                <small>{video.speed}</small>
-                <b ref={speedRef}>0 km/h</b>
-              </span>
-              <span>
-                <small>{video.remaining}</small>
-                <b ref={remainRef}>{formatKm(Math.round(km), lang)}</b>
-              </span>
-            </div>
-          </div>
-        )}
-
-
-        {phase === "flying" && priceShown && searchUrl && (
+        {phase === "done" && priceShown && searchUrl && (
           <a
             className="fl-price"
             href={searchUrl}
@@ -777,10 +667,9 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
             lang={lang}
             passenger={settings.passenger}
             minutes={minutes}
-            instant={instantTicket}
             autoTear={autoTear}
             onTearProgress={(p) => flightAudio.tear(p)}
-            onTorn={() => void takeOff()}
+            onTorn={ticketTorn}
             onTouch={() => flightAudio.unlock()}
           />
         )}
@@ -793,7 +682,7 @@ function FlightChallenge({ market }: { market: MarketCode | null }) {
           data-busy={running ? "true" : undefined}
           data-attention={phase === "ticket" ? "true" : undefined}
         >
-          {phase === "ticket" || phase === "flying" ? <PlaneIcon /> : <GlobeIcon />}
+          {phase === "ticket" ? <PlaneIcon /> : <GlobeIcon />}
           <span>{startLabel}</span>
         </button>
       </main>

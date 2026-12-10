@@ -218,10 +218,10 @@
   height: 24svh;
 }
 
-/* Im Flug: großes Bild, das Flug-Display sitzt darunter */
-.fl-root[data-phase="flying"] .fl-globe {
-  top: 16svh;
-  height: 56svh;
+/* Ticket ist ab: Globus etwas kleiner, darunter der Preis-Knopf */
+.fl-root[data-phase="done"] .fl-globe {
+  top: 15svh;
+  height: 40svh;
 }
 
 /* ---------- Fallblatt-Tafel ----------------------------------------------- */
@@ -240,8 +240,7 @@
   animation: fl-rise 1s var(--fl-ease) 0.35s both;
 }
 
-.fl-root[data-phase="ticket"] .fl-board,
-.fl-root[data-phase="flying"] .fl-board {
+.fl-root[data-phase="ticket"] .fl-board {
   opacity: 0;
   transform: translateY(-18px) scale(0.96);
   pointer-events: none;
@@ -436,15 +435,6 @@
   filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.55)) drop-shadow(0 4px 8px rgb(0 0 0 / 0.35));
   transform-origin: 50% 0;
   animation: fl-print 1.05s var(--fl-ease) both;
-}
-
-.fl-ticket[data-instant],
-.fl-ticket[data-instant] .fl-ticket-main::after {
-  animation: none;
-}
-
-.fl-ticket[data-instant] .fl-ticket-main::after {
-  opacity: 0;
 }
 
 .fl-ticket-main,
@@ -736,102 +726,14 @@
   opacity: 0.88;
 }
 
-/* ---------- Flug-Display -------------------------------------------------- */
+/* ---------- Knopf „Flugpreis checken“ (nach dem Abreißen) --------------- */
 
-.fl-hud {
-  position: absolute;
-  z-index: 3;
-  top: 76svh;
-  left: 50%;
-  width: min(92vw, 560px);
-  padding: 12px 16px 13px;
-  border: 1px solid rgb(169 199 178 / 0.2);
-  border-radius: 18px;
-  background: rgb(6 14 10 / 0.72);
-  translate: -50% 0;
-  container-type: inline-size;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  animation: fl-chip 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.4s both;
-}
-
-.fl-hud-track {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--fl-amber);
-  font: 850 clamp(13px, 3.6cqw, 18px) / 1 var(--fl-font-sans);
-  letter-spacing: 0.08em;
-}
-
-.fl-hud-line {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, rgb(245 240 230 / 0.35) 0 6px, transparent 6px 11px);
-}
-
-.fl-hud-line > i {
-  position: absolute;
-  inset: 0;
-  background: var(--fl-amber);
-  box-shadow: 0 0 8px rgb(255 191 77 / 0.8);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.fl-hud-plane {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: clamp(20px, 6cqw, 28px);
-  height: clamp(20px, 6cqw, 28px);
-  color: var(--fl-cream);
-  translate: -50% -50%;
-  filter: drop-shadow(0 0 6px rgb(255 191 77 / 0.7));
-}
-
-.fl-hud-plane svg {
-  width: 100%;
-  height: 100%;
-}
-
-.fl-hud-data {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.fl-hud-data > span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.fl-hud-data small {
-  color: rgb(169 199 178 / 0.85);
-  font: 800 clamp(9px, 2.4cqw, 12px) / 1 var(--fl-font-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.fl-hud-data b {
-  color: var(--fl-cream);
-  font: 800 clamp(15px, 4.4cqw, 23px) / 1 var(--fl-font-display);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* ---------- Knopf „Flugpreis checken“ (während des Flugs) --------------- */
-
-/* Mittig unter dem Flugzeug, über dem Flug-Display. Ein echter Link, damit
-   kein Browser das Öffnen blockiert; er öffnet einen neuen Tab. */
+/* Mittig zwischen Globus und Tafel. Ein echter Link, damit kein Browser das
+   Öffnen blockiert; er öffnet einen neuen Tab. */
 .fl-price {
   position: absolute;
   z-index: 6;
-  top: 63svh;
+  top: 57svh;
   left: 50%;
   display: inline-flex;
   max-width: calc(100vw - 32px);
@@ -929,11 +831,6 @@
 .fl-start[data-busy] {
   opacity: 0.38;
   cursor: default;
-}
-
-.fl-root[data-phase="flying"] .fl-start {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .fl-start[data-attention]::after {
@@ -1126,7 +1023,7 @@
   }
 
   .fl-root[data-phase="ticket"] .fl-globe,
-  .fl-root[data-phase="flying"] .fl-globe {
+  .fl-root[data-phase="done"] .fl-globe {
     top: 15vh;
     height: 82vh;
   }
@@ -1145,17 +1042,11 @@
     translate: none;
   }
 
-  .fl-hud {
-    top: 44vh;
-    left: 55vw;
-    width: min(40vw, 600px, calc(44vw - env(safe-area-inset-right)));
-    translate: none;
-  }
-}
-
-@media (min-aspect-ratio: 5/4) {
+  /* Rechte Spalte, mittig unter der Tafel */
   .fl-price {
-    top: 80vh;
+    top: 66vh;
+    left: calc(54vw + min(42vw, 680px, calc(46vw - env(safe-area-inset-right))) / 2);
+    max-width: 44vw;
   }
 }
 
@@ -1170,9 +1061,12 @@
     top: 30vh;
   }
 
-  .fl-hud {
-    top: 34vh;
-    padding: 8px 12px;
+  /* Unter der Tafel ist zu wenig Platz: unten mittig unter dem Globus */
+  .fl-price {
+    top: calc(100vh - 46px - max(14px, env(safe-area-inset-bottom)));
+    left: calc(max(3vw, env(safe-area-inset-left)) + 25vw);
+    height: 46px;
+    font-size: 16px;
   }
 
   .fl-ticket {
@@ -1209,10 +1103,6 @@
 
   .fl-start[data-attention]::after {
     border-radius: 20px;
-  }
-
-  .fl-hud {
-    padding: 16px 20px;
   }
 }
 

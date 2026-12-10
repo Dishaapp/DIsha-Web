@@ -124,7 +124,7 @@ Ernährung in `src/content/randomizer/catalog.ts`.
 ## TikTok-Flug-Challenge (`/flug`)
 
 Videoformat „Wir kaufen diese Woche für so viel ein, wie der Flug nach …
-kostet.“ Die Seite liefert die Show: Globus, Ticket, Flug. Preis und
+kostet.“ Die Seite liefert die Show: Globus, Ticket, Preis-Knopf. Preis und
 Einkauf macht das Video woanders. Bewusst aufwendig animiert, aber in den
 Markenfarben (Deep-Green-Nachthimmel, Creme-Ticket, Bernstein als
 Signalfarbe). Eigenes Root-Layout, nicht indexiert.
@@ -141,20 +141,20 @@ Ablauf über den Knopf unten rechts (oder Leertaste/Enter/→):
 2. **Ticket abreißen** — das Ticket wird gedruckt; den Abschnitt mit dem
    Finger nach unten ziehen (reißt an der Perforation von links nach rechts
    auf und fällt ab) oder den Knopf drücken.
-3. **Der Flug** — Startlauf auf der nächtlichen Bahn des Heimatflughafens,
-   Abheben, Reiseflug über den Globus (Verfolgerkamera, das Flugzeug fliegt
-   immer nach oben, Wolken, Kondensstreifen), Sinkflug und Landung auf der
-   Bahn des ausgelosten Flughafens, Ausrollen, Kabinen-Gong. Ein
-   Flug-Display zeigt Höhe, Tempo und Restkilometer. Am Ende die ganze
-   Strecke im Überblick.
-   Ab dem Abheben steht mittig der Knopf **„Flugpreis checken“** (in der
-   Video-Sprache): Er öffnet Google Flights mit der Strecke in einem neuen
-   Tab — als angetippter Link wird er von keinem Browser geblockt, und der
-   Flug läuft im ursprünglichen Tab weiter. Einbetten in die Seite geht
-   nicht, Google verbietet das (`X-Frame-Options`).
+3. **Flugpreis checken** — das Ticket fliegt weg, auf dem Globus zeichnet
+   sich in gut einer Sekunde die Strecke vom Heimatflughafen zum Ziel, und
+   mittig springt der Knopf **„Flugpreis checken“** (in der Video-Sprache)
+   herein, mit hellem „Pling“. Er öffnet Google Flights mit der Strecke in
+   einem neuen Tab — als angetippter Link wird er von keinem Browser
+   geblockt. Einbetten in die Seite geht nicht, Google verbietet das
+   (`X-Frame-Options`). Eine Flug-Animation gibt es bewusst nicht mehr:
+   Fürs TikTok-Video soll es schnell zum Preis gehen (vom Antippen bis zum
+   Ticket gut 5 s bei Tempo „Normal“).
 
-Die laufende Reise bleibt im Browser gespeichert (Ticket bzw. gelandet);
-**Neue Reise** (Taste R) setzt zurück.
+Wer die Seite verlässt (Tab zu, wegnavigieren, neu laden, auch per
+Zurück-Taste), fängt wieder beim Globus an — gespeichert bleiben nur
+Einstellungen und Verlauf. Der Preis-Knopf öffnet einen neuen Tab, das zählt
+nicht als Verlassen. **Neue Reise** (Taste R) setzt sofort zurück.
 
 - **Ziele:** rund 210 Flughäfen mit Linienflug ab DACH in
   `src/content/flug/destinations.ts` (IATA-Code, Flughafenname,
@@ -179,9 +179,9 @@ Die laufende Reise bleibt im Browser gespeichert (Ticket bzw. gelandet);
   nicht im Videobild.
 - **Einstellungen:** Video-Sprache, Heimatflughafen, Überschrift („…“ wird
   zum Ziel, leer = Standardtext der Sprache), Name auf dem Ticket, Tempo des
-  Globus (Schnell/Normal/Dramatisch), Ton.
-- **Sprachen:** alle 21 Disha-Sprachen im Video — Überschrift, Tafel, Knopf,
-  Ticket, Flug-Display und Städtenamen (`src/content/flug/i18n.ts`:
+  Globus (Schnell ≈ 2 s, Normal ≈ 3,5 s, Dramatisch ≈ 5,5 s), Ton.
+- **Sprachen:** alle 21 Disha-Sprachen im Video — Überschrift, Tafel, Knöpfe,
+  Ticket und Städtenamen (`src/content/flug/i18n.ts`:
   Englisch als Grundlage, je Sprache nur die Abweichungen, Griechisch und
   Japanisch vollständig in eigener Schrift). Ländernamen, Zahlen, Datum und
   Einheiten kommen aus `Intl`. Sprachen mit Fällen stellen das Ziel in der
@@ -198,13 +198,9 @@ Die laufende Reise bleibt im Browser gespeichert (Ticket bzw. gelandet);
 - **Creator-Modus, Sound, Tastatur** wie beim Randomizer (F, M, R, S).
 
 Technik: Der Globus ist WebGL (`src/components/flug/globe.ts`) mit 2D-Ebenen
-für Sterne und Effekte, ohne Bibliothek. Flugplan, Flugzeug, Landebahn und
-Wolken stehen in `src/components/flug/flight.ts`. Eine echte Landebahn wäre
-auf dem Punkte-Globus kleiner als ein Pixel — Start und Landung laufen
-deshalb in einer Nahaufnahme, die am Flughafen hängt und beim Steigen auf
-Globus-Größe zusammenschrumpft. Alle Töne entstehen per Web Audio
-(`sound.ts`); das Triebwerk besteht aus fünf Schichten (Grollen, Düse,
-Fahrtwind, Fan, Turbine) plus Bahnfugen-Rumpeln, Umkehrschub und Auslaufen.
+für Sterne und Effekte, ohne Bibliothek. Alle Töne entstehen per Web Audio
+(`sound.ts`): Wind beim Drehen, Fallblatt-Klappern, Gong, Ticket-Drucker,
+Papierriss und der „Pling“ beim Preis-Knopf.
 
 Das Punktraster der Länder (`public/flug/globe.json`, ~58 KB) wird aus
 Natural Earth erzeugt:

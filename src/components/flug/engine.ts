@@ -15,8 +15,8 @@ import type { SpinSpeed } from "./globe";
 
 /**
  * Zustand und Regeln der Flug-Challenge — ohne React, ohne DOM.
- * Einstellungen, aktuelle Reise und Verlauf liegen im localStorage: Wer nach
- * dem Dreh neu lädt, landet wieder beim Ticket bzw. beim gelandeten Flug.
+ * Einstellungen und Verlauf liegen im localStorage, die laufende Reise nicht:
+ * Wer die Seite verlässt oder neu lädt, fängt wieder beim Globus an.
  * Preise und Ergebnis gehören nicht hierher — die macht das Video woanders.
  */
 
@@ -27,11 +27,13 @@ const HISTORY_KEY = "disha-flug-history-v1";
 /**
  * Speicherplätze — jeder Länder-Link hat eigene, damit z. B. `/flug/at` und
  * `/flug/de` auf demselben Gerät nicht gegenseitig Sprache, Flughafen und
- * Verlauf überschreiben.
+ * Verlauf überschreiben. `oldTrip` hielt früher die laufende Reise; sie wird
+ * nicht mehr gespeichert (Seite verlassen = neu anfangen), der Platz nur noch
+ * geleert.
  */
 export function storageKeys(market?: string) {
   const suffix = market ? `:${market}` : "";
-  return { settings: SETTINGS_KEY + suffix, trip: TRIP_KEY + suffix, history: HISTORY_KEY + suffix };
+  return { settings: SETTINGS_KEY + suffix, history: HISTORY_KEY + suffix, oldTrip: TRIP_KEY + suffix };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -156,7 +158,7 @@ export interface Trip {
   gate: string;
   seat: string;
   boarding: string;
-  /** Ticket abgerissen und gelandet */
+  /** Ticket abgerissen — Markierung im Verlauf (Name aus der Zeit mit Flug-Animation, alte Verläufe bleiben gültig) */
   flown?: boolean;
 }
 
